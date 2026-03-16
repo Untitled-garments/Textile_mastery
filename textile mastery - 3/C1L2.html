@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1.L2 — Natural Fibers: Plant-Based</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf7f2;
+    --bg2: #f3ede3;
+    --ink: #1c1814;
+    --ink-mid: #4a4030;
+    --ink-soft: #8a7a68;
+    --fiber: #5a8a3a;
+    --fiber-light: #edf5e3;
+    --accent: #5a8a3a;
+    --accent-warm: #c4763a;
+    --accent2: #3a7a6a;
+    --accent2-light: #e3f5f0;
+    --warn: #c43a3a;
+    --border: #e0d8cc;
+    --border-dark: #c8bfb0;
+    --gold: #b89a5a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  .top-nav {
+    background: var(--ink);
+    padding: 0.7rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    position: sticky; top: 0; z-index: 100;
+    flex-wrap: wrap;
+  }
+  .nav-course {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5a5040;
+  }
+  .nav-sep { color: #3a3028; font-size: 0.6rem; }
+  .nav-lesson {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .nav-links { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5a5040;
+    text-decoration: none;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid #2a2420;
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .nav-link:hover { color: var(--bg); background: #2a2420; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 5rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.012) 3px, rgba(255,255,255,0.012) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255,255,255,0.008) 20px, rgba(255,255,255,0.008) 21px);
+    pointer-events: none;
+  }
+  .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .lesson-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(90,138,58,0.2);
+    color: #7ab85a;
+    border: 1px solid rgba(90,138,58,0.35);
+    padding: 0.3rem 0.8rem;
+    border-radius: 3px;
+  }
+  .module-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5a5040;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: italic; color: #7ab85a; }
+  .hero-subtitle {
+    font-size: 1rem;
+    color: #8a7a68;
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .hero-tag {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+  .tag-theory { background: rgba(90,138,58,0.12); color: #7ab85a; border-color: rgba(90,138,58,0.3); }
+  .tag-technical { background: rgba(184,154,90,0.12); color: var(--gold); border-color: rgba(184,154,90,0.3); }
+  .tag-practical { background: rgba(58,122,106,0.12); color: #3a9a7a; border-color: rgba(58,154,122,0.3); }
+
+  /* ── TOC BAR ── */
+  .toc-bar {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 3rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .toc-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: white;
+    transition: all 0.15s;
+  }
+  .toc-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── CONTENT ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+  .lesson-section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+
+  .section-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem; }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  /* ── PROSE ── */
+  .prose p { font-size: 1rem; line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin-bottom: 1.3rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .prose em { font-style: italic; color: var(--fiber); }
+  .prose h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); margin: 2rem 0 0.8rem; letter-spacing: -0.01em; }
+  .prose h4 { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 1.5rem 0 0.5rem; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-radius: 6px; padding: 1.4rem 1.6rem; margin: 1.8rem 0; border-left: 4px solid; }
+  .callout-why { background: var(--fiber-light); border-color: var(--accent); }
+  .callout-tip { background: var(--accent2-light); border-color: var(--accent2); }
+  .callout-warning { background: #fdf0f0; border-color: var(--warn); }
+  .callout-note { background: var(--bg2); border-color: var(--border-dark); }
+  .callout-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; }
+  .callout-why .callout-label { color: var(--accent); }
+  .callout-tip .callout-label { color: var(--accent2); }
+  .callout-warning .callout-label { color: var(--warn); }
+  .callout-note .callout-label { color: var(--ink-soft); }
+  .callout p { font-size: 0.92rem; line-height: 1.7; margin: 0; }
+  .callout-why p { color: #1a3a08; }
+  .callout-tip p { color: #1a3a30; }
+  .callout-warning p { color: #5a1010; }
+  .callout-note p { color: var(--ink-mid); }
+
+  /* ── FIBER CARDS ── */
+  .fiber-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.8rem 0;
+  }
+  .fiber-card {
+    background: white;
+    padding: 1.4rem;
+    transition: background 0.15s;
+  }
+  .fiber-card:hover { background: var(--fiber-light); }
+  .fiber-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.15rem;
+  }
+  .fiber-latin {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+  .fiber-origin {
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    background: var(--fiber-light);
+    color: var(--accent);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .fiber-desc { font-size: 0.83rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; margin-bottom: 0.8rem; }
+  .fiber-specs { list-style: none; padding: 0; border-top: 1px solid var(--border); padding-top: 0.7rem; }
+  .fiber-specs li { font-size: 0.76rem; color: var(--ink-mid); padding: 0.2rem 0; display: flex; gap: 0.4rem; }
+  .spec-label { font-weight: 600; color: var(--ink); min-width: 70px; flex-shrink: 0; }
+
+  /* ── COMPARISON TABLE ── */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1.5rem 0; }
+  .ref-table th { text-align: left; padding: 0.65rem 1rem; background: var(--bg2); font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--border-dark); }
+  .ref-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-mid); vertical-align: top; font-weight: 300; line-height: 1.55; }
+  .ref-table tr:hover td { background: var(--fiber-light); }
+  .ref-table td:first-child { font-weight: 600; color: var(--accent); font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+
+  /* ── BURN TEST BOX ── */
+  .burn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .burn-card {
+    background: var(--ink);
+    border-radius: 6px;
+    padding: 1.2rem;
+    transition: transform 0.2s;
+  }
+  .burn-card:hover { transform: translateY(-2px); }
+  .burn-fiber { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: #7ab85a; margin-bottom: 0.4rem; }
+  .burn-row { font-size: 0.75rem; color: #8a7a68; font-weight: 300; padding: 0.2rem 0; border-bottom: 1px solid #2a2420; line-height: 1.5; }
+  .burn-row:last-child { border-bottom: none; }
+  .burn-row strong { color: #c8c0b0; font-weight: 500; }
+
+  /* ── STYLED LIST ── */
+  .styled-list { list-style: none; margin: 1rem 0 1.3rem; padding: 0; }
+  .styled-list li { display: flex; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .styled-list li:last-child { border-bottom: none; }
+  .list-marker { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--accent); background: var(--fiber-light); padding: 0.1rem 0.35rem; border-radius: 2px; flex-shrink: 0; margin-top: 0.15rem; font-weight: 500; }
+
+  /* ── PRACTICE BOX ── */
+  .practice-box { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 2rem 2.5rem; margin: 1.8rem 0; }
+  .practice-box .practice-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #7ab85a; margin-bottom: 0.6rem; }
+  .practice-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 1rem; line-height: 1.1; }
+  .practice-box p { color: #8a7a68; font-weight: 300; font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.8rem; }
+  .practice-steps { list-style: none; padding: 0; margin: 1.2rem 0; }
+  .practice-steps li { display: flex; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #2a2420; font-size: 0.88rem; color: #a09080; font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .practice-steps li:last-child { border-bottom: none; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #7ab85a; flex-shrink: 0; padding-top: 0.1rem; min-width: 24px; }
+
+  /* ── PRO TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .tip-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-top: 3px solid var(--accent); transition: all 0.2s; }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .tip-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .tip-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── SYNTHESIS / TAKEAWAYS ── */
+  .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .takeaway-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-left: 4px solid var(--accent); }
+  .takeaway-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--border-dark); line-height: 1; margin-bottom: 0.3rem; }
+  .takeaway-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .takeaway-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── RESOURCES ── */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.8rem; }
+  .resource-group { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rg-head { background: var(--bg2); padding: 0.8rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .resource-item { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: var(--bg); }
+  .ri-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.12rem; color: var(--ink); }
+  .ri-author { font-size: 0.73rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.25rem; }
+  .ri-desc { font-size: 0.78rem; color: var(--ink-mid); font-weight: 300; line-height: 1.55; }
+  .ri-why { margin-top: 0.4rem; font-size: 0.73rem; font-family: 'DM Mono', monospace; color: var(--accent); background: var(--fiber-light); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: var(--fiber-light); border: 1px solid rgba(90,138,58,0.2); border-radius: 8px; padding: 2rem 2.5rem; margin: 2rem 0; }
+  .summary-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
+  .summary-box p { font-size: 0.93rem; color: #1a3a08; font-weight: 300; line-height: 1.75; margin-bottom: 0.7rem; }
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ── NEXT CARD ── */
+  .next-card { background: var(--ink); border-radius: 8px; padding: 2.5rem; margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+  .next-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #5a5040; margin-bottom: 0.5rem; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 0.8rem; line-height: 1.1; }
+  .next-prereqs { list-style: none; padding: 0; }
+  .next-prereqs li { font-size: 0.85rem; color: #8a7a68; font-weight: 300; padding: 0.3rem 0; display: flex; gap: 0.5rem; border-bottom: 1px solid #1a1814; }
+  .next-prereqs li:last-child { border-bottom: none; }
+  .prereq-check { color: #7ab85a; }
+  .next-badge { background: rgba(90,138,58,0.15); border: 1px solid rgba(90,138,58,0.25); border-radius: 6px; padding: 1rem 1.5rem; text-align: center; flex-shrink: 0; }
+  .nb-code { font-family: 'DM Mono', monospace; font-size: 1.5rem; color: #7ab85a; font-weight: 500; display: block; margin-bottom: 0.3rem; }
+  .nb-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #5a5040; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .toc-bar, .content { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .next-card { grid-template-columns: 1fr; }
+    .fiber-grid { grid-template-columns: 1fr; }
+    .burn-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-course">Textile Mastery</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Track I — Craft</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Module C1</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-lesson">C1.L2</span>
+  <nav class="nav-links">
+    <a href="#big-picture" class="nav-link">Why it matters</a>
+    <a href="#concepts" class="nav-link">Concepts</a>
+    <a href="#guide" class="nav-link">Full guide</a>
+    <a href="#synthesis" class="nav-link">Synthesis</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-meta">
+    <span class="lesson-badge">C1.L2</span>
+    <span class="module-badge">Module C1 — Foundations of Textile Science · Lesson 2 of 6</span>
+  </div>
+  <h1>Natural Fibers:<br><em>Plant-Based</em></h1>
+  <p class="hero-subtitle">Cotton, linen, hemp, jute, and ramie — their origins, cultivation, molecular structure, performance properties, and why choosing the right plant fiber is one of the most consequential decisions in textile design.</p>
+  <div class="hero-tags">
+    <span class="hero-tag tag-theory">Theory</span>
+    <span class="hero-tag tag-technical">Technical</span>
+    <span class="hero-tag tag-practical">Practical</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <a href="#big-picture" class="toc-item">01 · Why it matters</a>
+  <a href="#lesson" class="toc-item">02 · Overview</a>
+  <a href="#concepts" class="toc-item">03 · Key concepts</a>
+  <a href="#deep-dive" class="toc-item">04 · Deep dive</a>
+  <a href="#guide" class="toc-item">05 · Complete guide</a>
+  <a href="#practice" class="toc-item">06 · Practice</a>
+  <a href="#tips" class="toc-item">07 · Pro tips</a>
+  <a href="#synthesis" class="toc-item">08 · Module synthesis</a>
+  <a href="#resources" class="toc-item">09 · Resources</a>
+  <a href="#next" class="toc-item">10 · What's next</a>
+</div>
+
+<div class="content">
+
+<!-- ══════════ 01 WHY IT MATTERS ══════════ -->
+<section class="lesson-section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-label">The Big Picture</div>
+      <h2 class="section-title">Why does this matter, and where does it fit?</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Plant-based fibers are the oldest and most widely used raw materials in the history of human civilization. Cotton alone accounts for roughly <strong>25% of all fiber used in the world today</strong> — more than any other single natural fiber. Before synthetics were invented, virtually every piece of clothing, every sail, every rope, and every piece of bedding in the world was made from a plant. Understanding these materials is not historical trivia. It is the bedrock of textile knowledge.</p>
+    <p>In the bigger picture of your curriculum, this lesson answers the question that C1.L1 posed but did not fully resolve: <em>what are fibers, specifically?</em> C1.L1 told you that fibers exist and that they are the first level of the textile hierarchy. This lesson populates that hierarchy with real, named materials — materials you will encounter every single day in fabric sourcing conversations, on care labels, in supplier catalogs, and on the cutting room floor.</p>
+    <div class="callout callout-why">
+      <div class="callout-label">⬡ Why plant fibers first?</div>
+      <p>Plant fibers are taught before animal fibers and synthetics for a specific reason: they are cellulosic. Cellulose — the structural polymer of plant cell walls — behaves consistently across cotton, linen, hemp, and all other plant fibers. Once you understand cellulose, you understand why plant fibers dye the way they do, why they breathe the way they do, how they react to heat and chemicals, and why they age and biodegrade the way they do. This shared molecular logic makes plant fibers the most efficient entry point into fiber science.</p>
+    </div>
+    <p>From a commercial standpoint, plant fibers dominate the everyday apparel market — T-shirts, denim, workwear, casualwear, home textiles — and are increasingly central to sustainable fashion because they are renewable and biodegradable. A textile designer or production professional who cannot speak fluently about cotton grades, linen weights, and hemp performance cannot do their job. This lesson builds that fluency.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 OVERVIEW ══════════ -->
+<section class="lesson-section" id="lesson">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-label">Lesson Overview</div>
+      <h2 class="section-title">What this lesson covers</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>This lesson examines the five most commercially significant plant-based fibers: cotton, linen, hemp, jute, and ramie. For each one we will cover its botanical origin, how it is grown and harvested, what its fiber looks like at a microscopic level, and how those physical characteristics translate into fabric performance. We will then compare them across the properties that matter most to a designer or producer.</p>
+  </div>
+  <ul class="styled-list">
+    <li><span class="list-marker">01</span> Understand what "cellulosic" means and why all plant fibers share a common molecular logic</li>
+    <li><span class="list-marker">02</span> Know the origin, cultivation, fiber structure, and key properties of cotton, linen, hemp, jute, and ramie</li>
+    <li><span class="list-marker">03</span> Read and interpret cotton quality grades: staple length, micronaire, strength, and uniformity</li>
+    <li><span class="list-marker">04</span> Distinguish linen from cotton by sight, hand, and behavior — and explain why linen is often preferred for hot climates</li>
+    <li><span class="list-marker">05</span> Explain the environmental tradeoffs of cotton vs. hemp and when each is the more defensible choice</li>
+    <li><span class="list-marker">06</span> Perform the burn test correctly on plant fibers and interpret the result</li>
+    <li><span class="list-marker">07</span> Connect fiber properties to end-use: which plant fiber belongs in which garment category and why</li>
+  </ul>
+</section>
+
+<!-- ══════════ 03 KEY CONCEPTS ══════════ -->
+<section class="lesson-section" id="concepts">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-label">Core Vocabulary</div>
+      <h2 class="section-title">Key concepts & terms</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>These terms form the technical language of plant fiber science. Many will reappear throughout Modules C2, C3, and beyond. Learn the logic behind each term, not just the definition.</p>
+  </div>
+
+  <div class="fiber-grid">
+    <div class="fiber-card">
+      <div class="fiber-name">Cellulose</div>
+      <div class="fiber-latin">C₆H₁₀O₅ — the structural polymer of plant cell walls</div>
+      <div class="fiber-desc">The organic compound that makes up the bulk of all plant fibers. A long-chain polymer of glucose units. Cellulose gives plant fibers their absorbency, their ability to accept reactive dyes, their breathability, and their biodegradability. It is also what makes them susceptible to mildew and weakened by prolonged moisture exposure.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Staple Length</div>
+      <div class="fiber-latin">measured in millimeters or inches</div>
+      <div class="fiber-desc">The average length of individual fibers in a batch. Longer staple = smoother, stronger, more lustrous yarn. Shorter staple = fuzzier, softer, slightly weaker yarn. Staple length is the single most important quality indicator for cotton. Extra-long staple (ELS) cotton, like Egyptian or Pima, commands premium prices precisely because of this.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Micronaire</div>
+      <div class="fiber-latin">a measure of fineness and maturity</div>
+      <div class="fiber-desc">A cotton-specific measure that combines fiber fineness (how thin the fiber is) with fiber maturity (how fully the cell wall has developed). Low micronaire = fine but potentially immature. High micronaire = coarse but mature. The ideal range for most apparel cotton is 3.7–4.2. This number directly affects dyeability and yarn quality.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Bast fiber</div>
+      <div class="fiber-latin">from the phloem — the plant's vascular tissue</div>
+      <div class="fiber-desc">Fibers extracted from the stem (specifically the phloem, or inner bark) of certain plants. Linen, hemp, jute, and ramie are all bast fibers. They tend to be longer, stronger, and coarser than seed-hair fibers like cotton. The extraction process (called retting) significantly affects the final fiber quality.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Retting</div>
+      <div class="fiber-latin">controlled decomposition to free bast fibers</div>
+      <div class="fiber-desc">The process of separating bast fibers from the woody core of the plant stem. Involves controlled bacterial decomposition, either in water (water retting — faster, finer result) or in the field (dew retting — slower, coarser result, but lower environmental impact). The quality of retting determines the quality of linen and hemp fiber.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Seed hair fiber</div>
+      <div class="fiber-latin">from the seed coating of the plant</div>
+      <div class="fiber-desc">Fibers that grow as hairs on the surface of seeds. Cotton is the primary commercial example. Unlike bast fibers, seed hairs are single cells — each cotton fiber is literally one cell, elongated and twisted. This twisted ribbon structure is what gives cotton its natural crimp and ability to spin into yarn.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Ginning</div>
+      <div class="fiber-latin">mechanical separation of fiber from seed</div>
+      <div class="fiber-desc">The process of mechanically separating cotton fibers (lint) from the seeds after harvest. The cotton gin, invented in 1793, industrialized this step. Ginning method affects fiber quality: saw ginning is efficient but can damage fine fibers; roller ginning is gentler and preferred for long-staple varieties.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Scutching</div>
+      <div class="fiber-latin">mechanical separation of bast fibers from woody stem</div>
+      <div class="fiber-desc">The mechanical step in linen and hemp processing that breaks and removes the woody core (called shives) after retting, leaving only the long bast fibers. The quality of scutching determines how clean and uniform the fiber bundles are — critical to spinning a smooth yarn.</div>
+    </div>
+    <div class="fiber-card">
+      <div class="fiber-name">Tow vs. Line fiber</div>
+      <div class="fiber-latin">quality grades in bast fiber processing</div>
+      <div class="fiber-desc">After combing (hackling), bast fibers separate into two grades. <strong>Line fiber</strong> — the long, aligned, premium fibers — is used for fine linen and high-quality hemp yarns. <strong>Tow fiber</strong> — the short, tangled remnants — produces rougher, cheaper yarns. This distinction directly maps to price and end-use quality.</div>
+    </div>
+  </div>
+
+  <div class="prose"><h4>Quick-reference: properties across plant fibers</h4></div>
+  <table class="ref-table">
+    <thead>
+      <tr>
+        <th>Fiber</th>
+        <th>Type</th>
+        <th>Strength</th>
+        <th>Absorbency</th>
+        <th>Softness</th>
+        <th>Key use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Cotton</td><td>Seed hair</td><td>Medium</td><td>High</td><td>Very soft</td><td>Apparel, home textiles</td></tr>
+      <tr><td>Linen</td><td>Bast (flax)</td><td>Very high</td><td>High</td><td>Stiff → softens</td><td>Apparel, interiors</td></tr>
+      <tr><td>Hemp</td><td>Bast</td><td>Highest</td><td>High</td><td>Coarse → softens</td><td>Workwear, bags, sustainable apparel</td></tr>
+      <tr><td>Jute</td><td>Bast</td><td>High</td><td>Medium</td><td>Coarse</td><td>Sacks, rope, backing, rugs</td></tr>
+      <tr><td>Ramie</td><td>Bast</td><td>Very high</td><td>High</td><td>Silky, stiff</td><td>Blends, apparel, industrial</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 04 DEEP DIVE ══════════ -->
+<section class="lesson-section" id="deep-dive">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-label">Technical Deep Dive</div>
+      <h2 class="section-title">The five fibers — origins to performance</h2>
+    </div>
+  </div>
+
+  <div class="fiber-grid" style="grid-template-columns: 1fr;">
+
+    <div class="fiber-card">
+      <div class="fiber-name">Cotton</div>
+      <div class="fiber-latin">Gossypium spp. — grown in warm climates worldwide</div>
+      <div class="fiber-origin">Seed hair fiber</div>
+      <div class="fiber-desc">Cotton grows as a bolled plant in tropical and subtropical climates. The fibers are single-cell seed hairs — under a microscope, each fiber looks like a flattened, twisted ribbon. This natural convolution gives cotton its ability to interlock when spun into yarn. After harvest, bolls are ginned to separate fiber from seed, then baled and graded. Cotton grades are determined by staple length, micronaire, strength (grams per tex), uniformity index, and trash content.</div>
+      <ul class="fiber-specs">
+        <li><span class="spec-label">Grades:</span> Short staple (&lt;25mm) → Standard (&amp;25–28mm) → Long staple (28–34mm) → Extra-long staple / ELS (&gt;34mm)</li>
+        <li><span class="spec-label">Key ELS:</span> Egyptian (Giza), Pima (US), Sea Island — the finest and most expensive</li>
+        <li><span class="spec-label">Strengths:</span> Soft, highly absorbent, excellent dyeability, machine washable, skin-friendly</li>
+        <li><span class="spec-label">Weaknesses:</span> Shrinks without pre-treatment, wrinkles easily, weakened by prolonged sunlight, heavy water use in cultivation</li>
+        <li><span class="spec-label">Wet strength:</span> Stronger when wet than dry (unlike most fibers)</li>
+      </ul>
+    </div>
+
+    <div class="fiber-card">
+      <div class="fiber-name">Linen</div>
+      <div class="fiber-latin">Linum usitatissimum — grown primarily in Western Europe and Eastern Europe/China</div>
+      <div class="fiber-origin">Bast fiber — from the flax plant stem</div>
+      <div class="fiber-desc">Linen is extracted from the stem of the flax plant through a multi-step process: retting (loosening the fiber bundles from the woody core), scutching (mechanical removal of woody waste), and hackling (combing fibers into parallel alignment). The result is a long, smooth, lustrous fiber that is naturally linen-colored (pale tan) or whitened through exposure. Belgium, France, and Lithuania produce the highest-grade European flax; China produces the largest volume globally.</div>
+      <ul class="fiber-specs">
+        <li><span class="spec-label">Strength:</span> 20–30% stronger than cotton; becomes even stronger when wet</li>
+        <li><span class="spec-label">Cooling:</span> Transfers heat away from the body faster than any other natural fiber — ideal for warm climates</li>
+        <li><span class="spec-label">Wrinkling:</span> Wrinkles very easily — this is structural, not a defect. Tumbling or steaming recovers it partially.</li>
+        <li><span class="spec-label">Softening:</span> Stiff when new; becomes dramatically softer with repeated washing and wear</li>
+        <li><span class="spec-label">Weaknesses:</span> Poor elasticity (no recovery from stretching), brittle if excessively dry, more expensive than cotton</li>
+      </ul>
+    </div>
+
+    <div class="fiber-card">
+      <div class="fiber-name">Hemp</div>
+      <div class="fiber-latin">Cannabis sativa — grown worldwide, increasingly in Europe and North America</div>
+      <div class="fiber-origin">Bast fiber — from the hemp plant stem</div>
+      <div class="fiber-desc">Hemp is botanically related to flax and processed similarly (retting, scutching, hackling), though its fiber bundles are coarser and the processing more demanding. Hemp has been cultivated for over 10,000 years and was a primary fiber for rope, sailcloth, and workwear until the mid-20th century, when it was suppressed due to regulatory confusion with its psychoactive relative. The industrial revival of hemp since the 1990s has produced increasingly fine fiber grades suitable for apparel.</div>
+      <ul class="fiber-specs">
+        <li><span class="spec-label">Strength:</span> The strongest plant fiber commercially available — significantly stronger than cotton or linen</li>
+        <li><span class="spec-label">Sustainability:</span> Grows without pesticides, requires minimal water, returns nutrients to soil, high yield per hectare</li>
+        <li><span class="spec-label">Antimicrobial:</span> Naturally resistant to bacteria and mold — relevant for activewear and outdoor gear</li>
+        <li><span class="spec-label">Softening:</span> Coarse when raw; modern processing and blending (with cotton or Tencel) produces dramatically softer results</li>
+        <li><span class="spec-label">Weaknesses:</span> Still coarser than cotton; limited fine-apparel supply chain; some processing still labor-intensive</li>
+      </ul>
+    </div>
+
+    <div class="fiber-card">
+      <div class="fiber-name">Jute</div>
+      <div class="fiber-latin">Corchorus spp. — grown primarily in Bangladesh and India</div>
+      <div class="fiber-origin">Bast fiber — from the jute plant stem</div>
+      <div class="fiber-desc">Jute is the second most produced plant fiber in the world after cotton. It is coarse, lustrous, and a warm golden-brown color — giving it the nickname "the golden fiber." Jute is inexpensive, biodegradable, and exceptionally strong in tension, but it has low wet strength and deteriorates rapidly when exposed to moisture. Its primary uses are industrial: burlap sacks, rope, carpet backing, and geotextiles. In apparel, it appears in accessories, bags, and as a textural accent rather than a garment fabric.</div>
+      <ul class="fiber-specs">
+        <li><span class="spec-label">Key use:</span> Industrial — sacking, hessian/burlap, backing for rugs and carpets, geotextiles</li>
+        <li><span class="spec-label">Apparel use:</span> Limited — handbags, espadrilles, rustic accessories, some blended yarns</li>
+        <li><span class="spec-label">Weaknesses:</span> Brittle, low wet strength, deteriorates with moisture and UV, not suitable for fine apparel</li>
+      </ul>
+    </div>
+
+    <div class="fiber-card">
+      <div class="fiber-name">Ramie</div>
+      <div class="fiber-latin">Boehmeria nivea — grown primarily in China, Brazil, and the Philippines</div>
+      <div class="fiber-origin">Bast fiber — from the ramie plant stem (a nettle relative)</div>
+      <div class="fiber-desc">Ramie is one of the strongest and most lustrous natural fibers — its individual filaments can rival silk in sheen. It has been used in China for thousands of years. However, it is stiff and brittle due to its high cellulose crystallinity and low elasticity, which makes it difficult to spin alone. It is almost always blended with cotton, linen, or viscose to add strength and luster while the blend partner provides the flexibility and softness ramie lacks. Ramie's combination of high strength, natural luster, and resistance to bacteria makes it an increasingly interesting sustainable alternative in technical and performance contexts.</div>
+      <ul class="fiber-specs">
+        <li><span class="spec-label">Luster:</span> Higher natural luster than any other plant fiber — sometimes compared to silk</li>
+        <li><span class="spec-label">Blending:</span> Almost always used in blends (ramie/cotton, ramie/linen) to compensate for its brittleness</li>
+        <li><span class="spec-label">Weaknesses:</span> Very low elasticity, brittle when repeatedly bent, difficult to process, rarely available as 100% fabric</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="prose">
+    <h3>The burn test for plant fibers</h3>
+    <p>All plant fibers are cellulosic, and all cellulosic fibers burn the same way: they ignite easily, burn with a steady orange flame, continue burning after the flame source is removed, smell like burning paper or wood, and leave a soft, crushable gray-white ash. There is no melting, beading, or plastic smell — those are signs of synthetic fiber. This consistent burn behavior is one of the most reliable ways to distinguish a natural plant fiber from a synthetic in a quick field test.</p>
+  </div>
+
+  <div class="burn-grid">
+    <div class="burn-card">
+      <div class="burn-fiber">Cotton</div>
+      <div class="burn-row"><strong>Flame:</strong> Burns readily, orange flame</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> No — continues burning</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning paper / campfire</div>
+      <div class="burn-row"><strong>Ash:</strong> Soft, gray-white, crushable</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Linen</div>
+      <div class="burn-row"><strong>Flame:</strong> Burns readily, slightly faster than cotton</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> No</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning grass / hay</div>
+      <div class="burn-row"><strong>Ash:</strong> Soft, gray-white, crushable</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Hemp</div>
+      <div class="burn-row"><strong>Flame:</strong> Burns readily</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> No</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning rope / grass</div>
+      <div class="burn-row"><strong>Ash:</strong> Soft gray ash, slightly more than cotton</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Jute</div>
+      <div class="burn-row"><strong>Flame:</strong> Burns rapidly</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> No</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning wood / earthy</div>
+      <div class="burn-row"><strong>Ash:</strong> Soft, fluffy gray-white ash</div>
+    </div>
+  </div>
+
+  <div class="callout callout-note">
+    <div class="callout-label">↳ Identifying plant vs. animal vs. synthetic by burn alone</div>
+    <p>Plant (cellulosic): burns freely, no melting, paper/grass smell, crushable gray ash. Animal (protein): smolders, self-extinguishes, smells like burning hair, leaves brittle black ash. Synthetic: melts, beads, may self-extinguish, smells chemical/plastic. This three-way distinction is the most useful quick identification tool in the industry.</p>
+  </div>
+</section>
+
+<!-- ══════════ 05 COMPLETE GUIDE ══════════ -->
+<section class="lesson-section" id="guide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div>
+      <div class="section-label">Complete Written Guide</div>
+      <h2 class="section-title">Natural Fibers: Plant-Based — A complete guide</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <h3>Introduction: The Original Textiles</h3>
+    <p>Long before chemistry gave us polyester, long before silkworms were domesticated, human beings were wrapping themselves in plants. Flax was being woven in ancient Egypt over six thousand years ago. Cotton was cultivated independently in both the Indus Valley and Mesoamerica thousands of years before those civilizations ever made contact with each other. Hemp clothed Chinese peasants and rigged European ships for millennia. The story of plant fibers is, in a very real sense, the story of human clothing.</p>
+    <p>What makes plant fibers plant fibers — what unites cotton, linen, hemp, jute, and ramie beneath a single category — is a molecule: cellulose. Every property these fibers share, every behavior they have in common, traces back to this structural polymer. Understanding cellulose is not a chemistry detour; it is the key to understanding an entire family of materials that still dominates global textile production.</p>
+
+    <h3>I. Cellulose: The Shared Foundation</h3>
+    <p>Cellulose is a long-chain polymer built from repeating glucose units, and it is the primary structural component of plant cell walls. In textile fibers, cellulose is arranged in crystalline and amorphous regions along the fiber axis. The crystalline regions give the fiber strength; the amorphous regions give it flexibility and absorbency — the spaces between the molecular chains trap water molecules, which is why all plant fibers absorb moisture readily.</p>
+    <p>This cellulosic chemistry has three direct consequences that a textile professional needs to internalize. First, all plant fibers <strong>dye excellently with reactive and direct dyes</strong> — the hydroxyl groups on the cellulose molecule form strong bonds with these dye classes, producing bright, wash-fast colors. Second, all plant fibers are <strong>biodegradable</strong> — cellulose is broken down by naturally occurring bacteria and fungi, which means plant-fiber garments will eventually return to the earth. Third, all plant fibers are <strong>susceptible to mildew</strong> — the same molecular openness that makes them absorbent also makes them vulnerable to the bacteria that feed on moisture-laden cellulose if stored wet or in humid conditions.</p>
+
+    <h3>II. Cotton — The World's Dominant Apparel Fiber</h3>
+    <p>Cotton is a seed-hair fiber — each individual fiber is a single plant cell that grew from the surface of a cotton seed inside the protective boll. When the boll matures and bursts open, it exposes a mass of these fibers, each between 20 and 60 millimeters long depending on the variety. Under microscopy, a dried cotton fiber looks like a flattened, twisted ribbon — a shape that gives it a natural tendency to interlock with neighboring fibers when twisted, which is why cotton spins so readily into yarn.</p>
+    <p>Not all cotton is equal, and the quality differences are commercially significant. The most important quality measure is <strong>staple length</strong>. Short-staple cottons (under 25mm) produce yarns that are slightly fuzzy and less uniform — used in lower-cost fabrics. Standard-staple cottons (25–28mm) cover the bulk of the global market. Long-staple cottons (28–34mm), including varieties like Upland premium and certain Egyptian grades, produce finer, smoother, stronger yarns. At the apex of the market sit <strong>extra-long staple (ELS) cottons</strong> — Giza Egyptian, Pima (grown in the American Southwest and Peru), and the legendary Sea Island variety — with staple lengths over 34mm. ELS cotton produces fabrics with a silk-like softness, high luster, and exceptional durability, and it commands prices several times that of commodity cotton.</p>
+    <p>Cotton's strengths are well known: it is soft, absorbent, easy to dye, machine washable, skin-friendly, and comfortable across a wide temperature range. Its weaknesses are equally well documented. Cotton shrinks significantly unless the fabric has been pre-shrunk (sanforized or compacted). It wrinkles easily and recovers poorly without pressing. It is weakened by prolonged UV exposure and can yellow with age. And its cultivation is notoriously water-intensive — producing one kilogram of conventional cotton requires approximately 10,000 liters of water.</p>
+
+    <h3>III. Linen — The Fiber of Heat and Age</h3>
+    <p>Linen is extracted from the stem of the flax plant through a labor-intensive sequence of steps that begins in the field. After harvesting (traditionally by pulling the plant up by the roots to preserve the full fiber length), the stems undergo retting — a controlled process of bacterial decomposition that loosens the long fiber bundles from the woody core of the stem. Water retting, done in tanks or rivers, produces finer, more uniform fiber; dew retting, done by leaving the stalks spread across fields for weeks, produces a slightly coarser result but is less environmentally damaging. After retting, the stems are scutched (mechanically broken and cleaned) and hackled (combed into parallel alignment), producing the long, smooth line fibers destined for fine linen yarn.</p>
+    <p>Linen's defining characteristic is thermal conductivity — it transfers body heat away faster than any other common natural fiber. This is why linen has been the preferred summer fabric across Mediterranean and tropical cultures for thousands of years, and why it remains the default choice for hot-climate tailoring, resort wear, and summer suiting. A well-woven linen fabric feels cool to the touch even on a warm day because of this heat-wicking behavior.</p>
+    <p>The other defining characteristic of linen is its relationship with time. Fresh linen is noticeably stiff and crisp — a quality some designers exploit deliberately for structured garments. But linen softens progressively and dramatically with each wash and wear cycle, developing a supple, broken-in quality that many consider superior to its stiff new state. A linen shirt or trouser that has been washed fifty times is a fundamentally different — and better — material than it was when new. This aging behavior, which is the opposite of most synthetic materials, gives linen garments a kind of designed longevity that resonates strongly with slow fashion principles.</p>
+
+    <h3>IV. Hemp — The Rehabilitated Giant</h3>
+    <p>Hemp is botanically related to flax, similarly processed, and in many respects technically superior. Its fibers are longer and stronger than those of any other plant fiber in common use. It is naturally resistant to bacteria and mold. It grows rapidly, without pesticides, in a wide range of climates, requires a fraction of the water cotton demands, and actually improves soil quality by returning nutrients as it grows. It produces more fiber per hectare than almost any competing crop. On paper, hemp is arguably the ideal textile fiber.</p>
+    <p>Its decades-long commercial suppression — the result of regulatory conflation with its psychoactive relative Cannabis sativa — delayed the development of the fine-fiber processing technology that cotton and linen benefited from over centuries. As a result, most heritage hemp fabric is coarse, almost rope-like. The modern hemp textile industry, rebuilding since the 1990s, has made significant progress: current processing methods, combined with blending strategies (typically hemp/cotton or hemp/Tencel), produce fabrics that are soft enough for everyday apparel while retaining hemp's environmental and performance advantages. For a designer or brand positioning around sustainability, understanding hemp is not optional — it is increasingly central to the conversation.</p>
+
+    <h3>V. Jute and Ramie — Specialists in the System</h3>
+    <p>Jute and ramie occupy narrower but important niches in the plant fiber world. Jute — the world's second most produced plant fiber by volume — is primarily an industrial material: burlap sacking, hessian cloth, carpet backing, rope, and geotextiles. Its warm golden luster makes occasional appearances in fashion accessories and bags, but its low wet strength and tendency to deteriorate with moisture make it unsuitable for most apparel applications. For a textile professional, jute knowledge is most relevant in the context of packaging, interior applications, and sustainable industrial textiles.</p>
+    <p>Ramie is a more interesting case for apparel. Its individual filaments are among the strongest and most lustrous of any plant fiber — the natural luster is sometimes compared to silk, and its wet strength actually exceeds cotton. But ramie is brittle: it has extremely low elasticity and fractures with repeated bending, which makes it difficult to spin alone and prone to fiber breakage in use. The solution is blending. Ramie/cotton and ramie/linen blends combine ramie's luster and strength with the flexibility and softness of the blend partner, and the resulting fabrics appear regularly in Asian fashion markets. Understanding ramie means understanding blending logic — a skill that becomes central in C1.L5.</p>
+
+    <h3>VI. Environmental Considerations — The Real Tradeoffs</h3>
+    <p>One of the most persistent myths in sustainable fashion is that "natural = sustainable." It is not automatically true. Conventional cotton, despite being natural and biodegradable, is one of the most water- and pesticide-intensive crops in agriculture — approximately 16% of all insecticides used globally go to cotton, despite it occupying only 2.4% of arable land. The irrigation demands of cotton cultivation have contributed to genuine ecological disasters, most famously the near-total drying of the Aral Sea.</p>
+    <p>The honest comparison looks like this: organic cotton reduces the chemical load but does not resolve the water issue. Hemp requires significantly less water and no pesticides, but fine-grade processing infrastructure is still limited. Linen has a relatively low environmental footprint when grown in Europe under rain-fed conditions. Jute and ramie have favorable agricultural profiles but limited fine-apparel applications. No plant fiber is a perfect solution — each involves tradeoffs between performance, cost, availability, and environmental impact that a thoughtful designer must be able to articulate.</p>
+
+    <h3>Summary</h3>
+    <div class="summary-box">
+      <h3>Key takeaways from C1.L2</h3>
+      <p>All plant-based fibers share a common molecular foundation: <strong>cellulose</strong>. This shared chemistry gives them consistent behavior in dyeing (excellent with reactive dyes), care (biodegradable, susceptible to mildew), and burn testing (burn freely, gray ash, paper smell).</p>
+      <p>The five fibers covered — <strong>cotton, linen, hemp, jute, and ramie</strong> — divide into seed-hair (cotton) and bast (all others). Bast fibers require retting and scutching to extract; their quality depends heavily on the precision of these processes. Cotton quality is graded by staple length, micronaire, strength, and uniformity.</p>
+      <p>Each fiber has a distinct performance profile that makes it appropriate for certain end-uses and inappropriate for others. Linen excels in hot climates and softens with age. Hemp is the strongest and most sustainable but still catching up in fine-apparel processing. Jute is primarily industrial. Ramie shines in blends. <strong>Matching fiber to end-use is the primary skill this lesson builds.</strong> The environmental narrative around "natural" fibers is nuanced — organic and conventional crops have very different footprints, and no plant fiber is automatically sustainable simply by virtue of being natural.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 06 PRACTICE ══════════ -->
+<section class="lesson-section" id="practice">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div>
+      <div class="section-label">Hands-On Exercise</div>
+      <h2 class="section-title">The plant fiber identification challenge</h2>
+    </div>
+  </div>
+  <div class="practice-box">
+    <div class="practice-eyebrow">// Practical Exercise · C1.L2</div>
+    <h3>Hunt, Touch, Burn & Compare</h3>
+    <p>This exercise has two parts: a sourcing hunt and a tactile/burn comparison. Together they build the sensory memory that makes fiber identification intuitive over time. You need 30–45 minutes and access to a few fabric items — most people will find cotton easily; linen and hemp may require a fabric store visit or ordering small swatches online.</p>
+    <p><strong>Part A — The sourcing hunt.</strong> Find at least one example of each of the following in your home or environment: 100% cotton fabric (a T-shirt is perfect), a linen item (tablecloth, shirt, or tea towel), and if possible, a hemp item (a bag or clothing piece). Check the care labels to confirm fiber content.</p>
+    <ol class="practice-steps">
+      <li><span class="step-num">01</span> Hold each fabric up to light and observe the weave or structure. Note how regular or irregular it appears. Cotton will look even and consistent. Linen will show slight irregularity in the yarn — this is normal and desirable, called "linen character."</li>
+      <li><span class="step-num">02</span> Touch each one. Note: temperature on contact (linen feels coolest), surface texture (cotton smoothest, hemp roughest), drape (hold it by one corner and let it fall — linen falls with more weight than cotton).</li>
+      <li><span class="step-num">03</span> Wrinkle test: crumple each fabric tightly in your fist for 10 seconds, then release. Cotton will show moderate wrinkles. Linen will be heavily creased. This low elastic recovery is a structural characteristic of bast fibers, not a quality defect.</li>
+      <li><span class="step-num">04</span> Wet a small corner of each fabric. Notice how quickly it absorbs water. Then hold the wet section. Linen will feel even cooler. Compare the drape of wet vs. dry: both cotton and linen become slightly heavier and more supple when wet.</li>
+      <li><span class="step-num">05</span><strong> Burn test (do this safely outdoors or near a sink with water present).</strong> Pull a few threads from an inconspicuous seam of each fabric. Light each thread briefly with a lighter and observe: does it melt or burn? What does it smell like? What does it leave behind? All plant fibers should burn cleanly, smell like paper or grass, and leave soft gray ash. If anything melts or smells synthetic, the fabric is a blend or mislabeled.</li>
+      <li><span class="step-num">06</span> Write 3 sentences about each fiber comparing them: which would you choose for a summer shirt, which for a durable work jacket, and which for a kitchen towel? Justify your answer using the properties you observed.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════ 07 PRO TIPS ══════════ -->
+<section class="lesson-section" id="tips">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div>
+      <div class="section-label">From the Industry</div>
+      <h2 class="section-title">Pro tips & common mistakes</h2>
+    </div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🌿</div>
+      <div class="tip-title">"Natural" does not mean "sustainable"</div>
+      <div class="tip-text">Conventional cotton is one of the most chemically intensive crops in agriculture. When a client or brand claims sustainability on the basis of using natural fibers alone, push deeper: is it organic? Rain-fed or irrigated? What certifications back the claim? The nuance matters enormously.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📏</div>
+      <div class="tip-title">Always pre-wash linen before cutting</div>
+      <div class="tip-text">Linen can shrink up to 10% in the first wash. Any professional pattern maker working with linen fabric pre-washes (and tumble-dries if the end garment will be laundered that way) before cutting a single piece. Skipping this step on a client's order is a costly mistake that cannot be corrected after sewing.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔬</div>
+      <div class="tip-title">Micronaire affects dye uptake</div>
+      <div class="tip-text">Cotton with very low micronaire (immature fiber) can dye unevenly, creating a phenomenon called "dye barre" — visible striping in solid-color fabric. This is why buyers and mills specify micronaire ranges, not just staple length. When sourcing cotton for deep or saturated dye colors, ask about the micronaire range of the raw fiber.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">✂️</div>
+      <div class="tip-title">Linen "character" is not a defect</div>
+      <div class="tip-text">The slight irregularity in linen yarn — small thick-and-thin variations called slubs — is a structural feature of the fiber, not a manufacturing defect. Clients unfamiliar with linen sometimes complain about these irregularities. Educating them is part of the professional's job. Premium linen actually celebrates these variations as markers of authenticity.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🧵</div>
+      <div class="tip-title">Cotton is stronger wet than dry</div>
+      <div class="tip-text">This is one of cotton's unusual properties — its tensile strength increases when wet. This is why cotton industrial fabrics (canvas, sailcloth, denim) perform reliably in wet conditions, and why cotton sewing threads hold well through repeated washing. Linen is similarly stronger when wet; most other fibers weaken with moisture.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌍</div>
+      <div class="tip-title">Origin matters beyond marketing</div>
+      <div class="tip-text">Egyptian cotton from the Nile Delta, European linen from Belgium or France, and Japanese cotton from Okayama command premiums not just for branding reasons — the specific growing conditions, soil, and processing traditions in these regions genuinely produce different, often superior, fiber quality. When a fabric's price seems inexplicably high, the origin story is usually part of the explanation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 MODULE SYNTHESIS ══════════ -->
+<section class="lesson-section" id="synthesis">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div>
+      <div class="section-label">Module C1 — Synthesis</div>
+      <h2 class="section-title">Top takeaways, connections & what this unlocks</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>You are now two lessons into Module C1 — <em>Foundations of Textile Science</em>. This synthesis reflects the module as it builds progressively. Return to this section after completing all six lessons to consolidate the full picture.</p>
+  </div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="takeaway-num">01</div>
+      <div class="takeaway-title">Cellulose is the master key to plant fibers</div>
+      <div class="takeaway-text">Every plant fiber's behavior — dyeing, burn test, absorbency, biodegradability, susceptibility to mildew — traces back to the cellulose molecule. Understanding one means understanding all. This is a massive efficiency in learning: master cellulose once and it explains an entire fiber family.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">02</div>
+      <div class="takeaway-title">Processing determines quality as much as origin</div>
+      <div class="takeaway-text">Cotton ginned with a roller press is not the same material as cotton ginned with a saw. Linen water-retted is not the same material as linen dew-retted. At every step from field to fabric, human decisions shape the final material. Fiber origin is the starting point; processing is what transforms potential into quality.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">03</div>
+      <div class="takeaway-title">Every fiber has a performance profile — match it to end-use</div>
+      <div class="takeaway-text">Linen's cooling properties make it the rational choice for summer tailoring. Hemp's strength makes it logical for bags and outerwear. Cotton's softness and washability make it the default for casualwear. No fiber is universally best — each excels in specific applications and falls short in others.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">04</div>
+      <div class="takeaway-title">Quality is measurable, not just perceptible</div>
+      <div class="takeaway-text">Cotton staple length, micronaire, strength, and uniformity are numerical grades used across the global industry. Being able to read a cotton specification sheet — not just feel the fabric — is a professional competency that distinguishes a supplier conversation from a casual one.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">05</div>
+      <div class="takeaway-title">The sustainability narrative requires nuance</div>
+      <div class="takeaway-text">The automatic equation of "natural fiber = sustainable choice" is commercially widespread and factually incomplete. A designer who can articulate the real environmental tradeoffs of conventional vs. organic cotton, or the water footprint comparison between cotton and hemp, is a more credible and more useful professional.</div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>How C1.L2 connects to the rest of Module C1</h3>
+    <p><strong>C1.L1</strong> gave you the map: the four-level hierarchy and the vocabulary framework. <strong>C1.L2 (this lesson)</strong> populates the first level of that map with real plant fibers — giving names, properties, and behaviors to what was previously an abstract category called "natural plant-based fiber." <strong>C1.L3</strong> will do the same for animal-based fibers, and you will immediately see the contrast: where plant fibers are cellulosic, animal fibers are proteinic — and that difference in molecular structure produces a completely different set of properties and behaviors. <strong>C1.L4</strong> then introduces man-made fibers, and <strong>C1.L5</strong> shows what happens when fibers from different families are combined in blends — a practice that now dominates commercial fabric production. By the time you reach <strong>C1.L6</strong> (yarn construction), you will understand not just what fibers are being spun, but why each fiber's structural characteristics — staple length, surface texture, crimp, fineness — determine how it must be spun and what kind of yarn it can produce.</p>
+  </div>
+
+  <div class="callout callout-tip" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ What Module C1 unlocks for Module C2</div>
+    <p>Module C2 — <em>Fabric Construction</em> — is entirely about how yarns are turned into fabric structures. But to understand why a plain-weave cotton behaves differently from a plain-weave linen, or why a jersey-knit cotton stretches so differently from a jersey-knit polyester, you need the fiber-level knowledge built in C1. C2 builds the structural layer; C1 built the material layer beneath it. Without C1 complete, fabric structures are abstract. With C1 solid, every construction decision in C2 is immediately grounded in material reality.</p>
+  </div>
+</section>
+
+<!-- ══════════ 09 RESOURCES ══════════ -->
+<section class="lesson-section" id="resources">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div>
+      <div class="section-label">Go Deeper</div>
+      <h2 class="section-title">Books, videos & resources</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>These resources are curated specifically for C1.L2. Use them to see and feel what this lesson describes — particularly the video searches, where watching fiber processing in real-time is worth more than any written description.</p>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-group">
+      <div class="rg-head">📚 Essential Books</div>
+      <div class="resource-item">
+        <div class="ri-title">The Fabric of Civilization</div>
+        <div class="ri-author">Virginia Postrel (2020)</div>
+        <div class="ri-desc">Chapters on cotton and linen are particularly vivid — Postrel traces the economic and social history of these fibers with narrative power. Especially useful for understanding why cotton came to dominate global trade and how linen shaped European textile culture for centuries.</div>
+        <span class="ri-why">Best for: Historical and commercial context for cotton and linen</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Textiles (12th Edition)</div>
+        <div class="ri-author">Sara Kadolph & Sara Marcketti</div>
+        <div class="ri-desc">Chapters 3–5 cover natural cellulosic fibers in academic depth — fiber morphology, molecular structure, quality measurement, and processing. The most technically rigorous reference for this lesson.</div>
+        <span class="ri-why">Best for: Technical depth on fiber measurement and grading</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Fashion Designer's Textile Directory</div>
+        <div class="ri-author">Gail Baugh (2011)</div>
+        <div class="ri-desc">Visual profiles of cotton, linen, and hemp fabrics in their many commercial forms. Excellent for connecting the fiber theory in this lesson to real commercial fabric products you will source.</div>
+        <span class="ri-why">Best for: Connecting fiber properties to commercial fabrics</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Hemp Bound</div>
+        <div class="ri-author">Doug Fine (2014)</div>
+        <div class="ri-desc">A journalist's investigation of the industrial hemp revival — farms, processing, textiles, and policy. Highly readable and gives excellent context for why hemp fiber quality has lagged and where the industry is heading.</div>
+        <span class="ri-why">Best for: Understanding the hemp textile revival and its trajectory</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎥 YouTube — Search These Terms</div>
+      <div class="resource-item">
+        <div class="ri-title">Cotton harvest to yarn — full process</div>
+        <div class="ri-desc">Watching cotton go from field to bale to spun yarn makes the concepts of ginning, staple length, and spinning visceral. Look for both industrial-scale and hand-spinning demonstrations to understand the full spectrum.</div>
+        <span class="ri-why">Search: "cotton field to fabric manufacturing process"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Linen / flax processing — retting and scutching</div>
+        <div class="ri-desc">The traditional Belgian linen processing process is well documented on video. Watching retting, scutching, and hackling in sequence makes these abstract steps completely clear. Look for both traditional and industrial versions.</div>
+        <span class="ri-why">Search: "how linen is made flax processing Belgium"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">ELS cotton — Egyptian and Pima quality difference</div>
+        <div class="ri-desc">Several YouTube videos demonstrate the visible and tactile difference between standard and extra-long staple cotton fabric. Worth watching before you source cotton for any premium product.</div>
+        <span class="ri-why">Search: "Pima cotton vs regular cotton difference"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Burn test demonstration — all fiber types</div>
+        <div class="ri-desc">Seeing the burn test performed side-by-side on cotton, linen, wool, polyester, and nylon makes the differences unmistakable. This is much more instructive than reading descriptions.</div>
+        <span class="ri-why">Search: "fabric burn test natural vs synthetic fibers"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Hemp textile processing — modern methods</div>
+        <div class="ri-desc">The modern hemp textile industry is well documented by companies like Patagonia and Hemp Fortex. Their behind-the-scenes videos show how contemporary processing produces soft apparel-grade hemp — very different from traditional rope fiber.</div>
+        <span class="ri-why">Search: "hemp textile processing modern apparel"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🌐 Free Online Resources</div>
+      <div class="resource-item">
+        <div class="ri-title">Textile Exchange — Cotton & Hemp Reports</div>
+        <div class="ri-author">textileexchange.org</div>
+        <div class="ri-desc">Annual market reports on cotton (including organic and recycled cotton) and hemp provide current data on production volumes, market share, and sustainability metrics. Essential for understanding the real-world scale of what this lesson covers.</div>
+        <span class="ri-why">Free download · textileexchange.org/materials</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">ICAC — International Cotton Advisory Committee</div>
+        <div class="ri-author">icac.org</div>
+        <div class="ri-desc">The primary global source for cotton production statistics, pricing data, and fiber quality standards. Free publications include the Cotton Data Book and technical bulletins on fiber quality measurement.</div>
+        <span class="ri-why">Free reports · icac.org/cotton_info</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Masters of Linen — European Linen & Hemp</div>
+        <div class="ri-author">mastersoflinens.com</div>
+        <div class="ri-desc">The certification and promotion organization for European flax linen. Their resources explain the full processing chain from field to fabric, with particular emphasis on the quality differences between European and Asian linen production.</div>
+        <span class="ri-why">Free · mastersoflinens.com</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎙️ Documentary</div>
+      <div class="resource-item">
+        <div class="ri-title">The Machinists (2010)</div>
+        <div class="ri-desc">Documents garment workers in Bangladesh's cotton industry — provides stark context for the human side of cotton production and why sourcing decisions have consequences that extend well beyond fabric quality.</div>
+        <span class="ri-why">Available on various platforms</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Cotton Road (2012)</div>
+        <div class="ri-author">Director: Mary Mazzio</div>
+        <div class="ri-desc">Traces the journey of cotton from field to garment, examining both the agricultural and manufacturing sides. Particularly strong on the human geography of the global cotton supply chain.</div>
+        <span class="ri-why">Available on streaming platforms</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 10 WHAT'S NEXT ══════════ -->
+<section class="lesson-section" id="next" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div>
+      <div class="section-label">Before You Move On</div>
+      <h2 class="section-title">What to understand before C1.L3</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Lesson C1.L3 covers <strong>natural animal-based fibers</strong> — wool, silk, cashmere, alpaca, and mohair. These are protein fibers, which means their molecular structure, burn behavior, dyeing chemistry, and care requirements are fundamentally different from the cellulosic fibers in this lesson. The contrast between C1.L2 and C1.L3 is one of the most instructive comparisons in all of fiber science. To get the most from it, the following must be solid.</p>
+  </div>
+  <div class="next-card">
+    <div>
+      <div class="next-eyebrow">// Prerequisites for</div>
+      <div class="next-title">C1.L3 — Natural Fibers: Animal-Based</div>
+      <ul class="next-prereqs">
+        <li><span class="prereq-check">✓</span> You can define "cellulosic" and explain what it means for dyeing, burn behavior, and biodegradability</li>
+        <li><span class="prereq-check">✓</span> You can distinguish a seed-hair fiber (cotton) from a bast fiber (linen, hemp) and explain the processing difference</li>
+        <li><span class="prereq-check">✓</span> You understand what staple length means and why it matters for cotton quality — and can name at least two ELS varieties</li>
+        <li><span class="prereq-check">✓</span> You can perform the burn test and correctly interpret a plant fiber result vs. a synthetic result</li>
+        <li><span class="prereq-check">✓</span> You can explain why linen wrinkles more than cotton and what structural property causes this</li>
+        <li><span class="prereq-check">✓</span> You have completed the plant fiber identification exercise and written your end-use justifications</li>
+      </ul>
+    </div>
+    <div class="next-badge">
+      <span class="nb-code">C1.L3</span>
+      <span class="nb-label">Next lesson</span>
+    </div>
+  </div>
+  <div class="callout callout-tip" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ The contrast to watch for in C1.L3</div>
+    <p>When you study wool and silk in C1.L3, actively compare everything to what you learned here. Protein vs. cellulose. Burns differently. Dyes differently. Ages differently. Reacts to heat differently. The contrast between these two fiber families — learned side by side — produces a richer understanding of both than studying either one in isolation.</p>
+  </div>
+</section>
+
+</div><!-- end .content -->
+
+<footer style="background:var(--ink); color:#5a5040; padding:2rem 3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-align:center; text-transform:uppercase;">
+  Textile Mastery · C1.L2 · Natural Fibers: Plant-Based · Track I — Craft
+</footer>
+
+</body>
+</html>

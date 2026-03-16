@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Textile Mastery — Full Syllabus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Söhne:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0b09;
+    --surface: #141310;
+    --surface2: #1c1a16;
+    --craft: #c8975a;
+    --craft-dim: #6b4e2a;
+    --craft-bg: #1a1308;
+    --industry: #5a8fc8;
+    --industry-dim: #2a4a6b;
+    --industry-bg: #08111a;
+    --text: #e8e0d0;
+    --text-muted: #7a7060;
+    --text-dim: #4a4438;
+    --border: #2a2620;
+    --border-light: #3a3428;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; mix-blend-mode: overlay;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 3rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    top: -100px; right: -100px;
+    background: radial-gradient(circle, var(--craft) 0%, var(--industry) 100%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.08; transform: scale(1); }
+    50% { opacity: 0.15; transform: scale(1.1); }
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    position: relative;
+  }
+
+  .hero h1 .line-craft { color: var(--craft); }
+  .hero h1 .line-dim { color: var(--text-dim); font-style: italic; font-size: 0.6em; }
+
+  .hero-desc {
+    margin-top: 2rem;
+    max-width: 560px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .track-pills {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .track-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .pill-craft { background: rgba(200,151,90,0.12); color: var(--craft); border: 1px solid var(--craft-dim); }
+  .pill-craft:hover { background: rgba(200,151,90,0.22); }
+  .pill-industry { background: rgba(90,143,200,0.12); color: var(--industry); border: 1px solid var(--industry-dim); }
+  .pill-industry:hover { background: rgba(90,143,200,0.22); }
+
+  .stats-row {
+    display: flex; gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-num.craft-col { color: var(--craft); }
+  .stat-num.industry-col { color: var(--industry); }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+  /* ── HOW TO USE ── */
+  .how-section {
+    padding: 4rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .how-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .how-section p {
+    color: var(--text-muted);
+    max-width: 640px;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .prompt-template {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 720px;
+  }
+
+  .prompt-header {
+    background: var(--surface2);
+    padding: 0.6rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .prompt-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .pd-red { background: #ff5f57; }
+  .pd-yellow { background: #ffbd2e; }
+  .pd-green { background: #28c840; }
+
+  .prompt-body {
+    padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: #b0a898;
+  }
+
+  .ph { color: #7a7060; }
+  .pv-craft { color: var(--craft); }
+  .pv-industry { color: var(--industry); }
+  .pv-neutral { color: #8fb88f; }
+
+  .copy-btn {
+    display: block;
+    width: 100%;
+    padding: 0.7rem;
+    background: var(--surface2);
+    border: none;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: var(--border); color: var(--text); }
+
+  .prompt-tabs {
+    display: flex; gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .ptab {
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .ptab-craft { color: var(--craft); border-color: var(--craft-dim); background: rgba(200,151,90,0.08); }
+  .ptab-craft.active, .ptab-craft:hover { background: rgba(200,151,90,0.2); }
+  .ptab-industry { color: var(--industry); border-color: var(--industry-dim); background: rgba(90,143,200,0.08); }
+  .ptab-industry.active, .ptab-industry:hover { background: rgba(90,143,200,0.2); }
+
+  .prompt-example { display: none; }
+  .prompt-example.active { display: block; }
+
+  /* ── TRACK ── */
+  .track-section {
+    padding: 4rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .track-section.craft-track { background: var(--craft-bg); }
+  .track-section.industry-track { background: var(--industry-bg); }
+
+  .track-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .track-title-block {}
+
+  .track-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: 0.8;
+    opacity: 0.08;
+    margin-bottom: -1rem;
+  }
+  .craft-track .track-number { color: var(--craft); }
+  .industry-track .track-number { color: var(--industry); }
+
+  .track-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 0.95;
+  }
+  .craft-track .track-name { color: var(--craft); }
+  .industry-track .track-name { color: var(--industry); }
+
+  .track-tagline {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-top: 0.8rem;
+    max-width: 400px;
+    line-height: 1.65;
+  }
+
+  .track-meta {
+    text-align: right;
+  }
+  .meta-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .craft-track .meta-num { color: var(--craft); }
+  .industry-track .meta-num { color: var(--industry); }
+  .meta-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* Modules */
+  .modules { display: flex; flex-direction: column; gap: 2rem; }
+
+  .module {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .craft-track .module:hover { border-color: var(--craft-dim); }
+  .industry-track .module:hover { border-color: var(--industry-dim); }
+
+  .module-header {
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    cursor: pointer;
+    background: var(--surface);
+    transition: background 0.2s;
+  }
+  .module-header:hover { background: var(--surface2); }
+
+  .module-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .craft-track .module-num { background: rgba(200,151,90,0.15); color: var(--craft); }
+  .industry-track .module-num { background: rgba(90,143,200,0.15); color: var(--industry); }
+
+  .module-title {
+    font-weight: 600;
+    font-size: 1rem;
+    flex: 1;
+  }
+
+  .module-count {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .module-chevron {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+  .module.open .module-chevron { transform: rotate(180deg); }
+
+  .module-lessons {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: var(--bg);
+  }
+  .module.open .module-lessons { max-height: 2000px; }
+
+  .lesson {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 0.9rem 1.5rem;
+    border-top: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: default;
+  }
+  .lesson:hover { background: var(--surface); }
+
+  .lesson-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    min-width: 32px;
+  }
+
+  .lesson-content { flex: 1; }
+
+  .lesson-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .lesson-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  .lesson-tags {
+    display: flex; flex-wrap: wrap; gap: 0.3rem;
+    margin-top: 0.4rem;
+  }
+
+  /* ── Lesson embed button & iframe ── */
+  .lesson-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    padding: 0.38rem 1rem;
+    background: rgba(200,151,90,0.14);
+    color: var(--craft);
+    border: 1px solid var(--craft-dim);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lesson-open-btn:hover {
+    background: rgba(200,151,90,0.28);
+    border-color: var(--craft);
+  }
+  .lesson-open-btn.lesson-btn-open {
+    background: rgba(200,151,90,0.07);
+    color: var(--text-muted);
+    border-color: var(--border-light);
+  }
+
+  .lesson-embed-wrap {
+    margin-top: 0.9rem;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .lesson-iframe {
+    width: 100%;
+    height: 780px;
+    border: none;
+    display: block;
+  }
+  .lesson-tag {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .tag-theory { background: rgba(120,120,120,0.15); color: #888; }
+  .tag-practical { background: rgba(200,151,90,0.12); color: var(--craft); }
+  .tag-business { background: rgba(90,143,200,0.12); color: var(--industry); }
+  .tag-technical { background: rgba(140,200,90,0.12); color: #8cc85a; }
+  .tag-creative { background: rgba(200,90,200,0.12); color: #c85ac8; }
+
+  /* ── PROMPT GUIDE FULL ── */
+  .prompt-guide-section {
+    padding: 4rem 3rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .guide-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .guide-card.craft-card:hover { border-color: var(--craft-dim); }
+  .guide-card.industry-card:hover { border-color: var(--industry-dim); }
+
+  .guide-card-title {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.8rem;
+  }
+  .craft-card .guide-card-title { color: var(--craft); }
+  .industry-card .guide-card-title { color: var(--industry); }
+
+  .guide-card p {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .mini-prompt {
+    background: var(--surface2);
+    border-radius: 5px;
+    padding: 0.9rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: #9a9080;
+  }
+  .mp-craft { color: var(--craft); }
+  .mp-industry { color: var(--industry); }
+  .mp-green { color: #8cc85a; }
+
+  .full-prompt-box {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 2rem;
+    max-width: 100%;
+  }
+
+  .fpb-header {
+    background: var(--surface2);
+    padding: 0.7rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .fpb-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .fpb-body {
+    padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: #9a9080;
+  }
+  .fpb-body .var { color: var(--craft); }
+  .fpb-body .var-b { color: var(--industry); }
+  .fpb-body .str { color: #8cc85a; }
+  .fpb-body .com { color: #4a4438; }
+  .fpb-body .key { color: #c8975a88; }
+
+  footer {
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  footer p { font-size: 0.78rem; color: var(--text-dim); }
+
+  @media (max-width: 768px) {
+    .hero, .track-section, .how-section, .prompt-guide-section { padding: 2.5rem 1.5rem; }
+    .hero h1 { font-size: 3rem; }
+    .guide-grid { grid-template-columns: 1fr; }
+    .stats-row { gap: 1.5rem; }
+    .track-header { flex-direction: column; }
+    .track-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-label">// Complete Syllabus · Textile Design & Industry Mastery</div>
+  <h1>
+    TEXTILE<br>
+    <span class="line-craft">MASTERY</span><br>
+    <span class="line-dim">from fiber to factory</span>
+  </h1>
+  <p class="hero-desc">A complete self-study curriculum covering two tracks: the craft of making textiles and garments, and the industry knowledge to build a successful manufacturing business around them.</p>
+  <div class="track-pills">
+    <a href="#craft" class="track-pill pill-craft">⬡ Track I — Craft</a>
+    <a href="#industry" class="track-pill pill-industry">⬡ Track II — Industry</a>
+  </div>
+  <div class="stats-row" id="stats-row">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="how-section" id="how-to-use">
+  <div class="section-eyebrow">// How to use this syllabus</div>
+  <h2>Generating lessons with Claude</h2>
+  <p>Each lesson in this syllabus has a code (e.g. <strong style="color:var(--craft)">C1.L2</strong> or <strong style="color:var(--industry)">I3.L4</strong>). Use that code along with a simple prompt template to ask Claude to teach you any lesson on demand — in as much depth as you need.</p>
+
+  <div class="prompt-tabs">
+    <div class="ptab ptab-craft active" onclick="switchTab('craft')">Craft Lesson</div>
+    <div class="ptab ptab-industry" onclick="switchTab('industry')">Industry Lesson</div>
+  </div>
+
+  <div class="prompt-template">
+    <div class="prompt-header">
+      <div class="prompt-dot pd-red"></div>
+      <div class="prompt-dot pd-yellow"></div>
+      <div class="prompt-dot pd-green"></div>
+      &nbsp; Lesson Request Prompt
+    </div>
+    <div class="prompt-body">
+
+      <div class="prompt-example active" id="pe-craft">
+<span class="ph">You are a master textile designer and educator.</span><br>
+<span class="ph">Teach me lesson</span> <span class="pv-craft">[LESSON CODE]</span> <span class="ph">from the Craft track:</span><br>
+<span class="pv-craft">"[LESSON TITLE]"</span><br><br>
+<span class="ph">Structure the lesson as follows:</span><br>
+<span class="pv-neutral">1. Overview</span> <span class="ph">— What this lesson covers and why it matters</span><br>
+<span class="pv-neutral">2. Core concepts</span> <span class="ph">— All key terms and principles explained clearly</span><br>
+<span class="pv-neutral">3. Deep dive</span> <span class="ph">— Technical details, processes, materials</span><br>
+<span class="pv-neutral">4. Visual references</span> <span class="ph">— Describe what I should look up or observe</span><br>
+<span class="pv-neutral">5. Practical exercise</span> <span class="ph">— Something I can do or practice at home/studio</span><br>
+<span class="pv-neutral">6. Pro tips</span> <span class="ph">— Industry insights and common mistakes to avoid</span><br>
+<span class="pv-neutral">7. What's next</span> <span class="ph">— How this lesson connects to the next one</span>
+      </div>
+
+      <div class="prompt-example" id="pe-industry">
+<span class="ph">You are a textile industry expert and business consultant.</span><br>
+<span class="ph">Teach me lesson</span> <span class="pv-industry">[LESSON CODE]</span> <span class="ph">from the Industry track:</span><br>
+<span class="pv-industry">"[LESSON TITLE]"</span><br><br>
+<span class="ph">Structure the lesson as follows:</span><br>
+<span class="pv-neutral">1. Overview</span> <span class="ph">— What this covers and why it matters for a business</span><br>
+<span class="pv-neutral">2. Core concepts</span> <span class="ph">— Key terms, frameworks and principles</span><br>
+<span class="pv-neutral">3. Deep dive</span> <span class="ph">— Processes, systems, tools and real-world application</span><br>
+<span class="pv-neutral">4. Real examples</span> <span class="ph">— How actual factories or shops handle this</span><br>
+<span class="pv-neutral">5. Templates & tools</span> <span class="ph">— Any forms, checklists or formats I should know</span><br>
+<span class="pv-neutral">6. Common mistakes</span> <span class="ph">— What to avoid at small and large scale</span><br>
+<span class="pv-neutral">7. What's next</span> <span class="ph">— How this connects to the next business lesson</span>
+      </div>
+
+    </div>
+    <button class="copy-btn" onclick="copyPrompt()">⌘ Copy prompt template</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TRACK I — CRAFT
+══════════════════════════════════════════ -->
+<section class="track-section craft-track" id="craft">
+  <div class="track-header">
+    <div class="track-title-block">
+      <div class="track-number">I</div>
+      <div class="track-name">CRAFT</div>
+      <p class="track-tagline">The art and science of making — from raw fibers to finished garments. Master the hands-on knowledge of every textile professional.</p>
+    </div>
+    <div class="track-meta">
+      <div class="meta-num" id="craft-total">—</div>
+      <div class="meta-label">total lessons</div>
+    </div>
+  </div>
+  <div class="modules" id="craft-modules"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TRACK II — INDUSTRY
+══════════════════════════════════════════ -->
+<section class="track-section industry-track" id="industry">
+  <div class="track-header">
+    <div class="track-title-block">
+      <div class="track-number">II</div>
+      <div class="track-name">INDUSTRY</div>
+      <p class="track-tagline">The business engine behind the craft — from production lines to P&Ls. Everything you need to run a real textile operation.</p>
+    </div>
+    <div class="track-meta">
+      <div class="meta-num" id="industry-total">—</div>
+      <div class="meta-label">total lessons</div>
+    </div>
+  </div>
+  <div class="modules" id="industry-modules"></div>
+</section>
+
+<!-- PROMPT GUIDE -->
+<section class="prompt-guide-section">
+  <div class="section-eyebrow">// Prompt engineering guide</div>
+  <h2 style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:0.5rem;">Getting the most out of every lesson</h2>
+  <p style="color:var(--text-muted); font-weight:300; font-size:0.95rem; max-width:600px; line-height:1.75; margin-bottom:0;">Use these modifiers to customize how Claude teaches you any lesson — go deeper, get simpler, or request different formats.</p>
+
+  <div class="guide-grid">
+    <div class="guide-card craft-card">
+      <div class="guide-card-title">⬡ Craft Track — modifiers</div>
+      <p>Add any of these phrases to your lesson prompt to change the depth or format of the response.</p>
+      <div class="mini-prompt">
+"...and <span class="mp-craft">include a materials list</span> I can source locally."<br>
+"...focus on <span class="mp-craft">hand techniques</span>, not industrial."<br>
+"...explain it as if I have <span class="mp-craft">zero experience</span>."<br>
+"...include <span class="mp-craft">historical context</span> and origins."<br>
+"...give me a <span class="mp-craft">step-by-step workshop</span> format."<br>
+"...compare <span class="mp-craft">at least 3 techniques</span> side by side."
+      </div>
+    </div>
+    <div class="guide-card industry-card">
+      <div class="guide-card-title">⬡ Industry Track — modifiers</div>
+      <p>Add these to any industry lesson to tailor the content to your specific business context.</p>
+      <div class="mini-prompt">
+"...apply this to a <span class="mp-industry">small shop under 10 employees</span>."<br>
+"...include a <span class="mp-industry">ready-to-use template</span> or form."<br>
+"...give me <span class="mp-industry">KPIs I should be tracking</span>."<br>
+"...compare <span class="mp-industry">Mexico vs US</span> standards."<br>
+"...include <span class="mp-industry">software tools</span> commonly used."<br>
+"...give <span class="mp-industry">real cost examples</span> in USD."
+      </div>
+    </div>
+  </div>
+
+  <div class="full-prompt-box">
+    <div class="fpb-header">
+      <span class="fpb-title">// Master prompt — copy & customize</span>
+    </div>
+    <div class="fpb-body">
+<span class="com"># ─────────────────────────────────────────</span><br>
+<span class="com"># TEXTILE MASTERY — Lesson Request</span><br>
+<span class="com"># ─────────────────────────────────────────</span><br><br>
+<span class="key">Track:</span>        <span class="var">[CRAFT]</span> <span class="com">or</span> <span class="var-b">[INDUSTRY]</span><br>
+<span class="key">Lesson Code:</span>  <span class="var">C2.L3</span>  <span class="com">← example</span><br>
+<span class="key">Lesson Title:</span> <span class="str">"Woven Fabric Structures — Plain, Twill & Satin"</span><br>
+<span class="key">My Level:</span>     <span class="com">[complete beginner / some experience / intermediate]</span><br>
+<span class="key">Format:</span>       <span class="com">[full lesson / summary / Q&A / workshop]</span><br>
+<span class="key">Focus:</span>        <span class="com">[theory / practical / both]</span><br>
+<span class="key">Extra:</span>        <span class="com">[any modifier from the guide above]</span><br><br>
+<span class="com"># Paste this at the start of a new conversation</span><br>
+<span class="com"># or continue here — I'll remember your context.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Textile Mastery Syllabus · Built for self-directed learning · Powered by Claude</p>
+</footer>
+
+<script>
+// ══════════════════════════════════
+// DATA
+// ══════════════════════════════════
+
+const craftModules = [
+  {
+    code: "C1",
+    title: "Foundations of Textile Science",
+    lessons: [
+      { code: "C1.L1", title: "What is a textile?", desc: "The complete world of textiles — fibers, yarns, fabrics, and finished goods. Scope and vocabulary.", tags: ["theory"] },
+      { code: "C1.L2", title: "Natural fibers: plant-based", desc: "Cotton, linen, hemp, jute, ramie — origin, cultivation, properties, and uses.", tags: ["theory", "technical"] },
+      { code: "C1.L3", title: "Natural fibers: animal-based", desc: "Wool, silk, cashmere, alpaca, mohair — sourcing, grading, and characteristics.", tags: ["theory", "technical"] },
+      { code: "C1.L4", title: "Synthetic & man-made fibers", desc: "Polyester, nylon, acrylic, rayon, lyocell — production processes and performance properties.", tags: ["theory", "technical"] },
+      { code: "C1.L5", title: "Fiber blends & performance fabrics", desc: "Why fibers are blended, blend ratios, and the world of technical & performance textiles.", tags: ["theory", "technical"] },
+      { code: "C1.L6", title: "Yarn construction", desc: "Spinning methods, yarn counts, ply, twist direction, and how yarn structure affects fabric behavior.", tags: ["theory", "technical"] },
+    ]
+  },
+  {
+    code: "C2",
+    title: "Fabric Construction",
+    lessons: [
+      { code: "C2.L1", title: "How fabrics are made — overview", desc: "The three main families: woven, knit, and non-woven. Key differences in structure and end-use.", tags: ["theory"] },
+      { code: "C2.L2", title: "Woven fabrics — the loom & the weave", desc: "Warp and weft, how a loom works, and understanding fabric count and density.", tags: ["theory", "technical"] },
+      { code: "C2.L3", title: "Woven fabric structures", desc: "Plain weave, twill, satin, jacquard, dobby — how each structure looks, feels, and performs.", tags: ["theory", "technical"] },
+      { code: "C2.L4", title: "Knit fabrics — weft vs. warp knit", desc: "Jersey, rib, interlock, fleece, mesh — loop structures, stretch behavior, and applications.", tags: ["theory", "technical"] },
+      { code: "C2.L5", title: "Non-woven & specialty fabrics", desc: "Felt, bonded, laminated, and technical non-wovens. Where and why they're used.", tags: ["theory", "technical"] },
+      { code: "C2.L6", title: "Reading a fabric label & spec sheet", desc: "Fiber content, weight (GSM/oz), width, care symbols, and how to read a mill spec sheet.", tags: ["practical", "technical"] },
+    ]
+  },
+  {
+    code: "C3",
+    title: "Color, Dyeing & Surface Treatments",
+    lessons: [
+      { code: "C3.L1", title: "Color theory for textiles", desc: "How color behaves on fabric — metamerism, fastness ratings, and color communication systems (Pantone, NCS).", tags: ["theory", "creative"] },
+      { code: "C3.L2", title: "Dyeing processes — fiber to garment", desc: "Fiber dyeing, yarn dyeing, piece dyeing, and garment dyeing — differences, results, and costs.", tags: ["technical"] },
+      { code: "C3.L3", title: "Natural dyes", desc: "Plant and mineral dyes, mordants, the natural dye process, and applications in slow fashion.", tags: ["practical", "creative"] },
+      { code: "C3.L4", title: "Printing on fabric", desc: "Screen printing, digital printing, rotary printing, discharge, and resist printing techniques.", tags: ["technical", "practical"] },
+      { code: "C3.L5", title: "Finishing processes", desc: "Washing, sanforizing, calendering, brushing, embossing, water repellency, and anti-pill treatments.", tags: ["technical"] },
+      { code: "C3.L6", title: "Sustainable dyeing & finishing", desc: "Environmental impact of conventional dyeing, waterless technologies, and eco-certifications (OEKO-TEX, GOTS).", tags: ["theory", "technical"] },
+    ]
+  },
+  {
+    code: "C4",
+    title: "Pattern Making & Garment Construction",
+    lessons: [
+      { code: "C4.L1", title: "Introduction to pattern making", desc: "Flat pattern vs. draping, tools of the trade, grain lines, seam allowances, and notches.", tags: ["practical", "technical"] },
+      { code: "C4.L2", title: "Body measurements & size systems", desc: "How to take measurements, size grading basics, and international sizing standards.", tags: ["practical", "technical"] },
+      { code: "C4.L3", title: "Basic pattern blocks (slopers)", desc: "Bodice, sleeve, trouser, and skirt blocks — what they are and how to draft them.", tags: ["practical", "technical"] },
+      { code: "C4.L4", title: "Pattern manipulation & design", desc: "Dart manipulation, slash-and-spread, adding volume, and translating design ideas into patterns.", tags: ["practical", "creative"] },
+      { code: "C4.L5", title: "Seams, stitches & construction techniques", desc: "Every seam type, stitch type, and when to use each. Machine settings and thread selection.", tags: ["practical", "technical"] },
+      { code: "C4.L6", title: "Garment assembly sequence", desc: "The logical order of construction, stay-stitching, understitching, and professional finishing.", tags: ["practical", "technical"] },
+      { code: "C4.L7", title: "Linings, interlinings & interfacings", desc: "What they are, when to use them, and how to apply each correctly.", tags: ["practical", "technical"] },
+      { code: "C4.L8", title: "Closures — zippers, buttons & beyond", desc: "Every closure type: installation techniques, aesthetic considerations, and industrial applications.", tags: ["practical", "technical"] },
+    ]
+  },
+  {
+    code: "C5",
+    title: "Garment Fitting & Alterations",
+    lessons: [
+      { code: "C5.L1", title: "Fit theory & body proportions", desc: "What 'good fit' means, balance, ease types, and how posture affects garment fit.", tags: ["theory", "practical"] },
+      { code: "C5.L2", title: "Common fit problems & solutions", desc: "Diagnosing and correcting drag lines, pulls, and excess fabric in any garment.", tags: ["practical"] },
+      { code: "C5.L3", title: "Alterations — taking in, letting out", desc: "The 10 most common alterations every professional must know.", tags: ["practical"] },
+    ]
+  },
+  {
+    code: "C6",
+    title: "Fashion Design Fundamentals",
+    lessons: [
+      { code: "C6.L1", title: "The design process", desc: "Concept → research → mood board → sketch → prototype → sample. The full creative workflow.", tags: ["creative", "theory"] },
+      { code: "C6.L2", title: "Fashion illustration basics", desc: "The fashion figure (croquis), proportions, and rendering clothing in different media.", tags: ["creative", "practical"] },
+      { code: "C6.L3", title: "Design elements in fashion", desc: "Line, shape, form, color, texture, and pattern — how each creates visual impact.", tags: ["theory", "creative"] },
+      { code: "C6.L4", title: "Building a mood board & concept", desc: "Research methods, image sourcing, theme development, and presenting a coherent concept.", tags: ["creative", "practical"] },
+      { code: "C6.L5", title: "Designing a cohesive collection", desc: "Capsule logic, color stories, silhouette progression, and the rules of collection building.", tags: ["creative", "theory"] },
+      { code: "C6.L6", title: "Trend research & forecasting", desc: "How trends originate, major forecasting agencies, and how to use trend info without losing your identity.", tags: ["theory", "creative"] },
+    ]
+  },
+  {
+    code: "C7",
+    title: "Sustainability & Ethics in Craft",
+    lessons: [
+      { code: "C7.L1", title: "The environmental cost of fashion", desc: "Water use, chemical waste, carbon footprint — the full picture by category and material.", tags: ["theory"] },
+      { code: "C7.L2", title: "Sustainable materials guide", desc: "Organic cotton, recycled synthetics, Tencel, Piñatex, mushroom leather — honest pros and cons.", tags: ["theory", "technical"] },
+      { code: "C7.L3", title: "Zero-waste pattern making", desc: "Design-led approaches to eliminating fabric waste at the pattern stage.", tags: ["practical", "creative"] },
+      { code: "C7.L4", title: "Certifications & standards", desc: "GOTS, OEKO-TEX, Fair Trade, Cradle to Cradle — what each certifies and what it costs.", tags: ["theory", "technical"] },
+    ]
+  },
+];
+
+const industryModules = [
+  {
+    code: "I1",
+    title: "Understanding the Textile Industry",
+    lessons: [
+      { code: "I1.L1", title: "The global textile supply chain", desc: "Fiber → yarn → fabric → cut & sew → retail. Who does what, where, and why.", tags: ["theory", "business"] },
+      { code: "I1.L2", title: "Types of textile businesses", desc: "Mill, cut-and-sew factory, CMT shop, brand, wholesaler, retailer — roles and margins.", tags: ["theory", "business"] },
+      { code: "I1.L3", title: "Key industry players & their roles", desc: "Brands, manufacturers, agents, sourcing companies, fabric merchants — how they interact.", tags: ["theory", "business"] },
+      { code: "I1.L4", title: "Industry terminology & documents", desc: "Tech pack, BOM, PO, MOQ, FOB, CIF, L/C — every term you'll encounter in the field.", tags: ["technical", "business"] },
+    ]
+  },
+  {
+    code: "I2",
+    title: "Starting & Structuring a Textile Business",
+    lessons: [
+      { code: "I2.L1", title: "Choosing your business model", desc: "CMT, OEM, ODM, own brand — what each means, required capital, and risk profile.", tags: ["business", "theory"] },
+      { code: "I2.L2", title: "Legal structure & registration", desc: "Business entity types, fiscal registration, IMSS, SAT basics (Mexico context), and IP basics.", tags: ["business", "technical"] },
+      { code: "I2.L3", title: "Setting up a workspace or shop floor", desc: "Space requirements, equipment layout, electrical needs, and ergonomic production flow.", tags: ["technical", "practical"] },
+      { code: "I2.L4", title: "Machinery guide — what to buy first", desc: "Industrial sewing machines, sergers, presses, cutting tables — the essential starter kit by business size.", tags: ["technical", "business"] },
+      { code: "I2.L5", title: "Your first hires — roles & job profiles", desc: "Operators, cutters, patternmakers, QC staff — what each role does and what to pay.", tags: ["business"] },
+    ]
+  },
+  {
+    code: "I3",
+    title: "Production Management",
+    lessons: [
+      { code: "I3.L1", title: "The production order lifecycle", desc: "From client inquiry to delivery — every step of a production order in sequence.", tags: ["business", "technical"] },
+      { code: "I3.L2", title: "Production planning & scheduling", desc: "Capacity calculation, WIP management, cut orders, and production calendars.", tags: ["technical", "business"] },
+      { code: "I3.L3", title: "The cutting room", desc: "Marker making, fabric spreading, cutting methods, and cut loss calculation.", tags: ["technical", "practical"] },
+      { code: "I3.L4", title: "Sewing line layout & assembly methods", desc: "Bundle system, progressive bundle, UPS, lean manufacturing on the floor.", tags: ["technical", "business"] },
+      { code: "I3.L5", title: "SAM — Standard Allowed Minutes", desc: "What SAM is, how to calculate it, and how to use it to price and plan production.", tags: ["technical", "business"] },
+      { code: "I3.L6", title: "Finishing, pressing & packing", desc: "Pressing standards, folding methods, poly bags, carton packing, and labeling requirements.", tags: ["technical", "practical"] },
+      { code: "I3.L7", title: "Sampling — types and process", desc: "Proto, fit, pre-production, and counter samples — when each is needed and how to manage them.", tags: ["technical", "business"] },
+    ]
+  },
+  {
+    code: "I4",
+    title: "Quality Control",
+    lessons: [
+      { code: "I4.L1", title: "Quality management fundamentals", desc: "What QC means in garment manufacturing — AQL levels, inspection points, and defect classification.", tags: ["technical", "business"] },
+      { code: "I4.L2", title: "In-line vs. end-line inspection", desc: "Where and when to inspect, how to set up a QC checkpoint on the production line.", tags: ["technical"] },
+      { code: "I4.L3", title: "AQL tables & statistical sampling", desc: "How to use AQL tables, sample sizes, and acceptable quality limits for your business.", tags: ["technical", "business"] },
+      { code: "I4.L4", title: "Common defects catalogue", desc: "Sewing, fabric, measurement, finishing and packing defects — how to identify and prevent each.", tags: ["technical"] },
+      { code: "I4.L5", title: "Building a QC system from scratch", desc: "Creating inspection checklists, defect tracking forms, and corrective action workflows.", tags: ["business", "practical"] },
+    ]
+  },
+  {
+    code: "I5",
+    title: "Costing & Pricing",
+    lessons: [
+      { code: "I5.L1", title: "Understanding garment costs", desc: "CMT cost, material cost, overhead, and the full landed cost breakdown.", tags: ["business", "technical"] },
+      { code: "I5.L2", title: "Building a cost sheet (BOM + labor)", desc: "How to calculate material consumption, waste %, labor time, and overhead per unit.", tags: ["business", "technical"] },
+      { code: "I5.L3", title: "Pricing strategies", desc: "Cost-plus, value-based, competitive pricing — when and how to use each.", tags: ["business"] },
+      { code: "I5.L4", title: "Negotiating prices with clients & suppliers", desc: "How to quote, when to push back, and how to protect your margins.", tags: ["business"] },
+      { code: "I5.L5", title: "Break-even analysis & minimum viable order", desc: "How to calculate the order size at which a job becomes profitable.", tags: ["business", "technical"] },
+    ]
+  },
+  {
+    code: "I6",
+    title: "Sourcing & Supply Chain",
+    lessons: [
+      { code: "I6.L1", title: "Fabric & material sourcing", desc: "How to find, evaluate, and qualify fabric suppliers. MOQs, lead times, and swatch approvals.", tags: ["business", "practical"] },
+      { code: "I6.L2", title: "Trims & accessories sourcing", desc: "Threads, buttons, zippers, labels, hangtags — sourcing, lead times, and minimum orders.", tags: ["business", "practical"] },
+      { code: "I6.L3", title: "Managing a supplier relationship", desc: "Vendor scorecards, payment terms, backup suppliers, and how to handle delays.", tags: ["business"] },
+      { code: "I6.L4", title: "Import & export basics", desc: "Incoterms, customs, tariff codes, and what you need to know to import fabrics or export garments.", tags: ["business", "technical"] },
+      { code: "I6.L5", title: "Local vs. nearshore vs. offshore manufacturing", desc: "Cost and risk tradeoffs of producing locally, in Mexico, or in Asia.", tags: ["business", "theory"] },
+    ]
+  },
+  {
+    code: "I7",
+    title: "Finance & Administration",
+    lessons: [
+      { code: "I7.L1", title: "Basic financial statements for manufacturers", desc: "P&L, balance sheet, and cash flow — what each shows and how to read them.", tags: ["business", "technical"] },
+      { code: "I7.L2", title: "Cash flow management in manufacturing", desc: "Why cash flow kills profitable factories, and how to manage the gap between production and payment.", tags: ["business"] },
+      { code: "I7.L3", title: "Inventory management", desc: "Raw material, WIP, and finished goods inventory — methods, systems, and common traps.", tags: ["business", "technical"] },
+      { code: "I7.L4", title: "HR & labor law basics", desc: "Hiring, contracts, IMSS, payroll, overtime, and what every textile employer must know.", tags: ["business", "technical"] },
+      { code: "I7.L5", title: "Key performance indicators (KPIs)", desc: "Efficiency rate, defect rate, on-time delivery, cost per unit — the metrics that run a factory.", tags: ["business", "technical"] },
+    ]
+  },
+  {
+    code: "I8",
+    title: "Sales, Marketing & Brand Building",
+    lessons: [
+      { code: "I8.L1", title: "Finding and landing your first clients", desc: "How to prospect, pitch, and close your first manufacturing clients.", tags: ["business"] },
+      { code: "I8.L2", title: "Building a portfolio & capability deck", desc: "What to show potential clients, how to present your factory's capabilities professionally.", tags: ["business", "creative"] },
+      { code: "I8.L3", title: "Trade shows & industry events", desc: "Which shows matter, how to exhibit vs. attend, and how to turn leads into orders.", tags: ["business"] },
+      { code: "I8.L4", title: "Building a brand around a manufacturing business", desc: "Positioning, naming, identity, and why even factories need a brand story.", tags: ["business", "creative"] },
+      { code: "I8.L5", title: "Digital presence for a textile business", desc: "Website, LinkedIn, Instagram — what content to create and how to attract the right clients.", tags: ["business", "creative"] },
+      { code: "I8.L6", title: "Contracts & client agreements", desc: "What to include in a production agreement, deposit structures, change orders, and dispute basics.", tags: ["business", "technical"] },
+    ]
+  },
+];
+
+// ══════════════════════════════════
+// RENDER
+// ══════════════════════════════════
+
+// ── Lesson file map ──────────────────────────────────────────
+const lessonFiles = {
+  'C1.L1': 'C1L1.html',
+  'C1.L2': 'C1L2.html',
+  'C1.L3': 'C1L3.html',
+  'C1.L4': 'C1L4.html',
+  'C1.L5': 'C1L5.html',
+  'C1.L6': 'C1L6.html',
+  'C2.L1': 'C2L1.html',
+  'C2.L2': 'C2L2.html',
+};
+
+function buildDotTag(tags) {
+  return tags.map(t => `<span class="lesson-tag tag-${t}">${t}</span>`).join('');
+}
+
+function toggleLesson(id, btn) {
+  const wrap = document.getElementById(id);
+  const isOpen = wrap.style.display === 'block';
+  wrap.style.display = isOpen ? 'none' : 'block';
+  btn.textContent   = isOpen ? '📖 Open Lesson' : '✕  Close Lesson';
+  btn.classList.toggle('lesson-btn-open', !isOpen);
+  if (!isOpen) {
+    setTimeout(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+}
+
+function renderModules(modules, containerId, track) {
+  const container = document.getElementById(containerId);
+  let totalLessons = 0;
+
+  modules.forEach((mod, mi) => {
+    totalLessons += mod.lessons.length;
+    const div = document.createElement('div');
+    div.className = 'module';
+
+    const lessonsHTML = mod.lessons.map((l) => {
+      const embedId  = 'embed_' + l.code.replace(/\./g, '_');
+      const file     = lessonFiles[l.code];
+      const btnHTML  = file ? `
+        <button class="lesson-open-btn" onclick="toggleLesson('${embedId}', this)">📖 Open Lesson</button>
+        <div id="${embedId}" class="lesson-embed-wrap" style="display:none;">
+          <iframe src="${file}" class="lesson-iframe" loading="lazy"></iframe>
+        </div>` : '';
+
+      return `
+        <div class="lesson">
+          <div class="lesson-num">${l.code}</div>
+          <div class="lesson-content">
+            <div class="lesson-title">${l.title}</div>
+            <div class="lesson-desc">${l.desc}</div>
+            <div class="lesson-tags">${buildDotTag(l.tags)}</div>
+            ${btnHTML}
+          </div>
+        </div>`;
+    }).join('');
+
+    div.innerHTML = `
+      <div class="module-header" onclick="toggleModule(this)">
+        <span class="module-num">${mod.code}</span>
+        <span class="module-title">${mod.title}</span>
+        <span class="module-count">${mod.lessons.length} lessons</span>
+        <span class="module-chevron">▼</span>
+      </div>
+      <div class="module-lessons">${lessonsHTML}</div>
+    `;
+    container.appendChild(div);
+  });
+
+  return totalLessons;
+}
+
+const craftTotal = renderModules(craftModules, 'craft-modules', 'craft');
+const industryTotal = renderModules(industryModules, 'industry-modules', 'industry');
+
+document.getElementById('craft-total').textContent = craftTotal;
+document.getElementById('industry-total').textContent = industryTotal;
+
+// Stats row
+const statsRow = document.getElementById('stats-row');
+statsRow.innerHTML = `
+  <div class="stat-item">
+    <div class="stat-num craft-col">${craftModules.length + industryModules.length}</div>
+    <div class="stat-label">Modules</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num craft-col">${craftTotal + industryTotal}</div>
+    <div class="stat-label">Total Lessons</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num craft-col">${craftTotal}</div>
+    <div class="stat-label">Craft Lessons</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num industry-col">${industryTotal}</div>
+    <div class="stat-label">Industry Lessons</div>
+  </div>
+`;
+
+function toggleModule(header) {
+  const module = header.parentElement;
+  module.classList.toggle('open');
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.prompt-example').forEach(e => e.classList.remove('active'));
+  document.querySelector('.ptab-' + tab).classList.add('active');
+  document.getElementById('pe-' + tab).classList.add('active');
+}
+
+function copyPrompt() {
+  const craftPrompt = `You are a master textile designer and educator.
+Teach me lesson [LESSON CODE] from the Craft track:
+"[LESSON TITLE]"
+
+Structure the lesson as follows:
+1. Overview — What this lesson covers and why it matters
+2. Core concepts — All key terms and principles explained clearly
+3. Deep dive — Technical details, processes, materials
+4. Visual references — Describe what I should look up or observe
+5. Practical exercise — Something I can do or practice at home/studio
+6. Pro tips — Industry insights and common mistakes to avoid
+7. What's next — How this lesson connects to the next one`;
+
+  navigator.clipboard.writeText(craftPrompt).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '⌘ Copy prompt template', 2000);
+  });
+}
+</script>
+</body>
+</html>

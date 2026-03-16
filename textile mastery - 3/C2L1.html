@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C2.L1 — How Fabrics Are Made: Overview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f5f0;
+    --bg2: #eeebe3;
+    --ink: #161410;
+    --ink-mid: #3e3830;
+    --ink-soft: #847a6e;
+    --woven: #2a5a8a;
+    --woven-light: #dde8f5;
+    --knit: #6a3a8a;
+    --knit-light: #ede0f5;
+    --nonwoven: #2a7a5a;
+    --nonwoven-light: #d8f0e8;
+    --accent: #2a5a8a;
+    --warn: #c43a3a;
+    --border: #ddd8ce;
+    --border-dark: #c0b8a8;
+    --gold: #9a8040;
+    --gold-light: #f5edd5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  .top-nav { background: var(--ink); padding: 0.7rem 2rem; display: flex; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
+  .nav-course { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #504840; }
+  .nav-sep { color: #302820; font-size: 0.6rem; }
+  .nav-lesson { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6a9ad4; }
+  .nav-links { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-link { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: #504840; text-decoration: none; padding: 0.25rem 0.6rem; border: 1px solid #302820; border-radius: 3px; transition: all 0.15s; }
+  .nav-link:hover { color: var(--bg); background: #302820; }
+
+  /* ── HERO ── */
+  .hero { background: var(--ink); color: var(--bg); padding: 5rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 35%, rgba(42,90,138,0.2) 0%, transparent 55%); pointer-events: none; }
+  .hero::after { content: 'WOVEN · KNIT · NONWOVEN'; position: absolute; right: -1rem; bottom: -1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 900; opacity: 0.04; white-space: nowrap; pointer-events: none; }
+  .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .lesson-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; background: rgba(42,90,138,0.22); color: #6a9ad4; border: 1px solid rgba(42,90,138,0.38); padding: 0.3rem 0.8rem; border-radius: 3px; }
+  .module-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #504840; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 6.5vw, 5.8rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 1rem; }
+  .hero h1 em { font-style: italic; color: #6a9ad4; }
+  .hero-subtitle { font-size: 1rem; color: #6e6860; font-weight: 300; max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .hero-tag { font-size: 0.68rem; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; border: 1px solid; }
+  .tag-woven { background: rgba(42,90,138,0.12); color: #6a9ad4; border-color: rgba(42,90,138,0.3); }
+  .tag-knit { background: rgba(106,58,138,0.12); color: #aa7ad4; border-color: rgba(106,58,138,0.3); }
+  .tag-nw { background: rgba(42,122,90,0.12); color: #5abf90; border-color: rgba(42,122,90,0.3); }
+
+  /* ── TOC BAR ── */
+  .toc-bar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1.2rem 3rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc-item { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 3px; background: white; transition: all 0.15s; }
+  .toc-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── CONTENT ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 0 2rem 6rem; }
+  .lesson-section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); background: var(--bg2); border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 3px; flex-shrink: 0; margin-top: 0.5rem; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--woven); margin-bottom: 0.3rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; line-height: 1.05; color: var(--ink); }
+
+  /* ── PROSE ── */
+  .prose p { font-size: 1rem; line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin-bottom: 1.3rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .prose em { font-style: italic; color: var(--woven); }
+  .prose h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); margin: 2rem 0 0.8rem; }
+  .prose h4 { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--woven); margin: 1.5rem 0 0.5rem; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-radius: 6px; padding: 1.4rem 1.6rem; margin: 1.8rem 0; border-left: 4px solid; }
+  .callout-why { background: var(--woven-light); border-color: var(--woven); }
+  .callout-knit { background: var(--knit-light); border-color: var(--knit); }
+  .callout-nw { background: var(--nonwoven-light); border-color: var(--nonwoven); }
+  .callout-note { background: var(--bg2); border-color: var(--border-dark); }
+  .callout-gold { background: var(--gold-light); border-color: var(--gold); }
+  .callout-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; }
+  .callout-why .callout-label { color: var(--woven); }
+  .callout-knit .callout-label { color: var(--knit); }
+  .callout-nw .callout-label { color: var(--nonwoven); }
+  .callout-note .callout-label { color: var(--ink-soft); }
+  .callout-gold .callout-label { color: var(--gold); }
+  .callout p { font-size: 0.92rem; line-height: 1.7; margin: 0; }
+  .callout-why p { color: #0a1a3a; }
+  .callout-knit p { color: #2a0a3a; }
+  .callout-nw p { color: #0a2a18; }
+  .callout-note p { color: var(--ink-mid); }
+  .callout-gold p { color: #2a2008; }
+
+  /* ── THREE FAMILIES SPLIT ── */
+  .three-split { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.8rem 0; }
+  .family-block { background: white; padding: 1.5rem; transition: background 0.15s; }
+  .family-block:hover { filter: brightness(0.98); }
+  .fb-woven { border-top: 4px solid var(--woven); }
+  .fb-knit { border-top: 4px solid var(--knit); }
+  .fb-nw { border-top: 4px solid var(--nonwoven); }
+  .fb-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.4rem; font-weight: 600; }
+  .fb-woven .fb-label { color: var(--woven); }
+  .fb-knit .fb-label { color: var(--knit); }
+  .fb-nw .fb-label { color: var(--nonwoven); }
+  .fb-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+  .fb-principle { font-size: 0.82rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; margin-bottom: 0.8rem; }
+  .fb-share { font-size: 0.72rem; font-family: 'DM Mono', monospace; padding: 0.2rem 0.5rem; border-radius: 3px; font-weight: 600; }
+  .fb-woven .fb-share { background: var(--woven-light); color: var(--woven); }
+  .fb-knit .fb-share { background: var(--knit-light); color: var(--knit); }
+  .fb-nw .fb-share { background: var(--nonwoven-light); color: var(--nonwoven); }
+
+  /* ── CONCEPT GRID ── */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.8rem 0; }
+  .concept-card { background: white; padding: 1.3rem; transition: background 0.15s; }
+  .concept-card:hover { background: var(--woven-light); }
+  .concept-term { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--woven); margin-bottom: 0.15rem; }
+  .concept-sub { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .concept-def { font-size: 0.83rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+  .concept-ex { margin-top: 0.5rem; font-size: 0.75rem; font-style: italic; color: var(--ink-soft); border-top: 1px solid var(--border); padding-top: 0.4rem; }
+
+  /* ── COMPARISON TABLE ── */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 1.5rem 0; }
+  .ref-table th { text-align: left; padding: 0.65rem 1rem; background: var(--bg2); font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--border-dark); }
+  .ref-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-mid); vertical-align: top; font-weight: 300; line-height: 1.55; }
+  .ref-table tr:hover td { background: var(--woven-light); }
+  .ref-table td:first-child { font-weight: 600; color: var(--woven); font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+
+  /* ── STRUCTURE DIAGRAM ── */
+  .structure-vis { background: var(--ink); border-radius: 8px; padding: 2rem; margin: 1.8rem 0; }
+  .sv-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #504840; margin-bottom: 1.5rem; }
+  .sv-row { display: grid; grid-template-columns: 110px 1fr; gap: 1.5rem; align-items: start; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #201810; }
+  .sv-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .sv-diagram { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .sv-diagram-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; text-align: center; }
+  .sv-woven-label { color: #6a9ad4; }
+  .sv-knit-label { color: #aa7ad4; }
+  .sv-nw-label { color: #5abf90; }
+  .sv-grid { display: grid; gap: 2px; }
+  .sv-h { height: 8px; border-radius: 2px; }
+  .sv-v { width: 8px; border-radius: 2px; display: inline-block; }
+  .sv-info { }
+  .sv-info-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .sv-woven-row .sv-info-title { color: #6a9ad4; }
+  .sv-knit-row .sv-info-title { color: #aa7ad4; }
+  .sv-nw-row .sv-info-title { color: #5abf90; }
+  .sv-info-text { font-size: 0.82rem; color: #8a7a68; font-weight: 300; line-height: 1.6; }
+  .sv-info-props { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .sv-prop { font-family: 'DM Mono', monospace; font-size: 0.62rem; padding: 0.15rem 0.4rem; border-radius: 3px; }
+  .sv-woven-row .sv-prop { background: rgba(42,90,138,0.2); color: #6a9ad4; }
+  .sv-knit-row .sv-prop { background: rgba(106,58,138,0.2); color: #aa7ad4; }
+  .sv-nw-row .sv-prop { background: rgba(42,122,90,0.2); color: #5abf90; }
+
+  /* ── STYLED LIST ── */
+  .styled-list { list-style: none; margin: 1rem 0 1.3rem; padding: 0; }
+  .styled-list li { display: flex; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .styled-list li:last-child { border-bottom: none; }
+  .list-marker { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--woven); background: var(--woven-light); padding: 0.1rem 0.35rem; border-radius: 2px; flex-shrink: 0; margin-top: 0.15rem; font-weight: 500; }
+
+  /* ── PRACTICE BOX ── */
+  .practice-box { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 2rem 2.5rem; margin: 1.8rem 0; }
+  .practice-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6a9ad4; margin-bottom: 0.6rem; }
+  .practice-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 1rem; line-height: 1.1; }
+  .practice-box p { color: #6e6860; font-weight: 300; font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.8rem; }
+  .practice-steps { list-style: none; padding: 0; margin: 1.2rem 0; }
+  .practice-steps li { display: flex; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #201810; font-size: 0.88rem; color: #9a8a78; font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .practice-steps li:last-child { border-bottom: none; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #6a9ad4; flex-shrink: 0; padding-top: 0.1rem; min-width: 24px; }
+
+  /* ── PRO TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .tip-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-top: 3px solid var(--woven); transition: all 0.2s; }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .tip-card.knit-tip { border-top-color: var(--knit); }
+  .tip-card.nw-tip { border-top-color: var(--nonwoven); }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .tip-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .tip-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── TAKEAWAYS ── */
+  .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .takeaway-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-left: 4px solid var(--woven); }
+  .takeaway-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--border-dark); line-height: 1; margin-bottom: 0.3rem; }
+  .takeaway-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .takeaway-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── RESOURCES ── */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.8rem; }
+  .resource-group { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rg-head { background: var(--bg2); padding: 0.8rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .resource-item { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: var(--bg); }
+  .ri-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.12rem; color: var(--ink); }
+  .ri-author { font-size: 0.73rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.25rem; }
+  .ri-desc { font-size: 0.78rem; color: var(--ink-mid); font-weight: 300; line-height: 1.55; }
+  .ri-why { margin-top: 0.4rem; font-size: 0.73rem; font-family: 'DM Mono', monospace; color: var(--woven); background: var(--woven-light); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: var(--woven-light); border: 1px solid rgba(42,90,138,0.2); border-radius: 8px; padding: 2rem 2.5rem; margin: 2rem 0; }
+  .summary-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--woven); margin-bottom: 1rem; }
+  .summary-box p { font-size: 0.93rem; color: #0a1a3a; font-weight: 300; line-height: 1.75; margin-bottom: 0.7rem; }
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ── NEXT CARD ── */
+  .next-card { background: var(--ink); border-radius: 8px; padding: 2.5rem; margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+  .next-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #302820; margin-bottom: 0.5rem; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 0.8rem; line-height: 1.1; }
+  .next-prereqs { list-style: none; padding: 0; }
+  .next-prereqs li { font-size: 0.85rem; color: #6e6860; font-weight: 300; padding: 0.3rem 0; display: flex; gap: 0.5rem; border-bottom: 1px solid #161410; }
+  .next-prereqs li:last-child { border-bottom: none; }
+  .prereq-check { color: #6a9ad4; }
+  .next-badge { background: rgba(42,90,138,0.15); border: 1px solid rgba(42,90,138,0.25); border-radius: 6px; padding: 1rem 1.5rem; text-align: center; flex-shrink: 0; }
+  .nb-code { font-family: 'DM Mono', monospace; font-size: 1.4rem; color: #6a9ad4; font-weight: 500; display: block; margin-bottom: 0.3rem; }
+  .nb-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #302820; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .toc-bar, .content { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .three-split { grid-template-columns: 1fr; }
+    .sv-row { grid-template-columns: 1fr; }
+    .next-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-course">Textile Mastery</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Track I — Craft</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Module C2</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-lesson">C2.L1</span>
+  <nav class="nav-links">
+    <a href="#big-picture" class="nav-link">Why it matters</a>
+    <a href="#concepts" class="nav-link">Concepts</a>
+    <a href="#deep-dive" class="nav-link">Deep dive</a>
+    <a href="#guide" class="nav-link">Full guide</a>
+    <a href="#synthesis" class="nav-link">Synthesis</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-meta">
+    <span class="lesson-badge">C2.L1</span>
+    <span class="module-badge">Module C2 — Fabric Construction · Lesson 1 of 6 · First lesson of Module C2</span>
+  </div>
+  <h1>How Fabrics<br>Are <em>Made</em></h1>
+  <p class="hero-subtitle">The three families of fabric construction — woven, knit, and non-woven — their structural principles, key differences, and why understanding fabric structure is the foundation for every design, production, and sourcing decision that follows.</p>
+  <div class="hero-tags">
+    <span class="hero-tag tag-woven">Woven</span>
+    <span class="hero-tag tag-knit">Knit</span>
+    <span class="hero-tag tag-nw">Non-woven</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <a href="#big-picture" class="toc-item">01 · Why it matters</a>
+  <a href="#lesson" class="toc-item">02 · Overview</a>
+  <a href="#concepts" class="toc-item">03 · Key concepts</a>
+  <a href="#deep-dive" class="toc-item">04 · Deep dive</a>
+  <a href="#guide" class="toc-item">05 · Complete guide</a>
+  <a href="#practice" class="toc-item">06 · Practice</a>
+  <a href="#tips" class="toc-item">07 · Pro tips</a>
+  <a href="#synthesis" class="toc-item">08 · Module synthesis</a>
+  <a href="#resources" class="toc-item">09 · Resources</a>
+  <a href="#next" class="toc-item">10 · What's next</a>
+</div>
+
+<div class="content">
+
+<!-- ══════════ 01 WHY IT MATTERS ══════════ -->
+<section class="lesson-section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-label">The Big Picture</div>
+      <h2 class="section-title">Why does this matter, and where does it fit?</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>You have just completed Module C1 — a full professional vocabulary for fiber and yarn. Now something profound happens: the material becomes the structure. In Module C2, the fibers and yarns you have studied in such detail are organized into the third level of the textile hierarchy — fabric. And the way they are organized — the construction method — determines everything about how that fabric behaves, looks, performs, and is used.</p>
+    <p>Here is a question to anchor the importance of this lesson: why does a T-shirt stretch when you pull it sideways, while a cotton dress shirt does not? Both are 100% cotton. Both may even be made from the same count yarn. The answer is entirely a construction difference — the T-shirt is knit, the shirt is woven — and understanding that difference, deeply rather than superficially, is what this module is about.</p>
+    <div class="callout callout-why">
+      <div class="callout-label">⬡ Where C2.L1 fits in the curriculum</div>
+      <p>C2.L1 is the orientation lesson for Module C2. It maps the territory — establishing the three fabric construction families (woven, knit, non-woven), explaining the structural principle of each, and drawing the key distinctions that all subsequent C2 lessons will build on. Lessons C2.L2 through C2.L6 go deep into specific construction types. This lesson gives you the framework that makes all of those deep dives coherent from the beginning.</p>
+    </div>
+    <p>In professional practice, fabric construction knowledge is used every day: when sourcing fabric and evaluating whether a structure will work for a particular garment, when communicating with mills and manufacturers about what is needed, when diagnosing fit or sewing problems that have their root in how the fabric behaves under the needle, and when making sustainability arguments about recyclability, biodegradability, or longevity. The three families you will meet in this lesson are the foundation of all of that.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 OVERVIEW ══════════ -->
+<section class="lesson-section" id="lesson">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-label">Lesson Overview</div>
+      <h2 class="section-title">What this lesson covers</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>This lesson introduces and maps the three fundamental methods by which yarns (or fibers) are organized into fabric. It establishes the structural principle of each family, the key properties that flow from that principle, and the end-use applications each family naturally serves. It is deliberately broad — the depth for each family comes in subsequent lessons.</p>
+  </div>
+  <ul class="styled-list">
+    <li><span class="list-marker">01</span> Name and define the three fabric construction families: woven, knit, and non-woven</li>
+    <li><span class="list-marker">02</span> Explain the structural principle of each family — what holds the fabric together and why that determines its behavior</li>
+    <li><span class="list-marker">03</span> Identify any fabric as woven, knit, or non-woven by examining its structure, stretch behavior, and edge behavior (fraying vs. not fraying)</li>
+    <li><span class="list-marker">04</span> Understand why woven fabrics have limited stretch on-grain, why knits stretch, and why non-wovens behave differently from both</li>
+    <li><span class="list-marker">05</span> Connect fabric construction to end-use: which family is appropriate for structured tailoring, which for body-conforming garments, which for disposable or industrial applications</li>
+    <li><span class="list-marker">06</span> Understand what "grain" means in a woven fabric, what "course" and "wale" mean in a knit, and why these structural terms affect pattern making and cutting</li>
+    <li><span class="list-marker">07</span> Know the market share of each construction family in global textile production and why that distribution exists</li>
+  </ul>
+
+  <div class="three-split">
+    <div class="family-block fb-woven">
+      <div class="fb-label">Family 01</div>
+      <div class="fb-title">Woven</div>
+      <div class="fb-principle">Two perpendicular yarn systems interlaced at right angles. The warp runs lengthwise; the weft runs crosswise. Structure is stable, minimal on-grain stretch.</div>
+      <span class="fb-share">~40% of global production</span>
+    </div>
+    <div class="family-block fb-knit">
+      <div class="fb-label">Family 02</div>
+      <div class="fb-title">Knit</div>
+      <div class="fb-principle">One or more yarns looped continuously into interlocking rows. The loop structure can expand and contract — inherent stretch in one or more directions.</div>
+      <span class="fb-share">~55% of global production</span>
+    </div>
+    <div class="family-block fb-nw">
+      <div class="fb-label">Family 03</div>
+      <div class="fb-title">Non-woven</div>
+      <div class="fb-principle">Fibers bonded directly into a sheet without forming yarn first. No interlacing or looping — bonded by heat, chemicals, or mechanical entanglement.</div>
+      <span class="fb-share">~5% of apparel; dominant in industrial/medical</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 KEY CONCEPTS ══════════ -->
+<section class="lesson-section" id="concepts">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-label">Core Vocabulary</div>
+      <h2 class="section-title">Key concepts & terms</h2>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-term">Warp</div>
+      <div class="concept-sub">the lengthwise yarns in a woven fabric</div>
+      <div class="concept-def">The set of yarns that run parallel to the fabric's length, threaded through the loom under tension before weaving begins. The warp direction is typically stronger (warp yarns are held under tension and must withstand the weaving stress) and has the least stretch. Fabric grain in pattern making is typically aligned with the warp.</div>
+      <div class="concept-ex">Ex: In a pair of trousers, the warp runs from waist to hem — the straight grain direction.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Weft</div>
+      <div class="concept-sub">the crosswise yarns in a woven fabric</div>
+      <div class="concept-def">The set of yarns that pass back and forth through the warp during weaving, at right angles to the warp direction. Also called "fill" or "filling" in North American usage. The weft direction typically has slightly more stretch than warp (less tension during production) and is the cross-grain direction in pattern making.</div>
+      <div class="concept-ex">Ex: The crosswise stretch you feel in a woven cotton shirt when you pull it horizontally is the weft direction.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Selvage</div>
+      <div class="concept-sub">the finished lengthwise edge of a woven fabric</div>
+      <div class="concept-def">The self-finished edge running parallel to the warp, produced automatically during weaving as the weft turns around at each end of its pass. The selvage does not fray and is typically denser than the main fabric body. It is used as a reference for straight grain in cutting and is the most stable part of the fabric width.</div>
+      <div class="concept-ex">Ex: When you fold fabric to cut a garment piece, you typically align one edge with the selvage to ensure straight grain.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Grain</div>
+      <div class="concept-sub">the direction of yarns in a woven fabric</div>
+      <div class="concept-def">The orientation of the warp and weft yarns. Straight grain = parallel to warp. Cross grain = parallel to weft. Bias grain = 45° to both warp and weft — the direction of maximum stretch in a woven fabric. Cutting on the bias dramatically changes how a woven fabric drapes and conforms to the body.</div>
+      <div class="concept-ex">Ex: Bias-cut silk gowns are cut at 45° to the selvage — the fabric flows over the body differently than on straight grain.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Course</div>
+      <div class="concept-sub">horizontal row of loops in a knit</div>
+      <div class="concept-def">The row of loops running across the width of a knit fabric, produced in one pass of the yarn carrier. Courses are the knit equivalent of the weft in woven fabrics. Course count (courses per inch or per centimeter) is one measure of knit density — more courses per inch = tighter, denser, heavier fabric.</div>
+      <div class="concept-ex">Ex: When a knit fabric unravels horizontally, it runs along the course direction.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Wale</div>
+      <div class="concept-sub">vertical column of loops in a knit</div>
+      <div class="concept-def">The column of loops running along the length of a knit fabric, one on top of another in successive courses. Wales are the knit equivalent of the warp. Wale count (wales per inch) is the other measure of knit density. In corduroy, the raised ridges are literally called wales — the same structural term applied to a fabric with visible rib construction.</div>
+      <div class="concept-ex">Ex: "14-wale corduroy" has 14 ridges per inch across the fabric width.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Stitch density</div>
+      <div class="concept-sub">courses × wales per unit area</div>
+      <div class="concept-def">The combination of courses per inch and wales per inch that defines how tightly packed the loops are in a knit fabric. Higher stitch density = more loops per square inch = heavier, denser, less stretchy fabric. Lower stitch density = fewer loops per square inch = lighter, more open, stretchier structure.</div>
+      <div class="concept-ex">Ex: A fine 32-gauge knit T-shirt has far higher stitch density than a chunky 7-gauge knitwear sweater.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Thread count</div>
+      <div class="concept-sub">warp + weft yarns per square inch in a woven</div>
+      <div class="concept-def">The total number of warp and weft yarns per square inch of woven fabric. Higher thread count = more yarns per inch = finer, denser, smoother fabric. Used primarily for woven bed linens and shirtings. A 200 thread count sheet uses 100 warp + 100 weft per square inch; 400 thread count uses 200 + 200.</div>
+      <div class="concept-ex">Ex: Egyptian cotton sateen bedsheets at 400+ thread count feel dramatically smoother than 200 thread count percale.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Bonding methods</div>
+      <div class="concept-sub">how non-woven fabrics hold together</div>
+      <div class="concept-def">Non-woven fabrics are held together by one of three bonding approaches: thermal bonding (heat-sensitive fiber components melt and fuse at contact points), chemical bonding (resin or adhesive applied to bind fibers), or mechanical bonding (fibers entangled by needle-punching or hydroentanglement/spunlace). The bonding method determines the fabric's strength, flexibility, and durability.</div>
+      <div class="concept-ex">Ex: A disposable surgical mask face layer is thermally bonded melt-blown polypropylene non-woven.</div>
+    </div>
+  </div>
+
+  <div class="prose"><h4>Key differences at a glance</h4></div>
+  <table class="ref-table">
+    <thead>
+      <tr><th>Property</th><th>Woven</th><th>Knit</th><th>Non-woven</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Structure principle</td><td>Interlacing (warp × weft)</td><td>Interloping (connected loops)</td><td>Bonding (heat / chemical / mechanical)</td></tr>
+      <tr><td>On-grain stretch</td><td>Minimal</td><td>Inherent, often substantial</td><td>Varies; typically minimal to moderate</td></tr>
+      <tr><td>Bias behavior</td><td>Stretches at 45° — can be dramatic</td><td>Stretch in all directions</td><td>Isotropic — same in all directions</td></tr>
+      <tr><td>Edge behavior when cut</td><td>Frays — must be finished</td><td>Does not fray — may curl</td><td>Does not fray</td></tr>
+      <tr><td>Strength direction</td><td>Strongest on warp grain</td><td>More uniform in all directions</td><td>Dependent on bonding method</td></tr>
+      <tr><td>Pattern making approach</td><td>Grain-dependent; seam allowances for fraying</td><td>Stretch must be accounted for</td><td>No grain; non-directional cutting</td></tr>
+      <tr><td>Primary apparel use</td><td>Tailoring, structured garments, shirts, trousers</td><td>T-shirts, knitwear, activewear, hosiery</td><td>Interlinings, interfacings, disposable garments</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 04 DEEP DIVE ══════════ -->
+<section class="lesson-section" id="deep-dive">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-label">Technical Deep Dive</div>
+      <h2 class="section-title">The structural logic of each family</h2>
+    </div>
+  </div>
+
+  <!-- STRUCTURE VISUALIZATION -->
+  <div class="structure-vis">
+    <div class="sv-title">// Structural principles — how each family holds together</div>
+
+    <div class="sv-row sv-woven-row">
+      <div class="sv-diagram">
+        <svg width="80" height="80" viewBox="0 0 80 80" style="display:block;">
+          <!-- Woven grid diagram -->
+          <rect x="0" y="12" width="80" height="8" rx="2" fill="#2a5a8a" opacity="0.7"/>
+          <rect x="0" y="28" width="80" height="8" rx="2" fill="#2a5a8a" opacity="0.5"/>
+          <rect x="0" y="44" width="80" height="8" rx="2" fill="#2a5a8a" opacity="0.7"/>
+          <rect x="0" y="60" width="80" height="8" rx="2" fill="#2a5a8a" opacity="0.5"/>
+          <rect x="12" y="0" width="8" height="80" rx="2" fill="#6a9ad4" opacity="0.7"/>
+          <rect x="28" y="0" width="8" height="80" rx="2" fill="#6a9ad4" opacity="0.5"/>
+          <rect x="44" y="0" width="8" height="80" rx="2" fill="#6a9ad4" opacity="0.7"/>
+          <rect x="60" y="0" width="8" height="80" rx="2" fill="#6a9ad4" opacity="0.5"/>
+        </svg>
+        <div class="sv-diagram-label sv-woven-label">Woven</div>
+      </div>
+      <div class="sv-info">
+        <div class="sv-info-title">Woven — interlaced perpendicular yarns</div>
+        <div class="sv-info-text">Two independent yarn systems cross each other at 90° angles. The warp is set up on the loom first, under tension. The weft is then interlaced through the warp yarns, one row at a time. Each crossing point is a mechanical lock — warp and weft hold each other in place through friction at the intersection. This creates a dimensionally stable structure that resists stretching on grain but is strong and predictable in its behavior.</div>
+        <div class="sv-info-props">
+          <span class="sv-prop">Stable on-grain</span>
+          <span class="sv-prop">Strong warp direction</span>
+          <span class="sv-prop">Frays when cut</span>
+          <span class="sv-prop">Bias stretches</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-row sv-knit-row">
+      <div class="sv-diagram">
+        <svg width="80" height="80" viewBox="0 0 80 80" style="display:block;">
+          <!-- Knit loop diagram representation -->
+          <path d="M10 20 Q20 8 30 20 Q40 32 50 20 Q60 8 70 20" fill="none" stroke="#aa7ad4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M10 35 Q20 23 30 35 Q40 47 50 35 Q60 23 70 35" fill="none" stroke="#6a3a8a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M10 50 Q20 38 30 50 Q40 62 50 50 Q60 38 70 50" fill="none" stroke="#aa7ad4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M10 65 Q20 53 30 65 Q40 77 50 65 Q60 53 70 65" fill="none" stroke="#6a3a8a" stroke-width="4" stroke-linecap="round"/>
+          <!-- vertical connections -->
+          <line x1="10" y1="20" x2="10" y2="65" stroke="#aa7ad4" stroke-width="1.5" opacity="0.3"/>
+          <line x1="30" y1="20" x2="30" y2="65" stroke="#aa7ad4" stroke-width="1.5" opacity="0.3"/>
+          <line x1="50" y1="20" x2="50" y2="65" stroke="#aa7ad4" stroke-width="1.5" opacity="0.3"/>
+          <line x1="70" y1="20" x2="70" y2="65" stroke="#aa7ad4" stroke-width="1.5" opacity="0.3"/>
+        </svg>
+        <div class="sv-diagram-label sv-knit-label">Knit</div>
+      </div>
+      <div class="sv-info">
+        <div class="sv-info-title">Knit — interlocking loops</div>
+        <div class="sv-info-text">A single yarn (or multiple parallel yarns) is bent into a series of loops, each new loop pulled through the previous one to form an interlocked chain. This loop structure is the key to everything: because each loop can expand and contract without breaking the structural connection to its neighbors, the fabric inherently stretches. The extent of stretch depends on loop size (stitch length), yarn type, and the specific knit structure used.</div>
+        <div class="sv-info-props">
+          <span class="sv-prop">Inherent stretch</span>
+          <span class="sv-prop">Does not fray</span>
+          <span class="sv-prop">Can run/ladder</span>
+          <span class="sv-prop">Conforms to body</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-row sv-nw-row">
+      <div class="sv-diagram">
+        <svg width="80" height="80" viewBox="0 0 80 80" style="display:block;">
+          <!-- Non-woven random fiber representation -->
+          <line x1="5" y1="30" x2="45" y2="15" stroke="#2a7a5a" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <line x1="20" y1="10" x2="65" y2="35" stroke="#5abf90" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <line x1="0" y1="50" x2="55" y2="25" stroke="#2a7a5a" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+          <line x1="15" y1="60" x2="75" y2="40" stroke="#5abf90" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="30" y1="70" x2="70" y2="55" stroke="#2a7a5a" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          <line x1="10" y1="40" x2="80" y2="60" stroke="#5abf90" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          <line x1="40" y1="20" x2="20" y2="75" stroke="#2a7a5a" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <line x1="60" y1="10" x2="50" y2="70" stroke="#5abf90" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="32" cy="22" r="2" fill="#5abf90" opacity="0.7"/>
+          <circle cx="48" cy="38" r="2" fill="#5abf90" opacity="0.7"/>
+          <circle cx="22" cy="52" r="2" fill="#5abf90" opacity="0.7"/>
+          <circle cx="58" cy="58" r="2" fill="#5abf90" opacity="0.7"/>
+        </svg>
+        <div class="sv-diagram-label sv-nw-label">Non-woven</div>
+      </div>
+      <div class="sv-info">
+        <div class="sv-info-title">Non-woven — bonded fiber web</div>
+        <div class="sv-info-text">Individual fibers are laid into a web (either randomly or in a controlled orientation) and then bonded together through heat, adhesive, or mechanical entanglement. There is no yarn formation step — the transition is directly from fiber to fabric. The result is a sheet-like structure where the fibers are held at their contact points rather than through continuous interlacing or looping. Non-wovens are generally isotropic (same properties in all directions) and do not fray when cut.</div>
+        <div class="sv-info-props">
+          <span class="sv-prop">No grain</span>
+          <span class="sv-prop">Does not fray</span>
+          <span class="sv-prop">Often disposable</span>
+          <span class="sv-prop">Industrial / medical</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Why the structural principle determines everything else</h3>
+    <p>The structural principle of each fabric family — interlacing for wovens, interloping for knits, bonding for non-wovens — is not just a description of how the fabric is made. It is the root cause of every behavioral difference between them. Understanding why each structure behaves the way it does makes the behavior predictable and logical rather than memorized.</p>
+
+    <h3>Why wovens don't stretch on-grain</h3>
+    <p>In a woven fabric, warp and weft yarns are locked against each other at every crossing point through friction. To stretch the fabric on the warp direction, you would need to either elongate the warp yarns themselves or pull them out of the crossing points — both require force the yarn resists. The stability is structural, not chemical. This is why wovens are the choice for structured garments (tailored jackets, dress trousers, formal shirts) where dimensional stability and sharp silhouettes are required. The fabric holds its shape because the crossing points hold it there.</p>
+    <p>The exception is the <strong>bias direction</strong> — 45° to both warp and weft. At this angle, the interlacing points can shift relative to each other in a way they cannot when pulled directly along either yarn axis. The yarns do not elongate; the crossing points rotate. This is why bias-cut woven fabrics stretch and drape so dramatically differently from the same fabric cut on grain, and why bias cutting is one of the most powerful tools in garment design.</p>
+
+    <h3>Why knits stretch</h3>
+    <p>The loop structure of a knit fabric means that when you pull the fabric, the loops simply elongate — each loop can become taller or wider depending on the direction of the pull. No yarn elongates, no bonding point is stressed — the geometry of the loop changes, and when the tension is released, the loop geometry reverts. This is inherent, structural stretch, and it is why knit fabrics have become dominant in everything from T-shirts to activewear to hosiery. The stretch is not a property of the fiber (though elastic fibers like elastane amplify it) — it is a property of the loop structure itself.</p>
+    <p>The tradeoff is that knit structures can also <strong>run</strong>: if a loop is broken, the broken yarn end can be pulled through successive loops down the wale, creating a ladder or run. This is why knit fabrics need different seam finishing approaches than wovens, and why the type of stitch used to sew knit garments (a stretch stitch that can elongate with the fabric rather than breaking) matters critically in production.</p>
+
+    <h3>Why non-wovens are different from both</h3>
+    <p>Non-woven fabrics are fundamentally different from both wovens and knits because they have no yarn — there is no continuous interlaced or interloped structure to pull on or compress. The strength of a non-woven depends entirely on the density of fiber-to-fiber bonding points and the strength of each bond. This makes non-wovens relatively weak in tension (you can tear most non-woven fabrics by hand, which you cannot do with a well-woven cotton), but it also means they can be produced at very low cost, at very high speed, and in almost any fiber composition without the intermediate yarn formation step.</p>
+    <p>For apparel, non-wovens are used primarily as structural hidden layers — the interlining inside a collar band, the interfacing that gives a jacket lapel its body, the fusible web that bonds a hem. In these applications, the non-woven's low stretch, dimensional stability, and ability to be bonded to another fabric with heat are exactly what is needed. In industrial and medical applications, their low cost, easy disposability, and specific engineerable properties make them dominant materials.</p>
+
+    <h3>Market share and why it matters</h3>
+    <p>Global fabric production is split roughly 55% knit, 40% woven, and 5% non-woven (by fabric area). This distribution has shifted dramatically over the past 50 years — in 1970, woven fabrics dominated because most clothing was constructed garments. The shift to knit dominance reflects the rise of casualwear, activewear, and T-shirt culture as the global norm for everyday clothing. Understanding this shift contextualizes sourcing decisions: the global knit fabric supply chain is enormous, efficient, and commodity-priced; the woven fabric supply chain is where the premium and technical segments are disproportionately concentrated.</p>
+  </div>
+
+  <div class="callout callout-note">
+    <div class="callout-label">↳ The identification test — three checks to classify any fabric</div>
+    <p><strong>Check 1 — stretch test:</strong> Pull the fabric in all directions. Significant stretch in one or more directions = knit. Minimal on-grain stretch but stretch at 45° = woven. Consistent behavior in all directions with no significant stretch = likely non-woven.<br><strong>Check 2 — edge test:</strong> Cut a small piece and observe the raw edge. Fraying (individual yarns pulling loose) = woven. Curling but not fraying = knit. Neither fraying nor curling = non-woven.<br><strong>Check 3 — structure test:</strong> Hold the fabric up to a bright light. Regular perpendicular grid = woven. Rows of V-shapes or loops = knit. No visible regular structure = non-woven.</p>
+  </div>
+</section>
+
+<!-- ══════════ 05 COMPLETE GUIDE ══════════ -->
+<section class="lesson-section" id="guide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div>
+      <div class="section-label">Complete Written Guide</div>
+      <h2 class="section-title">How Fabrics Are Made — A complete guide</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <h3>Introduction: The Architecture of Cloth</h3>
+    <p>Every piece of fabric that has ever been used in clothing, furnishing, or industry shares a single fundamental characteristic: it is a planar structure — a flat sheet — made from something linear. That linear something is usually yarn. The planar structure is created by organizing those yarns (or, in the case of non-wovens, raw fibers) into a coherent, stable sheet through one of three possible structural principles: interlacing, interloping, or bonding.</p>
+    <p>These three principles are not equally old, equally complex, or equally common. Weaving is the oldest — evidence of woven textiles predates written history by thousands of years. Knitting arrived much later (Europe, roughly the 13th century for machine knitting's precursors). Non-woven technology is the youngest — a product of 20th-century industrial chemistry and polymer science. But all three are essential parts of the contemporary textile industry, each occupying specific markets and end-use applications that the others cannot serve as well. Understanding all three — their structural logic, their limitations, and their natural domains — is the foundation of fabric literacy.</p>
+
+    <h3>I. Woven Fabrics — Structure Through Interlacing</h3>
+    <p>Weaving creates fabric by interlacing two perpendicular systems of yarn. The first system — the warp — is set up on the loom before weaving begins: thousands of individual warp yarns are threaded through the loom's heddles and reed, held under tension along the length of the machine. The second system — the weft — is then inserted, one pick at a time, passing alternately over and under selected warp yarns according to the weave structure being produced. Each passage of the weft is beaten down against the previous one with the loom's beater, creating a dense, locked structure at every yarn intersection.</p>
+    <p>The resulting fabric has two clearly defined grain directions: the warp (parallel to the length of the fabric, strongest direction) and the weft (parallel to the width, slightly less strong, and with slightly more elongation under tension). The interaction of warp and weft at every crossing point is what gives woven fabric its characteristic stability. To stretch a woven fabric on grain, you must overcome the friction of thousands of yarn crossings per square inch — which is why wovens hold their shape under the stresses of wearing and cleaning in ways that most knit structures cannot.</p>
+    <p>The selvage — the self-finished edge running along both sides of a woven fabric as it comes off the loom — is the most visible evidence of woven structure. It is produced automatically as the weft yarn turns around at the edge of each pick. The selvage is denser than the main fabric body, does not fray, and serves as the reference line for straight grain in all pattern making and cutting operations. Every time a pattern maker draws a grain line on a pattern piece, they are referencing the invisible warp yarns that run parallel to that selvage.</p>
+    <p>The breadth of woven fabric applications is enormous. Denim is woven. Silk satin is woven. Linen canvas is woven. Chiffon georgette is woven. The diversity exists because changing the weave structure — the specific pattern of warp-over-weft and weft-over-warp at each intersection — produces dramatically different fabrics from the same yarn. A plain weave and a satin weave from identical cotton yarns feel and drape completely differently. This is the topic of C2.L2 and C2.L3, which go deep into specific weave structures. For now, the key understanding is that woven = interlaced perpendicular yarns = stable structure with defined grain directions.</p>
+
+    <h3>II. Knit Fabrics — Structure Through Interloping</h3>
+    <p>Knitting creates fabric by forming a yarn into a continuous series of loops, each new loop drawn through the previous one to create an interlocked chain. The fundamental unit of knit structure is the stitch — a single loop — and the entire character of a knit fabric is determined by how its stitches are organized in both the horizontal direction (courses) and the vertical direction (wales).</p>
+    <p>The critical structural property that distinguishes knits from all other fabric families is the behavior of the loop under tension. When you pull a knit fabric, the loops do not break or pull apart at their connections — they deform. Each loop becomes temporarily larger or smaller, taller or wider, absorbing the tension and then releasing it when the force is removed. This is the mechanical basis of knit fabric's stretch: not the elongation of the yarn itself, but the geometric flexibility of the loop structure. The yarn is passive; the loop geometry is active.</p>
+    <p>Knit fabrics divide into two structural sub-families that Module C2 will examine in detail: weft knits and warp knits. In <strong>weft knitting</strong> — the most familiar type, identical to hand knitting — a single yarn (or one yarn per needle) forms successive horizontal courses of loops. A standard T-shirt is a weft-knit structure. In <strong>warp knitting</strong> — a machine-only construction unfamiliar to most non-specialists — multiple yarns run simultaneously in the vertical direction, each forming vertical loops that are interconnected horizontally at each course. Warp knits are dimensionally more stable than weft knits and are used in tricot linings, lace, and athletic mesh fabrics.</p>
+    <p>Because knit structures stretch and conform to the body naturally, they dominate applications where fit and movement are primary concerns: T-shirts, athletic wear, hosiery, swimwear, underwear, and the majority of casual clothing. They are also significantly faster and cheaper to produce than equivalent-weight wovens, which explains their dominant market share (approximately 55% of global apparel fabric production) despite being the younger technology.</p>
+
+    <h3>III. Non-woven Fabrics — Structure Through Bonding</h3>
+    <p>Non-woven fabrics bypass the yarn formation step entirely. Individual fibers — which may be staple fibers, filaments, or a combination — are laid into a web, and that web is then consolidated into a fabric-like sheet through one of three bonding mechanisms. The web formation itself can be done in several ways: carding produces a web of aligned staple fibers; air-laying deposits fibers randomly from an air stream; spunbonding extrudes continuous filaments directly onto a moving belt; melt-blowing forces molten polymer through fine nozzles to create extremely fine fibers that self-bond on contact.</p>
+    <p>The three bonding approaches produce very different materials. <strong>Thermal bonding</strong> uses heat to melt bi-component fibers (fibers with a lower-melting outer sheath and a higher-melting core) at their intersection points, creating permanent bonds without chemicals. The result is a clean, consistent structure used in agricultural textiles, disposable hygiene products, and some interlinings. <strong>Chemical bonding</strong> applies latex, resin, or other adhesive binders to the fiber web. This produces a stiffer, more durable non-woven but with less breathability and potential chemical residue concerns. <strong>Mechanical bonding</strong> — including needle-punching (barbed needles physically entangle the fibers) and hydroentanglement/spunlace (high-pressure water jets tangle the fibers) — produces fabrics without any added chemical or heat-induced bonds. Spunlace non-wovens are the most cloth-like in feel and are used for wipes, medical dressings, and some apparel applications where washability and tactile quality matter.</p>
+    <p>In apparel, non-wovens are the invisible structural layer. Every shaped collar, every structured lapel, every crisp waistband contains a non-woven interfacing that has been fused to the face fabric to add body, stability, and shape retention. The quality and type of this interfacing is one of the most significant differentiators between a garment that holds its shape over time and one that collapses after washing. For a production professional, understanding non-woven interfacing selection is not optional — it is core to garment engineering.</p>
+
+    <h3>IV. Construction and Design — The Practical Connection</h3>
+    <p>The construction family of a fabric determines the design and production decisions that follow it through the entire garment-making process. Wovens require seam finishing (serging, French seams, bound edges) because their cut edges fray; knits do not require seam finishing for this reason but do require stretch-capable stitching. Wovens are cut on-grain for structural garments; knits often have a "right side" defined by wales rather than a traditional grain line. Wovens can be laid face-to-face for efficient cutting; knits with a pattern or direction (like velour or directional prints) must be cut in one direction.</p>
+    <p>Pattern making approaches differ fundamentally between the two main apparel families. Woven patterns include ease — extra volume beyond body measurements to allow movement — because the fabric itself does not provide stretch. Knit patterns are drafted with negative ease for fitted garments — the fabric stretches to accommodate the body, so the pattern can be made smaller than actual body measurements. This is why you cannot take a woven pattern and sew it in a knit fabric, or vice versa, without adjusting the ease allowances. The construction family is an input parameter in pattern making, not a material choice made after the pattern is developed.</p>
+
+    <h3>Summary</h3>
+    <div class="summary-box">
+      <h3>Key takeaways from C2.L1</h3>
+      <p>Fabric is made by one of three structural principles: <strong>interlacing</strong> (woven — two perpendicular yarn systems locked at crossing points), <strong>interloping</strong> (knit — a continuous yarn bent into interconnected loops), or <strong>bonding</strong> (non-woven — fibers held together at contact points through heat, chemicals, or mechanical entanglement). Each structural principle creates a fundamentally different material with different stretch behavior, edge behavior, grain behavior, and end-use profile.</p>
+      <p><strong>Wovens</strong> are dimensionally stable on-grain, stretch on the bias, fray when cut, and are the foundation of structured tailored garments. <strong>Knits</strong> stretch inherently in one or more directions, do not fray, and dominate casualwear, activewear, and any application requiring body-conforming fit. <strong>Non-wovens</strong> are produced without yarn formation, have no grain direction, do not fray, and serve primarily as structural support layers in apparel and as dominant materials in industrial and medical applications.</p>
+      <p>Identifying a fabric's construction family — using the stretch test, edge test, and light transmission test — is a fundamental practical skill. The construction family is not just a material property; it is a design and production parameter that determines pattern making approach, sewing technique, seam finishing, and care requirements.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 06 PRACTICE ══════════ -->
+<section class="lesson-section" id="practice">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div>
+      <div class="section-label">Hands-On Exercise</div>
+      <h2 class="section-title">The construction family identification audit</h2>
+    </div>
+  </div>
+  <div class="practice-box">
+    <div class="practice-eyebrow">// Practical Exercise · C2.L1</div>
+    <h3>Classify, Test & Observe</h3>
+    <p>This exercise builds the core physical identification skill for fabric construction families. You need 6–10 fabric items — garments, household textiles, anything fabric. The goal is to classify each one correctly and record the diagnostic evidence.</p>
+    <ol class="practice-steps">
+      <li><span class="step-num">01</span><strong> The initial classification sweep.</strong> Before testing, look at and touch each item and make a preliminary guess: woven, knit, or non-woven? Note your confidence level. You will check these guesses against the tests below.</li>
+      <li><span class="step-num">02</span><strong> The stretch test.</strong> For each item, pull it firmly in four directions: lengthwise (warp/wale direction), crosswise (weft/course direction), and both diagonals (bias directions). Record: Does it stretch? In which direction(s)? How much? Does it recover? Knits will stretch and recover in one or more directions. Wovens will resist on-grain but yield on the bias. Non-wovens typically show little stretch in any direction.</li>
+      <li><span class="step-num">03</span><strong> The cut edge test.</strong> From an inconspicuous area (inside seam, hem, hidden edge), make a small cut with scissors. Pull the cut edge gently. Do individual yarns pull loose (fray)? If yes = woven. Does the edge curl but stay intact? If yes = likely a single-jersey knit. Does the edge stay flat and clean without fraying? If yes = non-woven or a stable knit like interlock.</li>
+      <li><span class="step-num">04</span><strong> The light transmission test.</strong> Hold each fabric up to a bright light or window. Look closely at the structure. Can you see a regular perpendicular grid (woven)? Can you see rows of V-shapes or loops (knit)? Is the structure irregular and random (non-woven)? Note what you see — try to distinguish warp from weft, or courses from wales.</li>
+      <li><span class="step-num">05</span><strong> The unravel test.</strong> From a cut edge, try to pull a single yarn out of the fabric. From a woven fabric, you can usually pull an individual warp or weft yarn out along its full length without disturbing others. From a knit fabric, pulling one yarn will start to unravel the entire course (a run begins). From a non-woven, no individual yarn can be pulled because there are no continuous yarns.</li>
+      <li><span class="step-num">06</span><strong> Find a non-woven.</strong> This is harder than it sounds — look inside the collar of a structured shirt or jacket. Peel back the face fabric at the collar or lapel and feel for a stiffer, papery backing material. That is a non-woven interfacing. Examine it: no grain, does not fray, feels different from the face fabric. This is the most common non-woven you will encounter in apparel.</li>
+      <li><span class="step-num">07</span><strong> Check your initial guesses.</strong> How many did you get right before testing? What clues would have told you earlier? Record the most reliable quick visual indicators for each family based on what you observed.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════ 07 PRO TIPS ══════════ -->
+<section class="lesson-section" id="tips">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div>
+      <div class="section-label">From the Industry</div>
+      <h2 class="section-title">Pro tips & common mistakes</h2>
+    </div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">✂️</div>
+      <div class="tip-title">Construction family must be identified before cutting</div>
+      <div class="tip-text">The single most common production error in a small shop is cutting a knit pattern on a woven fabric (or vice versa) without adjusting for the construction difference. Before any fabric reaches the cutting table, the construction family must be confirmed. If the pattern calls for a knit and the fabric is woven, the ease values in the pattern must be completely revised — otherwise the garment will not fit.</div>
+    </div>
+    <div class="tip-card knit-tip">
+      <div class="tip-icon">🧵</div>
+      <div class="tip-title">Knit seams require stretch-capable stitching</div>
+      <div class="tip-text">A standard straight stitch on a sewing machine has very low elongation — it will break when a knit seam is stressed. Knit garments require a stitch that stretches with the fabric: a narrow zigzag (2mm width, 2mm length), a lightning bolt stitch, or a dedicated overlock/serger. Using the wrong stitch on knit seams is how amateur garments are identified — the seams pop when worn.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📐</div>
+      <div class="tip-title">Wovens can be straightened; knits cannot</div>
+      <div class="tip-text">Woven fabric can be pulled on the bias to correct slight off-grain distortions before cutting. The yarn crossings shift back toward square when manipulated, and the fabric can be blocked (washed and stretched to shape) to correct significant distortions. Knit fabrics, with their loop structure, are far more resistant to grain correction — what you receive is largely what you cut. Check knit fabric grain before spreading, not after.</div>
+    </div>
+    <div class="tip-card nw-tip">
+      <div class="tip-icon">🔗</div>
+      <div class="tip-title">Interfacing selection is a construction decision, not an afterthought</div>
+      <div class="tip-text">The choice of interfacing (type of non-woven, weight, fusible or sew-in) should be specified in the tech pack before production begins, not selected from whatever is available in the factory. Wrong interfacing — too heavy, too light, incompatible with the face fabric's fiber content — is one of the most common quality complaints in garment production. Fusing a polyester interfacing to a delicate silk at the wrong temperature permanently damages the face fabric.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <div class="tip-title">Some fabrics look like one family but behave like another</div>
+      <div class="tip-text">Woven stretch fabrics (containing elastane in the warp or weft) look like wovens but stretch like knits. Stable warp-knit fabrics look like wovens under casual inspection but have no grain and don't fray. Denim with elastane is a woven that stretches. Interlock knit is a knit that doesn't curl at edges and could be mistaken for a non-woven. When in doubt, always run the stretch and unravel tests — visual identification alone is not reliable across all fabric types.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌍</div>
+      <div class="tip-title">Know your supply chain's dominant construction</div>
+      <div class="tip-text">Different regions specialize in different construction families. Mexico's garment industry has strong CMT capability in both wovens and knits but is particularly strong in knitwear for the North American market. Bangladesh dominates global woven shirting production. Italy excels in both woven technical fabrics and fine knitwear. When sourcing fabric or placing production, understanding which construction families a region's industry has historically optimized for helps you choose the right manufacturing partner.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 MODULE C2 SYNTHESIS ══════════ -->
+<section class="lesson-section" id="synthesis">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div>
+      <div class="section-label">Module C2 — Opening Synthesis</div>
+      <h2 class="section-title">Top 5 takeaways, how C2 lessons connect & what C2 unlocks</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>You are at the beginning of Module C2 — Fabric Construction. This synthesis previews the full module arc and shows how all six lessons build on each other. Return here after completing all six lessons to use it as a consolidation reference.</p>
+  </div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="takeaway-num">01</div>
+      <div class="takeaway-title">Structure determines behavior — more than fiber does</div>
+      <div class="takeaway-text">A cotton woven and a cotton knit are more different from each other in most practical behaviors than a cotton woven and a wool woven. Construction family is often the more decisive variable in a fabric's practical character. Both fiber knowledge (C1) and construction knowledge (C2) are required — neither is sufficient alone.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">02</div>
+      <div class="takeaway-title">Three families, three different design languages</div>
+      <div class="takeaway-text">Wovens require grain-referenced pattern making with ease. Knits require stretch-referenced pattern making with negative ease. Non-wovens have no grain and are used as structural, not aesthetic, components. Designing for each family requires a completely different technical approach — they are not interchangeable.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">03</div>
+      <div class="takeaway-title">Knits now dominate global apparel — understand why</div>
+      <div class="takeaway-text">55%+ of global apparel fabric production is knit. This dominance is not accidental — it reflects the economic efficiency of knit production, the casualization of global fashion, and the performance advantages of stretch in everyday wear. A designer or production professional who understands knit construction is working with the majority of the global fabric market.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">04</div>
+      <div class="takeaway-title">The identification skill is a production prerequisite</div>
+      <div class="takeaway-text">Being able to quickly and accurately identify a fabric's construction family — from a stretch test, an edge test, and a light transmission test — is a production prerequisite, not a theoretical nicety. Every subsequent decision (pattern, seam finishing, stitch type, care label) depends on correctly identifying the construction family first.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">05</div>
+      <div class="takeaway-title">Non-wovens are the hidden infrastructure of apparel quality</div>
+      <div class="takeaway-text">The quality of a structured garment — how it holds its shape, how its collar stands, how its lapels roll correctly — depends largely on the non-woven interfacing selection that never appears on the care label. Understanding non-wovens as a construction family is essential for garment engineers even though they are invisible in the finished product.</div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>How all six C2 lessons build on each other</h3>
+    <p><strong>C2.L1 (this lesson)</strong> establishes the map: three families, their structural principles, their key behaviors, and the framework for everything that follows. <strong>C2.L2</strong> goes deep into woven fabrics — the loom, warp and weft in detail, thread count, and how weaving works as a mechanical process. <strong>C2.L3</strong> examines the major woven structures — plain weave, twill, satin, dobby, jacquard — and explains why each creates a different fabric character from the same yarn. <strong>C2.L4</strong> covers knit fabrics in full — the difference between weft and warp knitting, the major knit structures (jersey, rib, interlock, fleece, mesh), and how gauge and stitch length determine fabric character. <strong>C2.L5</strong> covers non-wovens and specialty fabrics — including the interfacing selection logic that every garment engineer needs. <strong>C2.L6</strong> closes the module with fabric label reading — how to decode a spec sheet, understand GSM and width specifications, and read care symbols — the bridge between fabric knowledge and production practice.</p>
+  </div>
+
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ What Module C2 unlocks for Module C3 and the full Craft track</div>
+    <p>Module C3 — <em>Color, Dyeing & Surface Treatments</em> — examines what happens to fabric after it is constructed: dyeing, printing, finishing, and surface modification. Every dyeing and finishing process interacts differently with woven, knit, and non-woven structures — because the structure determines how dye penetrates, how heat is distributed, how mechanical finishes distort or preserve the fabric. C2's construction knowledge is the prerequisite that makes C3 make sense. Beyond C3, Modules C4 and C5 cover pattern making and garment construction — where the construction family of the fabric you are working with determines the entire approach to pattern development. C2 is the pivot point of the Craft track.</p>
+  </div>
+</section>
+
+<!-- ══════════ 09 RESOURCES ══════════ -->
+<section class="lesson-section" id="resources">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div>
+      <div class="section-label">Go Deeper</div>
+      <h2 class="section-title">Books, videos & resources</h2>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-group">
+      <div class="rg-head">📚 Essential Books</div>
+      <div class="resource-item">
+        <div class="ri-title">The Fashion Designer's Textile Directory</div>
+        <div class="ri-author">Gail Baugh (2011)</div>
+        <div class="ri-desc">Organized by construction family — woven, knit, non-woven — with visual profiles of specific fabric types within each category. Excellent for connecting the construction theory in C2 to real commercial fabrics you will source. One of the most practically useful references for this entire module.</div>
+        <span class="ri-why">Best for: Visual identification of construction families in real fabrics</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Fabric for Fashion: The Complete Guide</div>
+        <div class="ri-author">Clive Hallett & Amanda Johnston (2014)</div>
+        <div class="ri-desc">Covers woven, knit, and specialty fabric categories with detailed photography. Bridges the gap between construction theory and commercial fabric selection. Particularly strong on the diversity of woven structures and their fashion applications.</div>
+        <span class="ri-why">Best for: Commercial fabric diversity within each construction family</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Textiles (12th Edition)</div>
+        <div class="ri-author">Sara Kadolph & Sara Marcketti</div>
+        <div class="ri-desc">Chapters 23–28 cover all three fabric construction families with academic thoroughness — loom operation, weave structure nomenclature, knit structure classification, and non-woven production methods. The definitive technical reference for this module.</div>
+        <span class="ri-why">Best for: Technical depth on all three construction families</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Complete Guide to Sewing (Reader's Digest)</div>
+        <div class="ri-author">Reader's Digest (various editions)</div>
+        <div class="ri-desc">Sections on fabric identification, grain, and construction-specific sewing techniques provide the practical production context for the construction theory in C2. Excellent for understanding how construction family affects sewing and garment construction decisions.</div>
+        <span class="ri-why">Best for: Production implications of construction family in garment making</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎥 YouTube — Search These Terms</div>
+      <div class="resource-item">
+        <div class="ri-title">How a loom works — weaving basics</div>
+        <div class="ri-desc">Watching a loom in operation — the heddle raising warp yarns, the shuttle carrying weft, the beater compacting each pick — makes the woven fabric structure immediately visible as a mechanical process. Look for both handloom and industrial rapier loom demonstrations.</div>
+        <span class="ri-why">Search: "how a loom works weaving process warp weft"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">How knitting machines work — industrial knitting</div>
+        <div class="ri-desc">Industrial circular knitting machines (the type that make T-shirt fabric) are mesmerizing in operation — hundreds of needles forming loops simultaneously at very high speed. Seeing the loop formation process makes the structural principle of knit fabric viscerally clear.</div>
+        <span class="ri-why">Search: "circular knitting machine how it works industrial"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Non-woven fabric production — spunbond and melt-blown</div>
+        <div class="ri-desc">Videos of spunbond and melt-blown non-woven production show how fibers are laid and bonded without any yarn formation step — making the structural distinction from woven and knit fabrics immediately clear. Particularly relevant given the global awareness of non-wovens raised by surgical mask production during COVID.</div>
+        <span class="ri-why">Search: "non woven fabric production spunbond melt blown process"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Fabric identification — woven vs. knit under magnification</div>
+        <div class="ri-desc">Several textile education channels show fabric structures under magnification — the grid structure of wovens and the loop structure of knits are unmistakable at this scale. Seeing the structures at 10–20× magnification builds intuition for identifying them at normal viewing distance.</div>
+        <span class="ri-why">Search: "fabric structure woven knit microscope magnification"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Bias cut explained — why fabric drapes differently at 45°</div>
+        <div class="ri-desc">Several tailoring and draping educators have produced demonstrations of how woven fabric behaves on the straight grain vs. the bias. The visual difference in drape and stretch is dramatic and makes the structural explanation of bias behavior memorable.</div>
+        <span class="ri-why">Search: "bias cut fabric explained drape straight grain comparison"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🌐 Free Online Resources</div>
+      <div class="resource-item">
+        <div class="ri-title">Fiber to Fashion — Fabric Construction Guides</div>
+        <div class="ri-author">fibertofashion.com</div>
+        <div class="ri-desc">Free technical articles covering fabric construction methods with diagrams, photographs, and production method descriptions. Covers all three families with good technical detail and is freely accessible without registration.</div>
+        <span class="ri-why">Free · fibertofashion.com/fabrics</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">ITMF — International Textile Manufacturers Federation</div>
+        <div class="ri-author">itmf.org</div>
+        <div class="ri-desc">Market data on global fabric production split by construction type — useful for understanding the actual market share of woven vs. knit vs. non-woven production and how it has shifted over time.</div>
+        <span class="ri-why">Partial free · itmf.org</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎙️ Documentary</div>
+      <div class="resource-item">
+        <div class="ri-title">How It's Made — Denim / How It's Made — T-shirts</div>
+        <div class="ri-desc">The Discovery Channel's "How It's Made" series has clear, well-produced segments on both denim fabric production (woven) and T-shirt fabric production (knit). Watching both back-to-back, specifically looking for the structural differences in how each fabric is formed, is one of the most efficient overviews of the woven-vs-knit distinction available.</div>
+        <span class="ri-why">Search: "How It's Made denim" and "How It's Made T-shirt fabric"</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 10 WHAT'S NEXT ══════════ -->
+<section class="lesson-section" id="next" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div>
+      <div class="section-label">Before You Move On</div>
+      <h2 class="section-title">What to understand before C2.L2</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Lesson C2.L2 — <em>Woven Fabrics: The Loom & The Weave</em> — goes deep into the mechanics of woven fabric production: how a loom works, how warp and weft are organized, what thread count means, and how density and cover factor determine fabric character. To get full value from it, the following from C2.L1 must be genuinely internalized — not just read, but understood well enough to explain aloud without notes.</p>
+  </div>
+  <div class="next-card">
+    <div>
+      <div class="next-eyebrow">// Prerequisites for</div>
+      <div class="next-title">C2.L2 — Woven Fabrics: The Loom & The Weave</div>
+      <ul class="next-prereqs">
+        <li><span class="prereq-check">✓</span> You can define warp, weft, selvage, and grain — and explain the role each plays in woven fabric behavior</li>
+        <li><span class="prereq-check">✓</span> You can explain why woven fabrics stretch on the bias but not on-grain — in terms of what happens to the yarn crossing points</li>
+        <li><span class="prereq-check">✓</span> You can identify a woven fabric by stretch test, edge test, and light transmission test — and explain the diagnostic evidence for each</li>
+        <li><span class="prereq-check">✓</span> You understand the difference between warp direction and weft direction in terms of strength and stretch</li>
+        <li><span class="prereq-check">✓</span> You can explain why knit fabrics do not fray and woven fabrics do — in terms of the structural difference between interlacing and interloping</li>
+        <li><span class="prereq-check">✓</span> You have completed the construction family identification audit and can reliably classify fabrics from your own wardrobe</li>
+      </ul>
+    </div>
+    <div class="next-badge">
+      <span class="nb-code">C2.L2</span>
+      <span class="nb-label">Next lesson</span>
+    </div>
+  </div>
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ The lens to bring into C2.L2 and every subsequent C2 lesson</div>
+    <p>As you study each specific fabric structure in C2.L2 through C2.L6, always ask two questions simultaneously: <em>"What does this construction do to the fiber properties I know from C1?"</em> and <em>"How does this specific structure differ from the basic structural principle of its family?"</em> The first question keeps C1 fiber knowledge active and applied. The second question is the analytical skill that C2 is building: understanding not just what a weave structure or knit structure is, but why its specific arrangement of yarns or loops produces its specific set of behavioral properties.</p>
+  </div>
+</section>
+
+</div><!-- end content -->
+
+<footer style="background:var(--ink); color:#302820; padding:2rem 3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-align:center; text-transform:uppercase;">
+  Textile Mastery · C2.L1 · How Fabrics Are Made: Overview · Track I — Craft · Module C2
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1.L5 — Fiber Blends & Performance Fabrics</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f6f8f5;
+    --bg2: #ecf0ea;
+    --ink: #141a12;
+    --ink-mid: #3a4a35;
+    --ink-soft: #7a8a72;
+    --blend: #4a8a3a;
+    --blend-light: #e5f2e0;
+    --perf: #2a6a9a;
+    --perf-light: #ddeef8;
+    --accent2: #9a6a2a;
+    --accent2-light: #f5ead5;
+    --warn: #c43a3a;
+    --border: #d8e0d2;
+    --border-dark: #b8c8b0;
+    --gold: #8a7a3a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  .top-nav { background: var(--ink); padding: 0.7rem 2rem; display: flex; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
+  .nav-course { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #4a5a42; }
+  .nav-sep { color: #2a3a28; font-size: 0.6rem; }
+  .nav-lesson { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7ab870; }
+  .nav-links { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-link { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4a5a42; text-decoration: none; padding: 0.25rem 0.6rem; border: 1px solid #2a3a28; border-radius: 3px; transition: all 0.15s; }
+  .nav-link:hover { color: var(--bg); background: #2a3a28; }
+
+  /* ── HERO ── */
+  .hero { background: var(--ink); color: var(--bg); padding: 5rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, rgba(74,138,58,0.12) 0%, transparent 55%); pointer-events: none; }
+  .hero::after { content: 'BLEND · PERFORMANCE · ENGINEER'; position: absolute; right: -1rem; bottom: -1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 900; opacity: 0.04; white-space: nowrap; pointer-events: none; }
+  .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .lesson-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; background: rgba(74,138,58,0.2); color: #7ab870; border: 1px solid rgba(74,138,58,0.35); padding: 0.3rem 0.8rem; border-radius: 3px; }
+  .module-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4a5a42; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 6.5vw, 5.8rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 1rem; }
+  .hero h1 em { font-style: italic; color: #7ab870; }
+  .hero-subtitle { font-size: 1rem; color: #6a7a62; font-weight: 300; max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .hero-tag { font-size: 0.68rem; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; border: 1px solid; }
+  .tag-blend { background: rgba(74,138,58,0.12); color: #7ab870; border-color: rgba(74,138,58,0.3); }
+  .tag-perf { background: rgba(42,106,154,0.12); color: #5aa0c8; border-color: rgba(42,106,154,0.3); }
+  .tag-tech { background: rgba(154,106,42,0.12); color: #c89a5a; border-color: rgba(154,106,42,0.3); }
+
+  /* ── TOC BAR ── */
+  .toc-bar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1.2rem 3rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc-item { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 3px; background: white; transition: all 0.15s; }
+  .toc-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── CONTENT ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 0 2rem 6rem; }
+  .lesson-section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); background: var(--bg2); border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 3px; flex-shrink: 0; margin-top: 0.5rem; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blend); margin-bottom: 0.3rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; line-height: 1.05; color: var(--ink); }
+
+  /* ── PROSE ── */
+  .prose p { font-size: 1rem; line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin-bottom: 1.3rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .prose em { font-style: italic; color: var(--blend); }
+  .prose h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); margin: 2rem 0 0.8rem; }
+  .prose h4 { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blend); margin: 1.5rem 0 0.5rem; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-radius: 6px; padding: 1.4rem 1.6rem; margin: 1.8rem 0; border-left: 4px solid; }
+  .callout-why { background: var(--blend-light); border-color: var(--blend); }
+  .callout-tip { background: var(--perf-light); border-color: var(--perf); }
+  .callout-warning { background: #fdf0f0; border-color: var(--warn); }
+  .callout-note { background: var(--bg2); border-color: var(--border-dark); }
+  .callout-gold { background: var(--accent2-light); border-color: var(--accent2); }
+  .callout-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; }
+  .callout-why .callout-label { color: var(--blend); }
+  .callout-tip .callout-label { color: var(--perf); }
+  .callout-warning .callout-label { color: var(--warn); }
+  .callout-note .callout-label { color: var(--ink-soft); }
+  .callout-gold .callout-label { color: var(--accent2); }
+  .callout p { font-size: 0.92rem; line-height: 1.7; margin: 0; }
+  .callout-why p { color: #1a3a10; }
+  .callout-tip p { color: #0a2a3a; }
+  .callout-warning p { color: #5a1010; }
+  .callout-note p { color: var(--ink-mid); }
+  .callout-gold p { color: #3a2808; }
+
+  /* ── BLEND CARDS ── */
+  .blend-card { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.2rem 0; transition: box-shadow 0.2s; }
+  .blend-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+  .bc-header { padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 0.5rem; }
+  .bc-fibers { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--ink); }
+  .bc-ratio { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: white; background: var(--blend); padding: 0.2rem 0.6rem; border-radius: 3px; }
+  .bc-body { padding: 1rem 1.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .bc-col-title { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 0.4rem; }
+  .bc-col-text { font-size: 0.82rem; color: var(--ink-mid); font-weight: 300; line-height: 1.55; }
+  .bc-footer { padding: 0.6rem 1.5rem; background: var(--bg2); border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--ink-soft); font-family: 'DM Mono', monospace; }
+
+  /* ── RATIO VISUALIZER ── */
+  .ratio-vis { background: var(--ink); border-radius: 8px; padding: 1.8rem 2rem; margin: 1.8rem 0; }
+  .rv-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #4a5a42; margin-bottom: 1.5rem; }
+  .rv-row { margin-bottom: 1.2rem; }
+  .rv-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #a0b098; margin-bottom: 0.4rem; display: flex; justify-content: space-between; }
+  .rv-bar { height: 18px; border-radius: 3px; display: flex; overflow: hidden; }
+  .rv-seg { display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 0.6rem; font-weight: 500; transition: all 0.2s; overflow: hidden; white-space: nowrap; padding: 0 4px; }
+  .rv-desc { font-size: 0.72rem; color: #6a7a62; margin-top: 0.3rem; font-style: italic; }
+
+  /* ── PERFORMANCE GRID ── */
+  .perf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .perf-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.3rem; border-top: 3px solid var(--perf); transition: all 0.2s; }
+  .perf-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .perf-category { font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--perf); margin-bottom: 0.5rem; }
+  .perf-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+  .perf-fibers { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--blend); background: var(--blend-light); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; margin-bottom: 0.5rem; }
+  .perf-desc { font-size: 0.82rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+  .perf-why { margin-top: 0.6rem; font-size: 0.75rem; color: var(--ink-soft); font-style: italic; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+
+  /* ── CONCEPT GRID ── */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.8rem 0; }
+  .concept-card { background: white; padding: 1.3rem; transition: background 0.15s; }
+  .concept-card:hover { background: var(--blend-light); }
+  .concept-term { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--blend); margin-bottom: 0.15rem; }
+  .concept-sub { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .concept-def { font-size: 0.83rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+  .concept-ex { margin-top: 0.5rem; font-size: 0.75rem; font-style: italic; color: var(--ink-soft); border-top: 1px solid var(--border); padding-top: 0.4rem; }
+
+  /* ── COMPARISON TABLE ── */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 1.5rem 0; }
+  .ref-table th { text-align: left; padding: 0.65rem 1rem; background: var(--bg2); font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--border-dark); }
+  .ref-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-mid); vertical-align: top; font-weight: 300; line-height: 1.55; }
+  .ref-table tr:hover td { background: var(--blend-light); }
+  .ref-table td:first-child { font-weight: 600; color: var(--blend); font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+
+  /* ── STYLED LIST ── */
+  .styled-list { list-style: none; margin: 1rem 0 1.3rem; padding: 0; }
+  .styled-list li { display: flex; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .styled-list li:last-child { border-bottom: none; }
+  .list-marker { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--blend); background: var(--blend-light); padding: 0.1rem 0.35rem; border-radius: 2px; flex-shrink: 0; margin-top: 0.15rem; font-weight: 500; }
+
+  /* ── PRACTICE BOX ── */
+  .practice-box { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 2rem 2.5rem; margin: 1.8rem 0; }
+  .practice-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #7ab870; margin-bottom: 0.6rem; }
+  .practice-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 1rem; line-height: 1.1; }
+  .practice-box p { color: #6a7a62; font-weight: 300; font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.8rem; }
+  .practice-steps { list-style: none; padding: 0; margin: 1.2rem 0; }
+  .practice-steps li { display: flex; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #2a3a28; font-size: 0.88rem; color: #8a9a82; font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .practice-steps li:last-child { border-bottom: none; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #7ab870; flex-shrink: 0; padding-top: 0.1rem; min-width: 24px; }
+
+  /* ── PRO TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .tip-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-top: 3px solid var(--blend); transition: all 0.2s; }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .tip-card.perf-tip { border-top-color: var(--perf); }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .tip-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .tip-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── TAKEAWAYS ── */
+  .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .takeaway-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-left: 4px solid var(--blend); }
+  .takeaway-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--border-dark); line-height: 1; margin-bottom: 0.3rem; }
+  .takeaway-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .takeaway-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── RESOURCES ── */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.8rem; }
+  .resource-group { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rg-head { background: var(--bg2); padding: 0.8rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .resource-item { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: var(--bg); }
+  .ri-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.12rem; color: var(--ink); }
+  .ri-author { font-size: 0.73rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.25rem; }
+  .ri-desc { font-size: 0.78rem; color: var(--ink-mid); font-weight: 300; line-height: 1.55; }
+  .ri-why { margin-top: 0.4rem; font-size: 0.73rem; font-family: 'DM Mono', monospace; color: var(--blend); background: var(--blend-light); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: var(--blend-light); border: 1px solid rgba(74,138,58,0.2); border-radius: 8px; padding: 2rem 2.5rem; margin: 2rem 0; }
+  .summary-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--blend); margin-bottom: 1rem; }
+  .summary-box p { font-size: 0.93rem; color: #1a3a10; font-weight: 300; line-height: 1.75; margin-bottom: 0.7rem; }
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ── NEXT CARD ── */
+  .next-card { background: var(--ink); border-radius: 8px; padding: 2.5rem; margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+  .next-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #3a4a38; margin-bottom: 0.5rem; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 0.8rem; line-height: 1.1; }
+  .next-prereqs { list-style: none; padding: 0; }
+  .next-prereqs li { font-size: 0.85rem; color: #6a7a62; font-weight: 300; padding: 0.3rem 0; display: flex; gap: 0.5rem; border-bottom: 1px solid #1a2818; }
+  .next-prereqs li:last-child { border-bottom: none; }
+  .prereq-check { color: #7ab870; }
+  .next-badge { background: rgba(74,138,58,0.15); border: 1px solid rgba(74,138,58,0.25); border-radius: 6px; padding: 1rem 1.5rem; text-align: center; flex-shrink: 0; }
+  .nb-code { font-family: 'DM Mono', monospace; font-size: 1.5rem; color: #7ab870; font-weight: 500; display: block; margin-bottom: 0.3rem; }
+  .nb-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #3a4a38; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .toc-bar, .content { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .bc-body { grid-template-columns: 1fr; }
+    .next-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-course">Textile Mastery</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Track I — Craft</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Module C1</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-lesson">C1.L5</span>
+  <nav class="nav-links">
+    <a href="#big-picture" class="nav-link">Why it matters</a>
+    <a href="#concepts" class="nav-link">Concepts</a>
+    <a href="#deep-dive" class="nav-link">Deep dive</a>
+    <a href="#guide" class="nav-link">Full guide</a>
+    <a href="#synthesis" class="nav-link">Synthesis</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-meta">
+    <span class="lesson-badge">C1.L5</span>
+    <span class="module-badge">Module C1 — Foundations of Textile Science · Lesson 5 of 6</span>
+  </div>
+  <h1>Fiber Blends &<br><em>Performance</em> Fabrics</h1>
+  <p class="hero-subtitle">Why fibers are combined, how blend ratios are designed as deliberate engineering decisions, and the world of technical textiles where performance requirements — not aesthetics — drive every material choice.</p>
+  <div class="hero-tags">
+    <span class="hero-tag tag-blend">Blends</span>
+    <span class="hero-tag tag-perf">Performance</span>
+    <span class="hero-tag tag-tech">Technical textiles</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <a href="#big-picture" class="toc-item">01 · Why it matters</a>
+  <a href="#lesson" class="toc-item">02 · Overview</a>
+  <a href="#concepts" class="toc-item">03 · Key concepts</a>
+  <a href="#deep-dive" class="toc-item">04 · Deep dive</a>
+  <a href="#guide" class="toc-item">05 · Complete guide</a>
+  <a href="#practice" class="toc-item">06 · Practice</a>
+  <a href="#tips" class="toc-item">07 · Pro tips</a>
+  <a href="#synthesis" class="toc-item">08 · Module synthesis</a>
+  <a href="#resources" class="toc-item">09 · Resources</a>
+  <a href="#next" class="toc-item">10 · What's next</a>
+</div>
+
+<div class="content">
+
+<!-- ══════════ 01 WHY IT MATTERS ══════════ -->
+<section class="lesson-section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-label">The Big Picture</div>
+      <h2 class="section-title">Why does this matter, and where does it fit?</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Walk into any fabric market in the world — in Puebla, New York, Milan, or Shanghai — and the vast majority of what you will find on the shelves is not a single fiber. It is a blend. The iconic stretch denim of contemporary fashion is cotton-elastane. The moisture-wicking T-shirt dominating activewear is polyester-elastane. The affordable luxury knitwear filling mid-market retail is merino-nylon or cashmere-wool. The wrinkle-resistant business shirt is cotton-polyester. <strong>Blended fabrics are not the exception — they are the commercial standard.</strong></p>
+    <p>This lesson is the synthesis of everything you have studied in Module C1. Lessons C1.L2 through C1.L4 gave you individual fiber profiles — what each fiber does well, what it does poorly, and why. C1.L5 applies that knowledge to the most commercially significant question in fiber selection: <em>when no single fiber does everything you need, which combination comes closest?</em> The answer to that question — chosen deliberately based on performance targets, cost constraints, and end-use requirements — is a blend specification, and reading or writing one is a core professional competency.</p>
+    <div class="callout callout-why">
+      <div class="callout-label">⬡ The second half of this lesson — performance & technical textiles</div>
+      <p>Beyond everyday blends lies the world of <strong>performance and technical textiles</strong> — fabrics engineered for specific functional demands far beyond comfort or aesthetics. Moisture management in marathons. Ballistic protection. Fire resistance for firefighters. Antimicrobial wound dressings. UV protection in outdoor gear. In each of these applications, the fiber selection and construction are driven entirely by performance metrics, often in combination with specialized finishes and coatings that amplify or add properties the fiber alone cannot provide. Understanding this world broadens your map of what the textile industry actually is and does.</p>
+    </div>
+    <p>In the bigger picture of your curriculum, C1.L5 is the capstone of the fiber section. After completing it, you move into C1.L6 (yarn construction), which is the bridge between fiber knowledge and fabric knowledge. Then Module C2 begins — Fabric Construction — where everything you've learned about fiber behavior will explain why different fabric structures behave the way they do.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 OVERVIEW ══════════ -->
+<section class="lesson-section" id="lesson">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-label">Lesson Overview</div>
+      <h2 class="section-title">What this lesson covers</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>This lesson covers two interconnected topics. The first is the logic of fiber blending: why fibers are combined, how blend ratios are designed, how dominant and minority fibers interact, and how to read any blend specification and reconstruct the design intent. The second is performance and technical textiles: how fiber selection, construction, and finishing technology work together to engineer specific functional outcomes.</p>
+  </div>
+  <ul class="styled-list">
+    <li><span class="list-marker">01</span> Understand the six primary reasons fibers are blended and identify which reason drives each common commercial blend</li>
+    <li><span class="list-marker">02</span> Read any multi-fiber blend label and reconstruct the design intent: what each fiber contributes and what problem was being solved</li>
+    <li><span class="list-marker">03</span> Understand how blend ratio (the percentage of each fiber) shifts the dominant properties and why the 50/50 threshold is not always a crossover point</li>
+    <li><span class="list-marker">04</span> Know the major commercial blends by name, ratio, and intended market: CVC, PC, TC, cotton-elastane, wool-nylon, and others</li>
+    <li><span class="list-marker">05</span> Understand what performance textiles are, how they differ from standard apparel textiles, and what fiber and finishing technologies make them possible</li>
+    <li><span class="list-marker">06</span> Apply blend logic to a design brief: given a set of performance requirements, select and justify a fiber blend</li>
+    <li><span class="list-marker">07</span> Understand the sustainability implications of blended fabrics — particularly the end-of-life recycling problem created by inseparable multi-fiber constructions</li>
+  </ul>
+</section>
+
+<!-- ══════════ 03 KEY CONCEPTS ══════════ -->
+<section class="lesson-section" id="concepts">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-label">Core Vocabulary</div>
+      <h2 class="section-title">Key concepts & terms</h2>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-term">Blend</div>
+      <div class="concept-sub">two or more fiber types in the same yarn or fabric</div>
+      <div class="concept-def">A fabric or yarn containing two or more distinct fiber types, combined to achieve a combination of properties that neither fiber delivers alone. The blending can happen at the fiber stage (intimate blend), the yarn stage (plied yarn blend), or the fabric stage (mixture weave).</div>
+      <div class="concept-ex">Ex: 60% cotton / 40% polyester is an intimate blend — the fibers are mixed before spinning.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Intimate blend</div>
+      <div class="concept-sub">fibers mixed before spinning into yarn</div>
+      <div class="concept-def">The most common form of blending: different fiber types are physically mixed together during the carding or drawing stage of yarn production, before spinning. The resulting yarn contains both fibers distributed throughout its cross-section. This produces uniform color and property distribution across the fabric.</div>
+      <div class="concept-ex">Ex: Most cotton-polyester T-shirt fabric is an intimate blend — you cannot see the individual fiber types by eye.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">CVC</div>
+      <div class="concept-sub">Chief Value Cotton — cotton-dominant blend</div>
+      <div class="concept-def">An industry abbreviation for any cotton-polyester blend where cotton exceeds 50% by weight. Typically 60/40 cotton/polyester. The garment can be labeled and marketed as a cotton product while benefiting from polyester's durability and wrinkle resistance. The most common T-shirt specification globally.</div>
+      <div class="concept-ex">Ex: Most budget promotional T-shirts, basic casualwear, uniform shirts.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">TC (Tetron-Cotton)</div>
+      <div class="concept-sub">polyester-dominant blend</div>
+      <div class="concept-def">A polyester-cotton blend where polyester exceeds 50%, typically 65/35 polyester/cotton. Widely used in workwear and uniforms where wrinkle resistance, durability, and ease of care are prioritized over the premium hand feel of cotton-dominant fabrics. Common in institutional and industrial apparel markets.</div>
+      <div class="concept-ex">Ex: Hospital scrubs, school uniforms, workwear shirts in hot climates.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Dominant fiber rule</div>
+      <div class="concept-sub">the higher-percentage fiber sets the primary character</div>
+      <div class="concept-def">The fiber present in the highest percentage establishes the primary character of the blend — how it feels, how it dyes, how it should be cared for, and what the dominant performance properties will be. Minority fibers (typically 15–40%) modify but do not override the dominant fiber's fundamental behavior.</div>
+      <div class="concept-ex">Ex: A 75/25 wool/nylon blend behaves primarily as wool — it must be hand-washed — but the nylon significantly increases durability at wear points.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Moisture management</div>
+      <div class="concept-sub">a performance fabric's ability to move sweat away from skin</div>
+      <div class="concept-def">The combination of wicking (moving liquid moisture from the skin surface through the fabric) and evaporation (releasing that moisture from the fabric's outer surface). Performance fabrics engineered for moisture management are typically hydrophobic synthetic fibers (polyester, nylon) constructed with microfiber structures that create a large surface area for evaporation.</div>
+      <div class="concept-ex">Ex: The "Dri-FIT" or "Climalite" finish on athletic T-shirts is a moisture management treatment applied to polyester microfiber.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Technical textile</div>
+      <div class="concept-sub">fabric engineered for functional performance, not aesthetics</div>
+      <div class="concept-def">Any textile product manufactured primarily for technical and performance properties rather than aesthetic or decorative characteristics. Includes medical textiles (wound dressings, surgical mesh), protective textiles (ballistic, fire-resistant, chemical protective), geotextiles (soil stabilization, drainage), and smart textiles (conductive, sensing, or responsive fabrics).</div>
+      <div class="concept-ex">Ex: Kevlar is a technical textile. Gore-Tex is a technical textile. Surgical gauze is a technical textile.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Membrane</div>
+      <div class="concept-sub">a thin functional layer laminated to fabric</div>
+      <div class="concept-def">A thin polymer film bonded to the surface of a face fabric and/or backer fabric to add functional properties — most commonly waterproofing with breathability. The PTFE (polytetrafluoroethylene) membrane in Gore-Tex has billions of microscopic pores that are too small for liquid water droplets but large enough for water vapor molecules, creating the waterproof-yet-breathable performance.</div>
+      <div class="concept-ex">Ex: Gore-Tex, eVent, Polartec NeoShell — all membrane-based waterproof-breathable systems.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Blended fabric recycling problem</div>
+      <div class="concept-sub">the end-of-life sustainability challenge of multi-fiber fabrics</div>
+      <div class="concept-def">Conventional textile recycling requires fiber separation — cotton recycling streams cannot accept polyester; wool recycling cannot accept nylon. Intimate blends where fibers are physically intertwined at the microscopic level cannot be mechanically separated. This makes most blended fabrics genuinely difficult to recycle, and they typically end up in landfill or incineration at end of life.</div>
+      <div class="concept-ex">Ex: The ubiquitous 60/40 cotton-polyester T-shirt is essentially non-recyclable with current technology.</div>
+    </div>
+  </div>
+
+  <div class="prose"><h4>The six reasons fibers are blended</h4></div>
+  <table class="ref-table">
+    <thead>
+      <tr><th>Reason</th><th>What it means</th><th>Example blend</th><th>What changes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Improve performance</td><td>Add a property the main fiber lacks</td><td>Cotton + elastane</td><td>Cotton gains stretch and shape retention</td></tr>
+      <tr><td>Reduce cost</td><td>Replace expensive fiber with cheaper one</td><td>Cashmere + merino wool</td><td>Cashmere warmth/softness at lower price</td></tr>
+      <tr><td>Improve durability</td><td>Add abrasion/pilling resistance</td><td>Wool + nylon (socks)</td><td>Wool longevity dramatically extended</td></tr>
+      <tr><td>Improve care</td><td>Make the fabric easier to launder</td><td>Linen + polyester</td><td>Linen gains wrinkle resistance; more machine-washable</td></tr>
+      <tr><td>Improve aesthetics</td><td>Add luster, drape, or surface texture</td><td>Cotton + silk or ramie</td><td>Cotton gains sheen and fluid behavior</td></tr>
+      <tr><td>Sustainability</td><td>Replace conventional with lower-impact fiber</td><td>Cotton + Tencel (lyocell)</td><td>Lower water use; improved biodegradability</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 04 DEEP DIVE ══════════ -->
+<section class="lesson-section" id="deep-dive">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-label">Technical Deep Dive</div>
+      <h2 class="section-title">The major blends, ratio logic & performance fabrics</h2>
+    </div>
+  </div>
+
+  <!-- RATIO VISUALIZER -->
+  <div class="ratio-vis">
+    <div class="rv-title">// Common blend ratios — property distribution visualization</div>
+    <div class="rv-row">
+      <div class="rv-label"><span>CVC T-shirt — 60% Cotton / 40% Polyester</span></div>
+      <div class="rv-bar">
+        <div class="rv-seg" style="width:60%; background:#b87a3a; color:white;">60% Cotton</div>
+        <div class="rv-seg" style="width:40%; background:#3a5ac8; color:white;">40% Poly</div>
+      </div>
+      <div class="rv-desc">Cotton dominates: soft hand, good breathability, dyes with cotton dyes. Polyester adds: shape retention, wrinkle resistance, faster drying.</div>
+    </div>
+    <div class="rv-row">
+      <div class="rv-label"><span>TC Workwear — 65% Polyester / 35% Cotton</span></div>
+      <div class="rv-bar">
+        <div class="rv-seg" style="width:65%; background:#3a5ac8; color:white;">65% Polyester</div>
+        <div class="rv-seg" style="width:35%; background:#b87a3a; color:white;">35% Cotton</div>
+      </div>
+      <div class="rv-desc">Polyester dominates: excellent wrinkle resistance, high durability. Cotton adds: improved breathability and comfort vs. 100% poly.</div>
+    </div>
+    <div class="rv-row">
+      <div class="rv-label"><span>Stretch Denim — 98% Cotton / 2% Elastane</span></div>
+      <div class="rv-bar">
+        <div class="rv-seg" style="width:98%; background:#3a4a7a; color:white;">98% Cotton</div>
+        <div class="rv-seg" style="width:2%; background:#c83a7a; color:white; font-size:0.5rem;">2%</div>
+      </div>
+      <div class="rv-desc">Cotton defines everything: color, texture, weight, dye behavior. 2% elastane provides complete stretch transformation — 4-way or 2-way stretch with full recovery.</div>
+    </div>
+    <div class="rv-row">
+      <div class="rv-label"><span>Performance Sock — 75% Merino / 25% Nylon</span></div>
+      <div class="rv-bar">
+        <div class="rv-seg" style="width:75%; background:#7a5a8a; color:white;">75% Merino Wool</div>
+        <div class="rv-seg" style="width:25%; background:#6a6a9a; color:white;">25% Nylon</div>
+      </div>
+      <div class="rv-desc">Merino dominates: warmth, moisture management, odor resistance, natural softness. Nylon reinforces: heel and toe durability is dramatically extended.</div>
+    </div>
+    <div class="rv-row">
+      <div class="rv-label"><span>Sustainable Casual — 50% Lyocell / 50% Cotton</span></div>
+      <div class="rv-bar">
+        <div class="rv-seg" style="width:50%; background:#3a8a6a; color:white;">50% Lyocell</div>
+        <div class="rv-seg" style="width:50%; background:#b87a3a; color:white;">50% Cotton</div>
+      </div>
+      <div class="rv-desc">True 50/50: neither fiber fully dominates. Lyocell adds drape and sustainability credentials; cotton adds softness and familiar handle. Often used for shirts and casual dresses.</div>
+    </div>
+    <div class="rv-row">
+      <div class="rv-label"><span>Athletic Performance — 85% Polyester / 15% Elastane</span></div>
+      <div class="rv-bar">
+        <div class="rv-seg" style="width:85%; background:#3a5ac8; color:white;">85% Polyester</div>
+        <div class="rv-seg" style="width:15%; background:#c83a7a; color:white;">15% Elastane</div>
+      </div>
+      <div class="rv-desc">Polyester base: moisture wicking, color retention, fast dry. 15% elastane: full 4-way stretch and compression — the standard for leggings, cycling shorts, swimwear.</div>
+    </div>
+  </div>
+
+  <!-- MAJOR BLENDS -->
+  <div class="prose"><h3>The major commercial blends — analyzed</h3></div>
+
+  <div class="blend-card">
+    <div class="bc-header">
+      <div class="bc-fibers">Cotton / Polyester</div>
+      <span class="bc-ratio">50/50 · 60/40 · 65/35 · 80/20</span>
+    </div>
+    <div class="bc-body">
+      <div>
+        <div class="bc-col-title">What cotton brings</div>
+        <div class="bc-col-text">Softness, breathability, dye depth (reactive dyes produce rich colors), natural hand feel, skin comfort, biodegradability at end of life.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">What polyester brings</div>
+        <div class="bc-col-text">Wrinkle resistance, dimensional stability, increased tensile strength, faster drying, color retention, reduced cost per unit weight.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">Tradeoffs</div>
+        <div class="bc-col-text">Reduced breathability vs. 100% cotton. Two-fiber dyeing complexity. Essentially non-recyclable. Microplastic shedding from polyester component.</div>
+      </div>
+    </div>
+    <div class="bc-footer">Market dominance: the most produced fabric blend globally. Found in T-shirts, uniform shirts, bedlinen, and hundreds of other applications. CVC (60/40 cotton-dominant) and TC (65/35 polyester-dominant) are the two standard variants.</div>
+  </div>
+
+  <div class="blend-card">
+    <div class="bc-header">
+      <div class="bc-fibers">Wool / Nylon</div>
+      <span class="bc-ratio">75/25 · 80/20 · 85/15</span>
+    </div>
+    <div class="bc-body">
+      <div>
+        <div class="bc-col-title">What wool brings</div>
+        <div class="bc-col-text">Natural warmth, moisture management, odor resistance, elasticity and crimp, natural fire resistance, biodegradability.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">What nylon brings</div>
+        <div class="bc-col-text">Dramatically increased abrasion resistance at friction points (heels, toes, elbows), improved tensile strength, extended garment lifespan.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">Tradeoffs</div>
+        <div class="bc-col-text">Slight reduction in wool's natural breathability and feel. Nylon reduces biodegradability. Care must still follow wool requirements (gentle wash).</div>
+      </div>
+    </div>
+    <div class="bc-footer">The standard for performance knitwear and technical outdoor socks. The Darn Tough sock brand, for example, uses a 75/23/2 merino/nylon/elastane construction specifically to maximize wool performance while engineering durability at wear points.</div>
+  </div>
+
+  <div class="blend-card">
+    <div class="bc-header">
+      <div class="bc-fibers">Cotton / Elastane</div>
+      <span class="bc-ratio">95/5 · 97/3 · 98/2</span>
+    </div>
+    <div class="bc-body">
+      <div>
+        <div class="bc-col-title">What cotton brings</div>
+        <div class="bc-col-text">The full cotton experience: natural hand, breathability, rich dye depth, skin comfort. Elastane percentage is too low to meaningfully change cotton's dominant character.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">What elastane brings</div>
+        <div class="bc-col-text">The entire stretch and recovery property of the fabric. Even 2% elastane transforms a rigid woven into a 2-way or 4-way stretch fabric with full shape retention.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">Tradeoffs</div>
+        <div class="bc-col-text">Elastane degrades with heat and repeated washing. Stretching to extremes or tumble drying eventually kills the elastane component. Significantly harder to recycle than 100% cotton.</div>
+      </div>
+    </div>
+    <div class="bc-footer">The transformation blend: the addition of 2–5% elastane to otherwise 100% cotton completely transformed fit expectations in denim, chinos, and casualwear. Before this blend became standard, fitted garments required precise sizing; after, a single size covers a range.</div>
+  </div>
+
+  <div class="blend-card">
+    <div class="bc-header">
+      <div class="bc-fibers">Cashmere / Merino Wool</div>
+      <span class="bc-ratio">10/90 · 20/80 · 30/70</span>
+    </div>
+    <div class="bc-body">
+      <div>
+        <div class="bc-col-title">What cashmere brings</div>
+        <div class="bc-col-text">The perception and reality of luxury — extraordinary softness (14–16 µm), warmth-to-weight superiority, marketing story. Even small percentages shift the sensory profile noticeably.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">What merino brings</div>
+        <div class="bc-col-text">Durability, better scale structure (less pilling than pure cashmere), additional warmth, established quality at significantly lower cost. Provides the structural bulk of the yarn.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">Tradeoffs</div>
+        <div class="bc-col-text">The cashmere percentage in budget blends is sometimes so low (10%) it contributes minimal performance benefit beyond the marketing label. Consumer education required.</div>
+      </div>
+    </div>
+    <div class="bc-footer">Industry honesty note: a 10% cashmere / 90% merino garment labeled "cashmere blend" is technically compliant but essentially a merino product. The legitimate use of the blend is 20–30%+ cashmere, where the softness contribution is genuinely perceptible. Know the threshold before specifying or selling.</div>
+  </div>
+
+  <div class="blend-card">
+    <div class="bc-header">
+      <div class="bc-fibers">Cotton / Linen</div>
+      <span class="bc-ratio">55/45 · 60/40 · 70/30</span>
+    </div>
+    <div class="bc-body">
+      <div>
+        <div class="bc-col-title">What cotton brings</div>
+        <div class="bc-col-text">Softness to offset linen's initial stiffness, improved drape and flexibility, reduced cost, slightly better dye uniformity in the blend.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">What linen brings</div>
+        <div class="bc-col-text">Enhanced coolness and thermal conductivity (the blend stays cooler than 100% cotton), added texture and character, improved strength, the linen aesthetic without full stiffness.</div>
+      </div>
+      <div>
+        <div class="bc-col-title">Tradeoffs</div>
+        <div class="bc-col-text">The blend still wrinkles more than 100% cotton. Pre-washing is still essential. The linen character — the slight slub and irregularity — may or may not survive in the blend depending on ratio.</div>
+      </div>
+    </div>
+    <div class="bc-footer">The warm-weather staple: cotton-linen is the dominant fabric for summer shirting, resort wear, and warm-climate casualwear. It delivers the cooling of linen with the softness and ease of cotton — a genuinely additive combination where both fibers' contributions are perceptible.</div>
+  </div>
+
+  <!-- PERFORMANCE TEXTILES -->
+  <div class="prose" style="margin-top:2.5rem;">
+    <h3>Performance & technical textiles — beyond everyday blends</h3>
+    <p>Performance textiles are designed around specific functional requirements rather than aesthetic or sensory preferences. The design process inverts: you start with a performance specification (must regulate body temperature in temperatures ranging from -20°C to +40°C, must withstand ballistic impact at specific velocities, must allow moisture vapor transmission at a specific rate) and work backward to the fiber-construction-finish combination that can deliver it.</p>
+  </div>
+
+  <div class="perf-grid">
+    <div class="perf-card">
+      <div class="perf-category">Activewear</div>
+      <div class="perf-title">Moisture-Wicking Performance</div>
+      <div class="perf-fibers">Polyester microfiber + elastane</div>
+      <div class="perf-desc">Hydrophobic polyester microfiber construction (100,000+ filaments per yarn) creates massive surface area for evaporation. Capillary action wicks moisture from skin surface to fabric exterior faster than skin reabsorbs it. Elastane (15%+) adds compression, which improves circulation and muscle support.</div>
+      <div class="perf-why">Why not cotton? Cotton absorbs and holds moisture — the opposite of what's needed. A saturated cotton T-shirt stays wet for hours; polyester microfiber dries in minutes.</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-category">Outdoor / Waterproof</div>
+      <div class="perf-title">Waterproof-Breathable Shell</div>
+      <div class="perf-fibers">Nylon face + PTFE membrane + backer</div>
+      <div class="perf-desc">A laminated three-layer construction: a durable nylon face fabric (DWR-treated for water beading), a PTFE microporous membrane (9 billion pores per cm²), and a lightweight knit backer. Water cannot penetrate the pores; water vapor (sweat) can pass through. The result is waterproof and breathable simultaneously.</div>
+      <div class="perf-why">The Gore-Tex principle: pore diameter (0.2µm) is 700× larger than water vapor molecules but 20,000× smaller than the smallest water droplet.</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-category">Protective / Safety</div>
+      <div class="perf-title">Ballistic Protection</div>
+      <div class="perf-fibers">Kevlar® (para-aramid) / Dyneema® (UHMWPE)</div>
+      <div class="perf-desc">Para-aramid fibers (Kevlar) have a tensile strength 5× that of steel at the same weight. Their molecular structure — rigid, elongated polymer chains aligned along the fiber axis — dissipates ballistic energy by deforming and catching projectiles in a fiber web rather than through hardness. Modern soft body armor typically combines aramid and UHMWPE fibers.</div>
+      <div class="perf-why">The performance requirement — stopping a 9mm projectile — is achieved entirely through engineered fiber structure, not through added thickness or weight.</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-category">Fire Protection</div>
+      <div class="perf-title">Flame-Resistant (FR) Workwear</div>
+      <div class="perf-fibers">Nomex® (meta-aramid) or FR-cotton treatments</div>
+      <div class="perf-desc">Nomex (meta-aramid) carbonizes when exposed to flame rather than melting or burning freely. The carbonized layer itself acts as an insulating barrier, slowing heat transfer. FR-treated cotton uses chemical finishing to inhibit combustion of the cotton fiber — effective but may wash out over time, whereas inherent FR fibers (Nomex) are permanent.</div>
+      <div class="perf-why">Critical for oil and gas workers, electricians, firefighters, and military personnel — where the seconds of protection a fabric provides can be lifesaving.</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-category">Medical</div>
+      <div class="perf-title">Wound Dressing & Surgical Textile</div>
+      <div class="perf-fibers">Alginate / chitosan / hydrogel fibers</div>
+      <div class="perf-desc">Medical textiles use entirely different fiber classes. Alginate fibers (derived from seaweed) are highly absorbent, can be formulated to form a hydrogel that maintains wound moisture, and are biocompatible. Chitosan (from crustacean shells) has natural antimicrobial and hemostatic properties. These fibers are engineered for biological performance metrics completely outside the fashion supply chain.</div>
+      <div class="perf-why">The performance requirement here is clinical: fluid management, biocompatibility, infection prevention, and controlled healing environment.</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-category">Smart Textiles</div>
+      <div class="perf-title">Conductive & Sensing Fabrics</div>
+      <div class="perf-fibers">Stainless steel / silver / conductive polymer yarns</div>
+      <div class="perf-desc">Conductive yarns (stainless steel fiber spun with polyester, or silver-coated nylon) woven or knitted into fabric create textiles that can transmit electrical signals, sense biometric data (heart rate, body temperature, movement), or generate heat electrically. Applications range from heated outdoor garments to ECG-monitoring athletic wear to wearable computing interfaces.</div>
+      <div class="perf-why">Smart textiles represent the frontier of the industry — the convergence of textile engineering and electronics into garments that are simultaneously clothing and sensing devices.</div>
+    </div>
+  </div>
+
+  <div class="callout callout-note">
+    <div class="callout-label">↳ Why technical textiles matter even if you work in fashion</div>
+    <p>Performance and technical textile development drives fiber and finishing innovation that eventually migrates into mainstream fashion. Moisture-wicking technology developed for athletic wear is now standard in everyday T-shirts. FR-cotton treatment developed for industrial workwear is used in children's sleepwear. Conductive fiber developed for medical monitoring is appearing in fashion collections. Understanding where innovation originates helps you anticipate where it arrives next.</p>
+  </div>
+</section>
+
+<!-- ══════════ 05 COMPLETE GUIDE ══════════ -->
+<section class="lesson-section" id="guide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div>
+      <div class="section-label">Complete Written Guide</div>
+      <h2 class="section-title">Fiber Blends & Performance Fabrics — A complete guide</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <h3>Introduction: The Intelligence of Combination</h3>
+    <p>Single-fiber fabrics are conceptually clean but practically limited. Cotton breathes beautifully but wrinkles catastrophically and provides zero stretch. Wool insulates magnificently but felts in the washing machine and wears through quickly at high-friction points. Silk drapes like liquid but costs a premium that puts it out of reach for volume production. Every material has its ceiling — and the textile industry's response to that ceiling, developed over more than a century of commercial practice, is the blend.</p>
+    <p>A fiber blend is not a compromise between two inadequate materials. Done well, it is an engineered solution that delivers performance levels neither component could achieve alone. The 2% elastane in modern stretch denim does not make the fabric partly synthetic in any meaningful perceptible sense — you experience the garment as cotton. But that 2% has entirely transformed what it means to fit into a pair of jeans. The 25% nylon in a merino performance sock is invisible in wear — the sock feels, breathes, and smells like merino. But the nylon has quadrupled the sock's usable life at the exact points where pure merino would otherwise fail.</p>
+    <p>Understanding blends means understanding this logic: not "what is in the fabric" as a checklist, but "why is this fiber here, what job is it doing, and what would be missing without it?"</p>
+
+    <h3>I. Why Fibers Are Blended — The Six Motivations</h3>
+    <p>Every blend decision is motivated by at least one of six objectives, and often by two or three simultaneously. Identifying which motivation drives a blend is the first step to reading any specification intelligently.</p>
+    <p>The first motivation is <strong>improving a property the dominant fiber lacks</strong>. This is the most common reason for blending and explains the majority of commercial blends. Cotton lacks stretch — add elastane. Cashmere lacks durability — add merino or nylon. Linen lacks softness when new — add cotton. The dominant fiber provides the character; the minority fiber fills a specific gap in the performance profile.</p>
+    <p>The second motivation is <strong>cost reduction</strong>. When a luxury fiber provides more performance than the application requires, replacing a portion of it with a less expensive alternative delivers adequate performance at a lower cost point. A 70/30 cashmere-merino blend costs significantly less than 100% cashmere while maintaining most of the softness and warmth that makes cashmere desirable. Done transparently, this is legitimate commercial logic. Done without disclosure — or at percentages so low the luxury fiber contributes nothing — it is adulteration.</p>
+    <p>The third motivation is <strong>improving durability</strong>. Some fibers — merino wool, cashmere, linen — have performance profiles that far exceed their physical durability. The solution is to blend in a small percentage of a high-tenacity fiber that reinforces the structure without altering the character. The classic case is wool-nylon in sock yarns: the nylon concentrates at heel and toe points, the areas of highest friction, and extends the sock's life dramatically while the merino's character remains dominant throughout the garment.</p>
+    <p>The fourth motivation is <strong>improving ease of care</strong>. Some desirable fibers have care requirements that limit their commercial viability. Linen wrinkles severely and must be ironed; adding polyester reduces wrinkling. Pure merino wool requires gentle washing; adding nylon or polyester allows machine washing at higher temperatures. These are genuine practical improvements that expand the market for otherwise limited fibers.</p>
+    <p>The fifth motivation is <strong>aesthetic enhancement</strong>. Adding a small percentage of a lustrous fiber like silk, ramie, or viscose to a matte fiber like cotton changes the surface character — adding sheen, improving drape, or altering the way light plays across the fabric surface. In fashion, where visual and tactile distinction drives purchasing decisions, even a 10% addition of a visually distinctive fiber can meaningfully change a product's market position.</p>
+    <p>The sixth motivation is <strong>sustainability</strong>. As environmental impact becomes a commercial differentiator, replacing a portion of a high-impact conventional fiber with a lower-impact alternative has become a legitimate and increasingly common blend strategy. Replacing 30% of conventional cotton with lyocell (Tencel) reduces water use and introduces a biodegradable element. Replacing virgin polyester with rPET (recycled polyester) in an athletic blend addresses upstream petroleum dependency. These blends are increasingly specified and communicated as conscious choices in brand positioning.</p>
+
+    <h3>II. Blend Ratio — The Geometry of Dominance</h3>
+    <p>The ratio of fibers in a blend is not simply a statement of proportions — it is a statement of which fiber governs the behavior of the final fabric. Understanding this is one of the most practically important things in this lesson.</p>
+    <p>The dominant fiber (the one present in the highest percentage) determines: the primary hand and feel, the dyeing requirements, the care label instructions, the dominant environmental story, and the overall character of the fabric. The minority fiber (or fibers) modify, reinforce, or augment specific properties without overriding the dominant fiber's character.</p>
+    <p>This governance relationship is not perfectly proportional. Small percentages of certain fibers have outsized effects. Just 2–5% of elastane completely transforms the stretch behavior of an otherwise inelastic fabric — this is a disproportionate effect for a tiny quantity. Conversely, 10% cashmere in a merino blend may have a barely perceptible effect on hand — insufficient quantity to meaningfully change the dominant merino character. The 50/50 threshold is not a governance crossover point in most cases: a 55/45 cotton-polyester blend still primarily behaves as cotton. True behavioral equivalence (where neither fiber decisively governs) is rare and difficult to achieve intentionally.</p>
+    <p>Industry abbreviations encode blend ratios as default specifications that signal market positioning. CVC (Chief Value Cotton) signals a cotton-dominant, comfort-first product. TC (Tetron-Cotton, polyester-dominant) signals a performance-and-care-first product. Knowing these abbreviations allows fluent communication with mills and factories without spelling out percentages every time.</p>
+
+    <h3>III. Blending Methods — How Combination Happens</h3>
+    <p>Blending can occur at three stages in the production process, and the stage chosen affects how uniformly the fibers are distributed, how the fabric dyes, and what the fabric looks like. Understanding the three methods is relevant for specifying blended fabrics and for understanding why certain effects — marling, heathering, tweed-like texture — appear in specific fabrics.</p>
+    <p><strong>Intimate blending</strong> happens at the fiber stage, before spinning. The two (or more) fiber types are physically mixed during carding or drawing — the process of aligning and parallelizing fibers for spinning. The resulting yarn contains fibers of both types randomly distributed throughout its cross-section. When dyed in a single bath, intimate blends produce a heathered or melange effect when the two fiber types have different dye affinities (as cotton and polyester do), or a uniform solid color when both fibers accept the same dye.</p>
+    <p><strong>Plied yarn blending</strong> occurs at the yarn stage: separate single yarns of different fiber types are twisted together to create a plied yarn. The resulting fabric shows a visible color interaction between the two components rather than intimate mixing. This is the method behind traditional tweeds and many textured suiting fabrics.</p>
+    <p><strong>Mixture fabrics</strong> blend at the fabric stage: different yarns (of different fiber types) are used in the warp and weft of a woven fabric, or in alternating courses of a knit. The fiber types remain visible as separate elements in the fabric structure. Finely constructed mixture fabrics can appear solid-colored despite containing two fiber types, because the alternating structure is too fine to resolve at viewing distance.</p>
+
+    <h3>IV. Performance Textiles — Engineering by Specification</h3>
+    <p>At the far end of the textile spectrum from fashion apparel sits the world of technical and performance textiles — a market segment that is, by value, significantly larger than apparel and operates on entirely different design principles. Here, the language of design is not aesthetic but functional: tensile strength in newtons per tex, moisture vapor transmission rate in grams per square meter per day, abrasion cycles to failure, limiting oxygen index for flame resistance.</p>
+    <p>The most commercially visible performance textiles are in outdoor and athletic wear, where brands like Gore-Tex, Polartec, and Nike's Dri-FIT have made specific fabric technologies into consumer-facing brand assets. The Gore-Tex membrane — a PTFE film with 9 billion microscopic pores per square centimeter — is probably the best-known technical textile in the world among consumers. The principle it exploits (pore size between water droplet diameter and water vapor molecule diameter) is a masterpiece of material engineering: the fabric is waterproof against liquid water but permeable to water vapor, allowing sweat to escape while rain cannot enter.</p>
+    <p>Beyond fashion-adjacent performance wear, technical textiles serve application areas with almost no overlap with apparel: geotextiles (permeable fabrics used in road construction, erosion control, and drainage), medical textiles (wound dressings, sutures, prosthetic ligament scaffolds, surgical mesh), agrotech (shade fabrics, crop covers, seed germination fleece), and emerging smart textiles (conductive fabrics integrating sensing, heating, and computing functions into the textile structure). In each domain, the design process is specification-first: the required performance is defined, and fiber selection, fabric construction, and functional finishing are reverse-engineered to meet it.</p>
+
+    <h3>V. The Sustainability Tension in Blending</h3>
+    <p>One of the more uncomfortable truths in sustainable textile development is that some of the most commercially successful blending decisions of the past century have created significant end-of-life problems. The cotton-polyester blend is the clearest example: by combining two fiber types that require entirely different recycling processes (mechanical cotton recycling vs. chemical PET recycling), the industry created a fabric category that is essentially non-recyclable at current technology levels. The 60/40 CVC T-shirt — the dominant garment category globally — currently has no viable recycling pathway and will end its life in landfill or incineration.</p>
+    <p>This challenge is now driving significant R&D investment. Chemical recycling technologies (including enzymatic hydrolysis for cotton and glycolysis for polyester) theoretically offer the ability to break blended fabrics back into their molecular components before reprocessing. Companies including Renewlön, Worn Again Technologies, and Re:newcell are developing these pathways. None is yet at commercial scale, but the direction of travel is clear: the next generation of blend specifications will increasingly consider end-of-life recyclability as a design parameter alongside performance and cost.</p>
+
+    <h3>Summary</h3>
+    <div class="summary-box">
+      <h3>Key takeaways from C1.L5</h3>
+      <p>Fiber blending is <strong>deliberate problem-solving</strong>, not arbitrary mixing. Every commercial blend exists to deliver a performance combination that neither fiber achieves alone. The six blending motivations — improving performance, reducing cost, improving durability, improving care, enhancing aesthetics, and sustainability — explain the design intent behind every blend specification you will encounter.</p>
+      <p>The <strong>dominant fiber governs</strong> the primary character of any blend. Small percentages of high-impact fibers (2% elastane, 15% nylon) can produce outsized effects. Industry abbreviations (CVC, TC) encode default specifications that communicate market positioning. <strong>Performance and technical textiles</strong> extend this logic to its extreme: fabrics engineered for ballistic protection, waterproof breathability, medical wound management, and electronic sensing — applications where performance specifications replace aesthetic judgment entirely.</p>
+      <p>The <strong>sustainability tension</strong> is real: many commercially successful blends create end-of-life recycling problems that conventional textile recycling cannot solve. This is a design problem as much as a manufacturing problem — blend specifications increasingly need to consider recyclability alongside performance. This is not a constraint to avoid but a design parameter to incorporate from the beginning.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 06 PRACTICE ══════════ -->
+<section class="lesson-section" id="practice">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div>
+      <div class="section-label">Hands-On Exercise</div>
+      <h2 class="section-title">The blend deconstruction challenge</h2>
+    </div>
+  </div>
+  <div class="practice-box">
+    <div class="practice-eyebrow">// Practical Exercise · C1.L5</div>
+    <h3>Read, Reason & Design a Blend</h3>
+    <p>This exercise has three parts: analytical reading of existing blends, a sensory comparison of blend behavior, and a design task where you create and justify a blend specification from scratch. It integrates everything you've learned across C1.L2 through C1.L5.</p>
+    <ol class="practice-steps">
+      <li><span class="step-num">01</span><strong> The analytical sweep.</strong> Find five garments with multi-fiber content labels. For each one, answer: (a) What is the dominant fiber and what does it provide? (b) What does each minority fiber contribute? (c) Which of the six blending motivations drove this blend? (d) What would be different — better or worse — if the blend were 100% of the dominant fiber? Write 2–3 sentences per garment.</li>
+      <li><span class="step-num">02</span><strong> The stretch test.</strong> Find one cotton-only garment (a plain T-shirt or shirt) and one cotton-elastane garment (stretch jeans or a fitted T-shirt). Pull each gently in multiple directions. The cotton-only fabric will resist and not recover. The cotton-elastane will stretch and snap back. Hold each for 10 seconds under light tension, then release — notice how the elastane component stores and releases energy. The tactile difference of 2% fiber addition is immediately perceptible.</li>
+      <li><span class="step-num">03</span><strong> The care label logic test.</strong> For each of your five blend garments, check the care label. For each instruction — wash temperature, cycle type, drying method — identify which fiber in the blend requires that specific instruction. A "wash at 30°C, gentle cycle" instruction on a merino-nylon blend is driven by the merino (not the nylon). A "no tumble dry" on a lyocell-cotton blend is driven by the lyocell (fibrillation risk). This connects care label reading to fiber knowledge.</li>
+      <li><span class="step-num">04</span><strong> The design challenge.</strong> Using only the fibers covered in C1.L2–C1.L4, design a blend specification for each of the following briefs. For each, state: which fibers, what ratio, and why — citing the specific property each fiber contributes.<br><br>
+        Brief A: A premium summer shirt for a hot climate market. Needs to feel cool, look crisp, resist wrinkles enough to avoid ironing after travel, and justify a $150 retail price.<br>
+        Brief B: A high-performance athletic base layer for endurance running. Needs moisture management, odor resistance, comfortable stretch, and packability.<br>
+        Brief C: A workwear shirt for an outdoor construction environment. Needs durability, easy care (industrial laundering), modest cost, reasonable comfort in warm weather.<br><br>
+        There is no single correct answer — this is a reasoning exercise. The quality of the justification matters more than the specific blend chosen.</li>
+      <li><span class="step-num">05</span><strong> The performance textile hunt.</strong> Find one performance or technical textile in your environment that is not apparel — a waterproof jacket, a sports bag, a medical bandage, a car seat, upholstery fabric, a reusable bag. Read its label or research its construction. Identify: what functional requirement is it engineered to meet, and how does the fiber choice serve that requirement?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════ 07 PRO TIPS ══════════ -->
+<section class="lesson-section" id="tips">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div>
+      <div class="section-label">From the Industry</div>
+      <h2 class="section-title">Pro tips & common mistakes</h2>
+    </div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🏷️</div>
+      <div class="tip-title">Low luxury-fiber percentages are often meaningless</div>
+      <div class="tip-text">A "cashmere blend" with 10% cashmere is technically legitimate. It is functionally deceptive. At 10%, cashmere's contribution to the final fabric's softness and thermal performance is marginal — the label primarily does marketing work, not performance work. The threshold for a meaningful cashmere contribution in knitwear is generally considered 20%+. Know this before you source or sell.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">♻️</div>
+      <div class="tip-title">Design for end-of-life from the specification stage</div>
+      <div class="tip-text">If recyclability matters to your brand, mono-fiber or compatible-fiber specifications are significantly more viable than cross-family blends. 100% cotton, 100% polyester, 100% merino, or polyester-nylon blends (both recyclable via PET pathways) are all more recyclable than cotton-polyester. This is a specification decision, not a production decision — it must be made at design stage.</div>
+    </div>
+    <div class="tip-card perf-tip">
+      <div class="tip-icon">💧</div>
+      <div class="tip-title">DWR finishes wash out — the performance fades</div>
+      <div class="tip-text">The water repellency of performance outdoor fabrics (the "beading" behavior where water forms droplets and rolls off) comes from a DWR (Durable Water Repellent) finish applied to the face fabric, not from the membrane. This finish degrades with washing and use. Most outdoor brands recommend re-treatment every 20–30 washes with a DWR spray or tumble-dry reactivation. Knowing this is essential for both product design and customer communication.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🧵</div>
+      <div class="tip-title">Elastane placement matters as much as percentage</div>
+      <div class="tip-text">In a stretch woven fabric, elastane can be added in the weft direction only (2-way stretch — horizontal), in warp and weft (4-way stretch), or at specific points only (functional stretch panels in workwear). The stretch direction significantly affects pattern cutting and garment construction — a 2-way stretch fabric requires different grainline placement than a 4-way stretch. Always establish stretch direction before cutting.</div>
+    </div>
+    <div class="tip-card perf-tip">
+      <div class="tip-icon">🔬</div>
+      <div class="tip-title">Ask for blend verification, not just spec sheets</div>
+      <div class="tip-text">Fiber blend adulteration — substituting cheaper fibers for expensive ones — is a persistent problem at every price tier. The only way to verify a blend is through laboratory testing: AATCC or ISO test methods can determine fiber composition by weight with good accuracy. For any premium-priced fabric (cashmere blends, luxury wool blends), specify mill certification and consider independent lab verification before placing large orders.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-title">Static buildup signals synthetic-dominant content</div>
+      <div class="tip-text">High static electricity in a garment — clinginess, crackling when removing — almost always indicates high synthetic fiber content. Natural fibers (cotton, wool, linen) have sufficient moisture absorption to dissipate static charge continuously. Hydrophobic synthetics (polyester, nylon, acrylic) accumulate charge with friction. If a garment clings and crackles in a dry environment, the blend is likely synthetic-dominant regardless of what the label says.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 MODULE SYNTHESIS ══════════ -->
+<section class="lesson-section" id="synthesis">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div>
+      <div class="section-label">Module C1 — Synthesis</div>
+      <h2 class="section-title">Top takeaways, how lessons connect & what this unlocks</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>You are now five lessons through Module C1 — one lesson from completing the fiber foundation of this entire curriculum. This is the most complete synthesis point so far. With C1.L1 through C1.L5 finished, you have a genuinely professional understanding of the fiber world. This section synthesizes all five lessons and prepares you for C1.L6 (yarn construction) and then Module C2.</p>
+  </div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="takeaway-num">01</div>
+      <div class="takeaway-title">Fiber knowledge is design knowledge</div>
+      <div class="takeaway-text">The five fiber lessons in C1 are not material science for its own sake — they are the foundation of every design decision you will make. Every fabric choice, every blend specification, every care label instruction, every sustainability claim, every cost decision is rooted in fiber behavior. The professional who understands fiber makes better decisions at every level above it.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">02</div>
+      <div class="takeaway-title">Every commercial fabric is an engineered answer</div>
+      <div class="takeaway-text">No commercially successful fabric exists accidentally. Every blend ratio, every fiber selection, every construction choice is the answer to a set of performance, cost, and market questions. Learning to read those answers — to see a 65/35 TC shirt and understand the institutional-care, cost-first logic behind it, or to see a 75/25 merino-nylon sock and understand the performance-engineering behind it — is the core competency this module builds.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">03</div>
+      <div class="takeaway-title">The four fiber families explain almost everything</div>
+      <div class="takeaway-text">Plant cellulosic, animal protein, synthetic polymer, regenerated cellulosic — these four families have distinct molecular logics that explain burn behavior, dye behavior, care requirements, and performance properties. Blends combine families; performance textiles engineer within and beyond them. Mastery of the four families is mastery of the first level of the textile hierarchy.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">04</div>
+      <div class="takeaway-title">Sustainability is a fiber specification, not a marketing category</div>
+      <div class="takeaway-text">The sustainability of a garment is determined substantially at the fiber specification stage — by the blend choices made before a single needle enters the fabric. Conventional cotton vs. organic, viscose vs. lyocell, virgin polyester vs. rPET, blended vs. mono-fiber for recyclability — these are specification decisions with measurable environmental consequences. This lesson frames sustainability as a technical parameter, not a virtue signal.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">05</div>
+      <div class="takeaway-title">Performance textiles show where fashion comes from</div>
+      <div class="takeaway-text">The technologies in tomorrow's mainstream fashion are in today's technical textiles. Moisture management, stretch-and-recovery, antimicrobial finishing, UV protection — all originated in performance and industrial applications before migrating into fashion. Understanding the technical textile world gives you an early view of where fabric innovation is heading next.</div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>How C1.L1 through C1.L5 connect as a complete system</h3>
+    <p><strong>C1.L1</strong> gave you the framework: the four-level textile hierarchy, the vocabulary, and the scope. <strong>C1.L2</strong> populated the hierarchy's first level with plant fibers — the cellulosic family, their individual profiles, and the logic of their processing. <strong>C1.L3</strong> added animal fibers — the protein family, micron count as quality language, and the luxury market they serve. <strong>C1.L4</strong> completed the fiber map with man-made fibers — synthetics and regenerated cellulosics, the natural predecessors they were designed to replace, and their environmental profiles. <strong>C1.L5 (this lesson)</strong> synthesizes all four preceding lessons into the blending intelligence that is most commercially relevant: how fibers from all four families are deliberately combined, and how that combination logic extends into the engineered performance textile world. <strong>C1.L6</strong> (yarn construction — the final lesson) will take this fiber knowledge and show how it is transformed into the second level of the textile hierarchy: yarn.</p>
+  </div>
+
+  <div class="callout callout-tip" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ What completing C1.L1–C1.L5 unlocks for Module C2 and beyond</div>
+    <p>Module C2 covers fabric construction — how yarns are turned into fabric through weaving, knitting, and non-woven processes. The questions you will ask in C2 are now fiber-informed questions: not just "what is a twill weave?" but "what does a twill weave in 100% wool do vs. a twill weave in 65/35 poly-cotton?" Not just "how does jersey knit stretch?" but "why does a cotton jersey stretch differently from a polyester-elastane jersey?" Fiber knowledge makes fabric structure knowledge three-dimensional. The construction is the architecture; the fiber is the material. Both matter equally, and now you understand one of them at a professional level.</p>
+  </div>
+</section>
+
+<!-- ══════════ 09 RESOURCES ══════════ -->
+<section class="lesson-section" id="resources">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div>
+      <div class="section-label">Go Deeper</div>
+      <h2 class="section-title">Books, videos & resources</h2>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-group">
+      <div class="rg-head">📚 Essential Books</div>
+      <div class="resource-item">
+        <div class="ri-title">Textiles (12th Edition)</div>
+        <div class="ri-author">Sara Kadolph & Sara Marcketti</div>
+        <div class="ri-desc">Chapters 15–18 cover fiber blends, blend properties, and performance fabrics with academic rigor. Includes blend testing methods, property prediction models, and industry standards for performance textile specification. The reference standard for technical depth on this lesson.</div>
+        <span class="ri-why">Best for: Technical depth on blend properties and testing</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Technical Textile Markets</div>
+        <div class="ri-author">Textiles Intelligence / various editions</div>
+        <div class="ri-desc">Industry reports and analysis covering the technical textile market — medical, protective, geotextile, smart textile segments. Essential for understanding the commercial scale and structure of the technical textile world beyond fashion.</div>
+        <span class="ri-why">Best for: Scale and structure of technical textile markets</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">High Performance Textiles</div>
+        <div class="ri-author">A.R. Horrocks & S.C. Anand (eds.)</div>
+        <div class="ri-desc">A comprehensive academic text covering technical textiles across all major application areas — military, medical, geotextile, sport, smart textiles. Technical but thorough; the most complete single-volume reference for performance textile applications.</div>
+        <span class="ri-why">Best for: Deep technical reference for performance textile applications</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Sustainable Fashion and Textiles</div>
+        <div class="ri-author">Kate Fletcher (2014)</div>
+        <div class="ri-desc">Chapters on fiber selection, blending, and material innovation from a sustainability perspective. Excellent on the end-of-life challenge of blended fabrics and the design decisions that create or prevent recyclability.</div>
+        <span class="ri-why">Best for: Sustainability dimension of blending decisions</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎥 YouTube — Search These Terms</div>
+      <div class="resource-item">
+        <div class="ri-title">Gore-Tex membrane technology explained</div>
+        <div class="ri-desc">Gore-Tex has produced excellent educational content explaining their membrane technology, the pore size principle, and the 3-layer construction. Essential viewing for understanding waterproof-breathable performance textile logic.</div>
+        <span class="ri-why">Search: "Gore-Tex membrane technology how it works"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Kevlar and ballistic protection — fiber engineering</div>
+        <div class="ri-desc">DuPont and various materials science channels have produced clear explanations of Kevlar's molecular structure and how it dissipates ballistic energy. The contrast between the fiber's thinness and its impact absorption makes the performance textile concept viscerally clear.</div>
+        <span class="ri-why">Search: "Kevlar fiber structure ballistic protection how it works"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Darn Tough socks — why merino nylon blend matters</div>
+        <div class="ri-desc">The Vermont-based Darn Tough sock brand has produced several videos explaining their specific merino-nylon blend logic, including where nylon reinforcement is placed and why it extends sock life. A practical, commercially grounded example of performance blending.</div>
+        <span class="ri-why">Search: "Darn Tough merino nylon sock construction lifetime guarantee"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Smart textile and e-textile demonstrations</div>
+        <div class="ri-desc">Multiple technology and textile research institutions have published demonstrations of conductive fabric, heated garments, biometric sensing textiles, and wearable computing. These give a vivid sense of where the technical textile frontier currently is.</div>
+        <span class="ri-why">Search: "smart textile conductive fabric wearable technology 2024"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Worn Again Technologies — chemical recycling of blends</div>
+        <div class="ri-desc">Worn Again has produced clear explainer content on their chemical recycling technology for cotton-polyester blends — the most commercially significant end-of-life problem in the blend category. Essential for understanding where blend recyclability is heading.</div>
+        <span class="ri-why">Search: "Worn Again Technologies textile recycling cotton polyester"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🌐 Free Online Resources</div>
+      <div class="resource-item">
+        <div class="ri-title">Textile Exchange — Material Snapshots</div>
+        <div class="ri-author">textileexchange.org</div>
+        <div class="ri-desc">Free material snapshot reports covering blended fiber categories (recycled polyester-cotton, sustainable cotton blends) with current market data on adoption rates and sustainability metrics. Useful for understanding commercial scale of the blend categories covered in this lesson.</div>
+        <span class="ri-why">Free · textileexchange.org/materials</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Ellen MacArthur Foundation — A New Textiles Economy</div>
+        <div class="ri-author">ellenmacarthurfoundation.org</div>
+        <div class="ri-desc">The definitive report on the circular economy in textiles, with extensive data on blend recyclability problems, the cost of landfill disposal, and the value destruction at end of product life. Free to download and highly relevant to the sustainability dimension of this lesson.</div>
+        <span class="ri-why">Free download · search "Ellen MacArthur New Textiles Economy"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Hohenstein Institute — Technical Textile Testing</div>
+        <div class="ri-author">hohenstein.com</div>
+        <div class="ri-desc">The Hohenstein Institute is one of the world's leading textile testing laboratories. Their public resources explain performance textile testing methodologies — moisture management, UV protection, antimicrobial performance — with the kind of technical specificity useful for understanding what performance claims actually mean.</div>
+        <span class="ri-why">Free articles · hohenstein.com/en</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎙️ Documentaries & Industry Content</div>
+      <div class="resource-item">
+        <div class="ri-title">Patagonia — Materials and Environmental Research</div>
+        <div class="ri-desc">Patagonia's website and YouTube channel contain some of the most transparent brand-level content on performance fabric engineering — their blended recycled materials, their microplastic research, and their approach to balancing performance with environmental credibility are documented in unusual depth.</div>
+        <span class="ri-why">Patagonia.com/stories + YouTube</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Next Black (2014)</div>
+        <div class="ri-author">AEG / H&M documentary</div>
+        <div class="ri-desc">A documentary examining the future of fashion technology, including smart textiles, biofabrication, and performance fabric innovation. Provides excellent visual context for the smart textile and technical fabric frontier discussed in this lesson.</div>
+        <span class="ri-why">Available on YouTube</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 10 WHAT'S NEXT ══════════ -->
+<section class="lesson-section" id="next" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div>
+      <div class="section-label">Before You Move On</div>
+      <h2 class="section-title">What to understand before C1.L6</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Lesson C1.L6 — the final lesson of Module C1 — covers <strong>yarn construction</strong>: how fibers (and fiber blends) are transformed into yarn through spinning, and how yarn structure determines the character of the fabric that will be built from it. This is the bridge lesson between fiber knowledge and fabric knowledge. To get full value from it, the following must be genuinely solid.</p>
+  </div>
+  <div class="next-card">
+    <div>
+      <div class="next-eyebrow">// Prerequisites for</div>
+      <div class="next-title">C1.L6 — Yarn Construction</div>
+      <ul class="next-prereqs">
+        <li><span class="prereq-check">✓</span> You can name all four fiber families and state the molecular type for each (cellulosic / protein / synthetic polymer / regenerated cellulosic)</li>
+        <li><span class="prereq-check">✓</span> You can read any blend label and reconstruct the design intent — identifying which fiber does what job and which blending motivation drove the specification</li>
+        <li><span class="prereq-check">✓</span> You understand the dominant fiber rule and can explain why a 60/40 cotton-polyester blend behaves primarily as cotton</li>
+        <li><span class="prereq-check">✓</span> You can explain the difference between staple fiber and filament fiber — because C1.L6 will show how this distinction determines the spinning method used</li>
+        <li><span class="prereq-check">✓</span> You understand what crimp is (from C1.L3) and why fiber crimp affects spinning behavior — this is the structural link from fiber to yarn</li>
+        <li><span class="prereq-check">✓</span> You have completed the blend deconstruction design challenge — particularly Brief A, B, and C — and can justify your fiber selections</li>
+      </ul>
+    </div>
+    <div class="next-badge">
+      <span class="nb-code">C1.L6</span>
+      <span class="nb-label">Next lesson</span>
+    </div>
+  </div>
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ The connecting question to carry into C1.L6</div>
+    <p>Enter C1.L6 carrying this question: <em>"How does what a fiber is — its length, its crimp, its surface texture, its fineness — determine how it must be spun and what kind of yarn it becomes?"</em> You now know the fibers in depth. C1.L6 shows how the physical characteristics of those fibers — staple length, crimp frequency, surface friction, fineness — are not just performance specifications but spinning parameters. A fiber's physical properties determine what spinning machinery can process it, what twist level it requires, and whether the resulting yarn will be smooth and lustrous or fuzzy and soft. This lesson turns fiber knowledge into yarn knowledge — and yarn knowledge is the direct prerequisite for everything in Module C2.</p>
+  </div>
+</section>
+
+</div><!-- end content -->
+
+<footer style="background:var(--ink); color:#3a4a38; padding:2rem 3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-align:center; text-transform:uppercase;">
+  Textile Mastery · C1.L5 · Fiber Blends & Performance Fabrics · Track I — Craft
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1.L4 — Synthetic & Man-Made Fibers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f8fa;
+    --bg2: #eff0f5;
+    --ink: #181820;
+    --ink-mid: #3a3a50;
+    --ink-soft: #7a7a90;
+    --synth: #3a5ac8;
+    --synth-light: #e8ecfc;
+    --regen: #3a9a7a;
+    --regen-light: #e0f5ef;
+    --accent: #3a5ac8;
+    --accent-warm: #c85a3a;
+    --warn: #c43a3a;
+    --border: #dcdce8;
+    --border-dark: #b8b8d0;
+    --gold: #9a7a3a;
+    --poly: #4a7ac8;
+    --nylon: #7a4ac8;
+    --acrylic: #c84a7a;
+    --rayon: #4aaa7a;
+    --lyocell: #2a8a6a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  .top-nav { background: var(--ink); padding: 0.7rem 2rem; display: flex; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
+  .nav-course { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #5a5a70; }
+  .nav-sep { color: #3a3a50; font-size: 0.6rem; }
+  .nav-lesson { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7a9af0; }
+  .nav-links { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-link { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5a5a70; text-decoration: none; padding: 0.25rem 0.6rem; border: 1px solid #2a2a38; border-radius: 3px; transition: all 0.15s; }
+  .nav-link:hover { color: var(--bg); background: #2a2a38; }
+
+  /* ── HERO ── */
+  .hero { background: var(--ink); color: var(--bg); padding: 5rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(58,90,200,0.15) 0%, transparent 60%); pointer-events: none; }
+  .hero::after { content: 'POLYESTER · NYLON · LYOCELL'; position: absolute; right: -1rem; bottom: -1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 900; opacity: 0.04; white-space: nowrap; pointer-events: none; }
+  .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .lesson-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; background: rgba(58,90,200,0.2); color: #7a9af0; border: 1px solid rgba(58,90,200,0.35); padding: 0.3rem 0.8rem; border-radius: 3px; }
+  .module-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #5a5a70; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 1rem; }
+  .hero h1 em { font-style: italic; color: #7a9af0; }
+  .hero-subtitle { font-size: 1rem; color: #7a7a90; font-weight: 300; max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .hero-tag { font-size: 0.68rem; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; border: 1px solid; }
+  .tag-synth { background: rgba(58,90,200,0.12); color: #7a9af0; border-color: rgba(58,90,200,0.3); }
+  .tag-regen { background: rgba(58,154,122,0.12); color: #4abba0; border-color: rgba(58,154,122,0.3); }
+  .tag-env { background: rgba(200,90,58,0.1); color: #e07a5a; border-color: rgba(200,90,58,0.25); }
+
+  /* ── TOC BAR ── */
+  .toc-bar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1.2rem 3rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc-item { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 3px; background: white; transition: all 0.15s; }
+  .toc-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── CONTENT ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 0 2rem 6rem; }
+  .lesson-section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); background: var(--bg2); border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 3px; flex-shrink: 0; margin-top: 0.5rem; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--synth); margin-bottom: 0.3rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; line-height: 1.05; color: var(--ink); }
+
+  /* ── PROSE ── */
+  .prose p { font-size: 1rem; line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin-bottom: 1.3rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .prose em { font-style: italic; color: var(--synth); }
+  .prose h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); margin: 2rem 0 0.8rem; }
+  .prose h4 { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--synth); margin: 1.5rem 0 0.5rem; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-radius: 6px; padding: 1.4rem 1.6rem; margin: 1.8rem 0; border-left: 4px solid; }
+  .callout-why { background: var(--synth-light); border-color: var(--synth); }
+  .callout-tip { background: var(--regen-light); border-color: var(--regen); }
+  .callout-warning { background: #fdf0f0; border-color: var(--warn); }
+  .callout-note { background: var(--bg2); border-color: var(--border-dark); }
+  .callout-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; }
+  .callout-why .callout-label { color: var(--synth); }
+  .callout-tip .callout-label { color: var(--regen); }
+  .callout-warning .callout-label { color: var(--warn); }
+  .callout-note .callout-label { color: var(--ink-soft); }
+  .callout p { font-size: 0.92rem; line-height: 1.7; margin: 0; }
+  .callout-why p { color: #0a1a50; }
+  .callout-tip p { color: #0a2a20; }
+  .callout-warning p { color: #5a1010; }
+  .callout-note p { color: var(--ink-mid); }
+
+  /* ── FIBER PROFILES ── */
+  .fiber-profile { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.5rem 0; transition: box-shadow 0.2s; }
+  .fiber-profile:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+  .fp-header { padding: 1.4rem 1.8rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
+  .fp-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--ink); }
+  .fp-aka { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); margin-top: 0.2rem; }
+  .fp-badge { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; }
+  .badge-synth { background: rgba(58,90,200,0.1); color: var(--synth); border: 1px solid rgba(58,90,200,0.2); }
+  .badge-regen { background: rgba(58,154,122,0.1); color: var(--regen); border: 1px solid rgba(58,154,122,0.2); }
+  .fp-body { padding: 1.4rem 1.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .fp-section-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .fp-desc { font-size: 0.9rem; color: var(--ink-mid); font-weight: 300; line-height: 1.7; }
+  .fp-specs { list-style: none; padding: 0; }
+  .fp-spec { font-size: 0.82rem; color: var(--ink-mid); padding: 0.3rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; line-height: 1.5; }
+  .fp-spec:last-child { border-bottom: none; }
+  .spec-k { font-weight: 600; color: var(--ink); min-width: 90px; flex-shrink: 0; font-size: 0.78rem; }
+  .fp-vs { padding: 0.8rem 1.8rem; background: var(--bg2); border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--ink-soft); }
+  .fp-vs strong { color: var(--ink-mid); }
+
+  /* ── FAMILY SPLIT ── */
+  .family-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.8rem 0; }
+  .family-card { background: white; padding: 1.5rem; }
+  .family-card:hover { background: #fafafd; }
+  .fc-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem; font-weight: 600; }
+  .fc-synth .fc-label { color: var(--synth); }
+  .fc-regen .fc-label { color: var(--regen); }
+  .fc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+  .fc-desc { font-size: 0.85rem; color: var(--ink-mid); font-weight: 300; line-height: 1.65; margin-bottom: 0.8rem; }
+  .fc-examples { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--ink-soft); }
+  .fc-synth .fc-examples { color: var(--synth); }
+  .fc-regen .fc-examples { color: var(--regen); }
+
+  /* ── PROCESS CHAIN ── */
+  .process-chain { background: var(--ink); border-radius: 8px; padding: 2rem; margin: 1.8rem 0; }
+  .pc-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #5a5a70; margin-bottom: 1.5rem; }
+  .pc-steps { display: flex; flex-direction: column; gap: 4px; }
+  .pc-step { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1rem; border-radius: 4px; }
+  .ps-synth { background: rgba(58,90,200,0.15); }
+  .ps-regen { background: rgba(58,154,122,0.15); }
+  .ps-num { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: #5a5a70; min-width: 24px; flex-shrink: 0; }
+  .ps-name { font-family: 'DM Mono', monospace; font-size: 0.78rem; font-weight: 500; min-width: 130px; flex-shrink: 0; }
+  .ps-synth .ps-name { color: #7a9af0; }
+  .ps-regen .ps-name { color: #4abba0; }
+  .ps-desc { font-size: 0.78rem; color: #8a8aaa; font-weight: 300; }
+  .pc-arrow { text-align: center; color: #2a2a40; font-size: 0.7rem; padding: 0 0 0 1rem; }
+
+  /* ── COMPARISON TABLE ── */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 1.5rem 0; }
+  .ref-table th { text-align: left; padding: 0.65rem 1rem; background: var(--bg2); font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--border-dark); }
+  .ref-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-mid); vertical-align: top; font-weight: 300; line-height: 1.55; }
+  .ref-table tr:hover td { background: var(--synth-light); }
+  .ref-table td:first-child { font-weight: 600; color: var(--synth); font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+
+  /* ── BURN GRID ── */
+  .burn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .burn-card { background: var(--ink); border-radius: 6px; padding: 1.2rem; transition: transform 0.2s; }
+  .burn-card:hover { transform: translateY(-2px); }
+  .burn-fiber { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: #7a9af0; margin-bottom: 0.4rem; }
+  .burn-fiber.regen { color: #4abba0; }
+  .burn-row { font-size: 0.75rem; color: #7a7a90; font-weight: 300; padding: 0.2rem 0; border-bottom: 1px solid #2a2a38; line-height: 1.5; }
+  .burn-row:last-child { border-bottom: none; }
+  .burn-row strong { color: #c8c8e0; font-weight: 500; }
+
+  /* ── STYLED LIST ── */
+  .styled-list { list-style: none; margin: 1rem 0 1.3rem; padding: 0; }
+  .styled-list li { display: flex; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .styled-list li:last-child { border-bottom: none; }
+  .list-marker { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--synth); background: var(--synth-light); padding: 0.1rem 0.35rem; border-radius: 2px; flex-shrink: 0; margin-top: 0.15rem; font-weight: 500; }
+
+  /* ── CONCEPT GRID ── */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.8rem 0; }
+  .concept-card { background: white; padding: 1.3rem; transition: background 0.15s; }
+  .concept-card:hover { background: var(--synth-light); }
+  .concept-term { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--synth); margin-bottom: 0.15rem; }
+  .concept-sub { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .concept-def { font-size: 0.83rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── PRACTICE BOX ── */
+  .practice-box { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 2rem 2.5rem; margin: 1.8rem 0; }
+  .practice-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #7a9af0; margin-bottom: 0.6rem; }
+  .practice-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 1rem; line-height: 1.1; }
+  .practice-box p { color: #7a7a90; font-weight: 300; font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.8rem; }
+  .practice-steps { list-style: none; padding: 0; margin: 1.2rem 0; }
+  .practice-steps li { display: flex; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #2a2a38; font-size: 0.88rem; color: #9a9ab0; font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .practice-steps li:last-child { border-bottom: none; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #7a9af0; flex-shrink: 0; padding-top: 0.1rem; min-width: 24px; }
+
+  /* ── PRO TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .tip-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-top: 3px solid var(--synth); transition: all 0.2s; }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .tip-card.regen { border-top-color: var(--regen); }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .tip-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .tip-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── TAKEAWAYS ── */
+  .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .takeaway-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-left: 4px solid var(--synth); }
+  .takeaway-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--border-dark); line-height: 1; margin-bottom: 0.3rem; }
+  .takeaway-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .takeaway-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── RESOURCES ── */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.8rem; }
+  .resource-group { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rg-head { background: var(--bg2); padding: 0.8rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .resource-item { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: var(--bg); }
+  .ri-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.12rem; color: var(--ink); }
+  .ri-author { font-size: 0.73rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.25rem; }
+  .ri-desc { font-size: 0.78rem; color: var(--ink-mid); font-weight: 300; line-height: 1.55; }
+  .ri-why { margin-top: 0.4rem; font-size: 0.73rem; font-family: 'DM Mono', monospace; color: var(--synth); background: var(--synth-light); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: var(--synth-light); border: 1px solid rgba(58,90,200,0.2); border-radius: 8px; padding: 2rem 2.5rem; margin: 2rem 0; }
+  .summary-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--synth); margin-bottom: 1rem; }
+  .summary-box p { font-size: 0.93rem; color: #0a1a50; font-weight: 300; line-height: 1.75; margin-bottom: 0.7rem; }
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ── NEXT CARD ── */
+  .next-card { background: var(--ink); border-radius: 8px; padding: 2.5rem; margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+  .next-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #4a4a60; margin-bottom: 0.5rem; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 0.8rem; line-height: 1.1; }
+  .next-prereqs { list-style: none; padding: 0; }
+  .next-prereqs li { font-size: 0.85rem; color: #7a7a90; font-weight: 300; padding: 0.3rem 0; display: flex; gap: 0.5rem; border-bottom: 1px solid #1a1a28; }
+  .next-prereqs li:last-child { border-bottom: none; }
+  .prereq-check { color: #7a9af0; }
+  .next-badge { background: rgba(58,90,200,0.15); border: 1px solid rgba(58,90,200,0.25); border-radius: 6px; padding: 1rem 1.5rem; text-align: center; flex-shrink: 0; }
+  .nb-code { font-family: 'DM Mono', monospace; font-size: 1.5rem; color: #7a9af0; font-weight: 500; display: block; margin-bottom: 0.3rem; }
+  .nb-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #4a4a60; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .toc-bar, .content { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .fp-body { grid-template-columns: 1fr; }
+    .family-split { grid-template-columns: 1fr; }
+    .next-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-course">Textile Mastery</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Track I — Craft</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Module C1</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-lesson">C1.L4</span>
+  <nav class="nav-links">
+    <a href="#big-picture" class="nav-link">Why it matters</a>
+    <a href="#concepts" class="nav-link">Concepts</a>
+    <a href="#deep-dive" class="nav-link">Deep dive</a>
+    <a href="#guide" class="nav-link">Full guide</a>
+    <a href="#synthesis" class="nav-link">Synthesis</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-meta">
+    <span class="lesson-badge">C1.L4</span>
+    <span class="module-badge">Module C1 — Foundations of Textile Science · Lesson 4 of 6</span>
+  </div>
+  <h1>Synthetic &<br><em>Man-Made</em> Fibers</h1>
+  <p class="hero-subtitle">Polyester, nylon, acrylic, rayon, and lyocell — how they are made, what they are trying to replicate or improve, where they succeed, where they fall short, and why they now dominate global fiber production.</p>
+  <div class="hero-tags">
+    <span class="hero-tag tag-synth">Synthetic</span>
+    <span class="hero-tag tag-regen">Regenerated</span>
+    <span class="hero-tag tag-env">Sustainability</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <a href="#big-picture" class="toc-item">01 · Why it matters</a>
+  <a href="#lesson" class="toc-item">02 · Overview</a>
+  <a href="#concepts" class="toc-item">03 · Key concepts</a>
+  <a href="#deep-dive" class="toc-item">04 · Deep dive</a>
+  <a href="#guide" class="toc-item">05 · Complete guide</a>
+  <a href="#practice" class="toc-item">06 · Practice</a>
+  <a href="#tips" class="toc-item">07 · Pro tips</a>
+  <a href="#synthesis" class="toc-item">08 · Module synthesis</a>
+  <a href="#resources" class="toc-item">09 · Resources</a>
+  <a href="#next" class="toc-item">10 · What's next</a>
+</div>
+
+<div class="content">
+
+<!-- ══════════ 01 WHY IT MATTERS ══════════ -->
+<section class="lesson-section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-label">The Big Picture</div>
+      <h2 class="section-title">Why does this matter, and where does it fit?</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Here is a number that reframes everything: <strong>polyester alone now accounts for more than 54% of all fiber produced globally</strong> — more than cotton, more than all other natural fibers combined. If you include nylon, acrylic, and all other synthetics, man-made fibers account for roughly two-thirds of global fiber production. The industry you are entering is not primarily a natural-fiber industry. It is a synthetic-fiber industry that still values natural fibers at its premium end.</p>
+    <p>Understanding synthetic and man-made fibers is therefore not supplementary knowledge — it is the core of understanding how the modern textile market actually works. The T-shirt you're wearing right now is probably a cotton-polyester blend. The athletic gear in your closet is almost certainly synthetic. The lining in your winter jacket, the fleece on your pillow, the moisture-wicking base layer in performance sportswear — all synthetic. Even many fabrics sold as "luxury" contain synthetic components for performance, stability, or cost reasons.</p>
+    <div class="callout callout-why">
+      <div class="callout-label">⬡ Where this lesson sits in the curriculum arc</div>
+      <p>Lessons C1.L2 and C1.L3 gave you the natural fiber world — cellulosic plant fibers and protein animal fibers. C1.L4 answers the logical next question: what did chemists do when they decided to replicate and improve on those materials? Every synthetic fiber has a natural predecessor it was designed to substitute, improve, or undercut on price. Understanding that design intent makes synthetic fibers far more memorable and immediately useful than memorizing a list of trade names.</p>
+    </div>
+    <p>This lesson also introduces one of the most commercially urgent topics in contemporary textile design: the environmental impact of synthetic fibers. Polyester sheds microplastics with every wash. Conventional viscose production involves toxic chemicals. Nylon production generates nitrous oxide, a potent greenhouse gas. Knowing these facts — and knowing the alternatives being developed — is no longer optional for any professional working in fashion or textile manufacturing.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 OVERVIEW ══════════ -->
+<section class="lesson-section" id="lesson">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-label">Lesson Overview</div>
+      <h2 class="section-title">What this lesson covers</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Man-made fibers divide into two fundamentally different categories: <strong>synthetics</strong> (made entirely from petrochemical polymers — polyester, nylon, acrylic) and <strong>regenerated/semi-synthetic fibers</strong> (made by dissolving a natural raw material and re-extruding it as fiber — viscose/rayon, lyocell, modal, acetate). We cover the major fibers in both categories, their production processes, performance properties, and environmental profiles.</p>
+  </div>
+  <ul class="styled-list">
+    <li><span class="list-marker">01</span> Understand the two-family structure: synthetic (petrochemical) vs. regenerated (natural raw material, chemical process)</li>
+    <li><span class="list-marker">02</span> Know the production process, performance properties, and key applications for polyester, nylon, and acrylic</li>
+    <li><span class="list-marker">03</span> Know the production process, performance properties, and environmental profiles of viscose/rayon, modal, lyocell, and acetate</li>
+    <li><span class="list-marker">04</span> Apply the "natural predecessor" framework: identify which natural fiber each synthetic was designed to replace and where it succeeds or fails at this</li>
+    <li><span class="list-marker">05</span> Perform and correctly interpret the burn test for synthetic fibers — distinguishing melt behavior, smoke, and residue</li>
+    <li><span class="list-marker">06</span> Articulate the specific environmental concerns of each fiber category and the solutions currently being developed</li>
+    <li><span class="list-marker">07</span> Read a fabric label with multiple fiber percentages and reconstruct the likely design intent of the blend</li>
+  </ul>
+
+  <!-- FAMILY SPLIT -->
+  <div class="family-split">
+    <div class="family-card fc-synth">
+      <div class="fc-label">Family 01</div>
+      <div class="fc-title">Synthetic fibers</div>
+      <div class="fc-desc">Made entirely from petrochemical polymers through chemical polymerization. The raw material is crude oil or natural gas derivatives. No natural fiber component in the final product.</div>
+      <div class="fc-examples">Polyester · Nylon (polyamide) · Acrylic · Spandex/Elastane · Polypropylene</div>
+    </div>
+    <div class="family-card fc-regen">
+      <div class="fc-label">Family 02</div>
+      <div class="fc-title">Regenerated fibers</div>
+      <div class="fc-desc">Made from natural raw materials (wood pulp, cotton linters, cellulose) dissolved chemically and re-extruded as fiber. The cellulose origin is natural; the process is industrial.</div>
+      <div class="fc-examples">Viscose/Rayon · Modal · Lyocell (Tencel) · Acetate · Cupro</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 KEY CONCEPTS ══════════ -->
+<section class="lesson-section" id="concepts">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-label">Core Vocabulary</div>
+      <h2 class="section-title">Key concepts & terms</h2>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-term">Polymerization</div>
+      <div class="concept-sub">the chemical process that creates synthetic fiber</div>
+      <div class="concept-def">The chemical reaction that links small molecules (monomers) into long repeating chains (polymers). All synthetic fibers begin with polymerization. The specific monomers used determine the resulting polymer's properties — and therefore the fiber's properties. Polyester = polyethylene terephthalate (PET). Nylon = polyamide.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Melt spinning</div>
+      <div class="concept-sub">the primary synthetic fiber production method</div>
+      <div class="concept-def">The most common method for producing synthetic fiber. The polymer is melted, extruded through a spinneret (a metal plate with tiny holes), and cooled to solidify into continuous filaments. Used for polyester and nylon. The spinneret hole shape can be engineered to control filament cross-section and therefore fiber properties.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Spinneret</div>
+      <div class="concept-sub">the extrusion die that shapes the filament</div>
+      <div class="concept-def">A metal plate with microscopic holes through which polymer solution or melt is forced to create filaments. The shape and size of the holes determines the cross-section of the resulting fiber — round holes produce round fibers; triangular holes produce fibers that reflect light more brilliantly (used to mimic silk luster).</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Wet spinning</div>
+      <div class="concept-sub">solution-based fiber extrusion into a liquid bath</div>
+      <div class="concept-def">A fiber production method where polymer dissolved in a solvent is extruded through a spinneret into a liquid bath that coagulates (solidifies) the filament. Used for viscose/rayon and lyocell. The solvent chemistry is the key differentiator between conventional viscose (toxic chemicals) and lyocell (closed-loop solvent).</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Microfiber</div>
+      <div class="concept-sub">synthetic fiber finer than 1 denier</div>
+      <div class="concept-def">Any synthetic fiber with a linear density of less than 1 denier per filament (typically 0.3–0.7 denier). Microfibers produce extremely soft, lightweight fabrics with excellent drape and wicking properties. They are also responsible for significant microplastic pollution — shedding tiny particles with every wash that pass through wastewater treatment systems into waterways.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Microplastics</div>
+      <div class="concept-sub">the defining environmental problem of synthetic textiles</div>
+      <div class="concept-def">Plastic particles under 5mm released from synthetic textiles during washing. A single laundry cycle can release hundreds of thousands of microfibers. These pass through wastewater treatment, enter waterways and oceans, and have been found in marine life, drinking water, and human blood. The primary source is polyester, with acrylic and nylon also significant contributors.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Closed-loop process</div>
+      <div class="concept-sub">the key to distinguishing sustainable from conventional regenerated fibers</div>
+      <div class="concept-def">A production system where the chemicals used to dissolve and process the fiber are recovered and reused rather than discharged as waste. Lyocell/Tencel uses a closed-loop NMMO (N-methylmorpholine N-oxide) solvent system that recovers over 99% of the solvent used. Conventional viscose does not — its chemicals (carbon disulfide, sodium hydroxide) are discharged as industrial waste.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Tencel™</div>
+      <div class="concept-sub">the brand name for Lenzing AG's lyocell fiber</div>
+      <div class="concept-def">The most recognized brand name in sustainable regenerated fibers. Produced by Austrian company Lenzing from sustainably sourced wood pulp using a patented closed-loop process. Often used as a shorthand for lyocell generally, though technically refers to Lenzing's specific product. Distinguished from generic lyocell by verified sourcing and process standards.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Elastane / Spandex / Lycra</div>
+      <div class="concept-sub">the stretch fiber that changed modern clothing</div>
+      <div class="concept-def">A polyurethane-based synthetic fiber with extreme elongation (500–600%) and complete recovery. Used in small percentages (2–8%) blended with other fibers to add stretch and shape retention. Spandex is the generic name (US); elastane is the generic name (Europe); Lycra is DuPont's brand name. Its addition to cotton, nylon, and polyester transformed the fit expectations of modern clothing.</div>
+    </div>
+  </div>
+
+  <div class="prose"><h4>Quick comparison across all man-made fibers</h4></div>
+  <table class="ref-table">
+    <thead>
+      <tr><th>Fiber</th><th>Family</th><th>Raw material</th><th>Key strength</th><th>Key weakness</th><th>Natural analog</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Polyester</td><td>Synthetic</td><td>Petroleum (PET)</td><td>Durability, wrinkle resistance</td><td>Breathability, microplastics</td><td>Silk (drape), wool (performance)</td></tr>
+      <tr><td>Nylon</td><td>Synthetic</td><td>Petroleum (polyamide)</td><td>Strength, abrasion resistance</td><td>Heat sensitivity, static</td><td>Silk (strength, smoothness)</td></tr>
+      <tr><td>Acrylic</td><td>Synthetic</td><td>Petroleum (acrylonitrile)</td><td>Warmth, low cost</td><td>Pilling, microplastics, comfort</td><td>Wool (warmth, bulk)</td></tr>
+      <tr><td>Viscose/Rayon</td><td>Regenerated</td><td>Wood pulp</td><td>Drape, softness, dye uptake</td><td>Toxic process, weak when wet</td><td>Silk (drape, fluid behavior)</td></tr>
+      <tr><td>Modal</td><td>Regenerated</td><td>Beech wood pulp</td><td>Softness, color retention</td><td>Less sustainable than lyocell</td><td>Cotton (softness)</td></tr>
+      <tr><td>Lyocell (Tencel)</td><td>Regenerated</td><td>Wood pulp (closed-loop)</td><td>Sustainability, drape, strength</td><td>Fibril tendency, cost</td><td>Cotton + silk hybrid behavior</td></tr>
+      <tr><td>Acetate</td><td>Regenerated</td><td>Cotton linters / wood</td><td>Luster, drape, low cost</td><td>Very weak when wet, dry-clean only</td><td>Silk (luster, lining behavior)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 04 DEEP DIVE ══════════ -->
+<section class="lesson-section" id="deep-dive">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-label">Technical Deep Dive</div>
+      <h2 class="section-title">Production processes & fiber-by-fiber analysis</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>How synthetic fibers are made — the melt spinning process</h3>
+    <p>The production of polyester and nylon follows the same fundamental sequence. It begins with polymerization: specific chemicals derived from petroleum are reacted under heat and pressure to form a polymer — a long-chain molecule. This polymer is then melted (polyester melts at around 260°C) and forced under pressure through a spinneret — a metal plate pierced with hundreds of tiny, precisely shaped holes. As the molten polymer exits each hole, it is cooled by air or water, solidifying into a continuous filament. These filaments are drawn (stretched) under tension to align the polymer chains along the fiber axis, which increases strength and reduces diameter. Multiple filaments are then twisted or textured to create yarn.</p>
+    <p>The key lever in this process is the <strong>spinneret hole geometry</strong>. Round holes produce round cross-section fibers — functional but dull. Trilobal (three-lobed) holes produce fibers that refract light from multiple angles — used to produce polyester that mimics silk's luster. The engineering control over fiber shape, diameter, and cross-section is something nature cannot provide, and it is one of the genuine performance advantages of synthetic fiber production.</p>
+  </div>
+
+  <div class="process-chain">
+    <div class="pc-title">// Melt Spinning Process — Polyester & Nylon</div>
+    <div class="pc-steps">
+      <div class="pc-step ps-synth"><span class="ps-num">01</span><span class="ps-name">Polymerization</span><span class="ps-desc">Petroleum-derived monomers (PTA + MEG for polyester) react under heat/pressure to form polymer chips</span></div>
+      <div class="pc-arrow">↓</div>
+      <div class="pc-step ps-synth"><span class="ps-num">02</span><span class="ps-name">Drying</span><span class="ps-desc">Polymer chips are dried to remove moisture — water causes degradation during melting</span></div>
+      <div class="pc-arrow">↓</div>
+      <div class="pc-step ps-synth"><span class="ps-num">03</span><span class="ps-name">Melt extrusion</span><span class="ps-desc">Chips melted at 260°C+ and forced through spinneret holes — filaments emerge and are air-cooled</span></div>
+      <div class="pc-arrow">↓</div>
+      <div class="pc-step ps-synth"><span class="ps-num">04</span><span class="ps-name">Drawing</span><span class="ps-desc">Solidified filaments stretched 3–5× to align polymer chains — increases strength and reduces diameter</span></div>
+      <div class="pc-arrow">↓</div>
+      <div class="pc-step ps-synth"><span class="ps-num">05</span><span class="ps-name">Texturing (optional)</span><span class="ps-desc">Filaments crimped, looped, or air-jet textured to add bulk, cover, and hand — mimicking spun yarn</span></div>
+      <div class="pc-arrow">↓</div>
+      <div class="pc-step ps-synth"><span class="ps-num">06</span><span class="ps-name">Winding / baling</span><span class="ps-desc">Final yarn wound onto cones for weaving/knitting, or staple-cut to specific lengths for spinning</span></div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>How regenerated fibers are made — wet spinning</h3>
+    <p>Regenerated fibers take a different path. The starting material is a natural cellulosic source — typically wood pulp from eucalyptus, beech, or pine — which is dissolved in a chemical solvent to create a viscous spinning solution (called "dope"). This solution is extruded through a spinneret into a chemical bath that coagulates (precipitates) the cellulose back into solid filaments. The filaments are washed, dried, and wound into yarn. The critical variable is the solvent system: the conventional viscose process uses carbon disulfide and sodium hydroxide, which are toxic and largely discharged as industrial waste. Lyocell uses NMMO solvent in a closed loop that recovers over 99% of the chemical used — a fundamental difference in environmental impact.</p>
+  </div>
+
+  <!-- POLYESTER -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Polyester</div>
+        <div class="fp-aka">PET (polyethylene terephthalate) · also sold as Dacron, Diolen, Terylene</div>
+      </div>
+      <span class="fp-badge badge-synth">Synthetic · petroleum-based</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Scale</div>
+        <p class="fp-desc">Invented by DuPont chemists in 1941, commercialized in the 1950s, and now the single most produced fiber in the world at over 60 million metric tons per year. Originally developed as a low-cost alternative to nylon with better dimensional stability. Today it is used in everything from fast-fashion T-shirts to performance sportswear to industrial conveyor belts. Recycled polyester (rPET), made from reclaimed plastic bottles or textile waste, is the fastest-growing fiber category in the sustainable fashion sector.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Applications</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Strength:</span> Very high tensile strength — stronger than cotton or wool at the same diameter</li>
+          <li class="fp-spec"><span class="spec-k">Wrinkle resist:</span> Excellent — the polymer returns to its extruded shape; ideal for travel and uniforms</li>
+          <li class="fp-spec"><span class="spec-k">Moisture:</span> Hydrophobic — repels water rather than absorbing it; wicks moisture to the surface</li>
+          <li class="fp-spec"><span class="spec-k">Dyeing:</span> Requires disperse dyes at high temperature — cannot be dyed with standard cotton or wool dyes</li>
+          <li class="fp-spec"><span class="spec-k">Heat:</span> Melts at ~260°C — must never be pressed at high iron temperatures; fuses permanently</li>
+          <li class="fp-spec"><span class="spec-k">Environment:</span> Sheds microplastics; derived from finite petroleum; takes 200+ years to biodegrade</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-vs"><strong>Natural analog attempt:</strong> Polyester tries to replicate silk's drape and quick-dry properties and wool's performance resilience — it succeeds on cost, durability, and moisture wicking, but fails on breathability, biodegradability, and the sensory qualities that make natural fibers irreplaceable at the premium level.</div>
+  </div>
+
+  <!-- NYLON -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Nylon</div>
+        <div class="fp-aka">Polyamide · Nylon 6, Nylon 6,6 · sold as Cordura, Supplex, Tactel</div>
+      </div>
+      <span class="fp-badge badge-synth">Synthetic · petroleum-based</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Development</div>
+        <p class="fp-desc">The world's first fully synthetic fiber, invented by DuPont and introduced to the public in 1939 as a silk substitute for women's hosiery — "nylon stockings" replaced silk stockings almost overnight. Nylon 6,6 (DuPont's original) and Nylon 6 (developed independently in Germany) are the two primary commercial forms. Nylon is produced via melt spinning. Its defining characteristic at commercialization was silk-like luster and smoothness at a fraction of the cost — delivered through a trilobal spinneret cross-section that mimics silk's light-refracting geometry.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Applications</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Abrasion:</span> The most abrasion-resistant common fiber — significantly outperforms cotton, wool, and polyester</li>
+          <li class="fp-spec"><span class="spec-k">Strength:</span> Higher tensile strength than polyester; excellent for high-stress applications</li>
+          <li class="fp-spec"><span class="spec-k">Elasticity:</span> Good recovery after stretching — better than polyester; used in hosiery and athletic wear</li>
+          <li class="fp-spec"><span class="spec-k">Moisture:</span> More absorbent than polyester — better comfort in direct-skin contact; still hydrophobic overall</li>
+          <li class="fp-spec"><span class="spec-k">Heat:</span> Lower melting point than polyester (~220°C for Nylon 6) — even more heat-sensitive</li>
+          <li class="fp-spec"><span class="spec-k">Applications:</span> Hosiery, swimwear, activewear, luggage, ropes, parachutes, toothbrush bristles, carpet</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-vs"><strong>Natural analog attempt:</strong> Nylon was designed to replicate silk — it achieved silk's luster and smoothness at low cost and has surpassed silk in durability and abrasion resistance. Where it fails against silk: luster (silk's triangular filament produces deeper refraction), breathability, and the skin-temperature behavior that silk manages uniquely.</div>
+  </div>
+
+  <!-- ACRYLIC -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Acrylic</div>
+        <div class="fp-aka">Polyacrylonitrile · sold as Orlon, Dralon, Crylor</div>
+      </div>
+      <span class="fp-badge badge-synth">Synthetic · petroleum-based</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Use Case</div>
+        <p class="fp-desc">Developed in the late 1940s as a synthetic wool substitute, acrylic is a soft, lightweight fiber that retains warmth well and is washable — solving the key care problem of wool. It dominated budget knitwear, blankets, and upholstery markets from the 1960s through the 1980s. Today its market share has declined as consumers have become more sophisticated about performance and sustainability, but it remains widely used in budget knitwear, craft yarn, blankets, and athletic fleece where low cost is the primary driver.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Applications</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Warmth:</span> Excellent insulation — traps air effectively in its bulk; performs comparably to wool at much lower cost</li>
+          <li class="fp-spec"><span class="spec-k">Softness:</span> Soft, but with a synthetic "plasticky" hand that most people can distinguish from real wool</li>
+          <li class="fp-spec"><span class="spec-k">Pilling:</span> Pills significantly and quickly — the primary quality complaint against acrylic garments</li>
+          <li class="fp-spec"><span class="spec-k">Care:</span> Machine washable, colorfast — genuine practical advantages over wool in care requirements</li>
+          <li class="fp-spec"><span class="spec-k">Environment:</span> One of the worst microplastic contributors per wash; petroleum-derived; essentially non-biodegradable</li>
+          <li class="fp-spec"><span class="spec-k">Applications:</span> Budget knitwear, craft yarn, blankets, fleece, athletic socks</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-vs"><strong>Natural analog attempt:</strong> Acrylic was designed to replicate wool — it achieves wool's warmth and bulk at a fraction of the price with better washability. Where it fails: moisture management (wool actively manages sweat; acrylic does not), odor resistance, fire resistance, the natural thermoregulation mechanism, and longevity. A well-made wool sweater outlasts an acrylic one by decades.</div>
+  </div>
+
+  <!-- VISCOSE -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Viscose / Rayon</div>
+        <div class="fp-aka">Generic names: viscose (EU), rayon (US) · sold as Bemberg (cupro), Ecovero</div>
+      </div>
+      <span class="fp-badge badge-regen">Regenerated · cellulosic</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Process</div>
+        <p class="fp-desc">The world's first commercially produced man-made fiber (1894), viscose is made from wood pulp — typically from trees like pine, eucalyptus, or beech — dissolved in a solution of sodium hydroxide and carbon disulfide (CS₂, a toxic solvent). The cellulose xanthate solution is forced through a spinneret into an acid bath that regenerates solid cellulose filaments. These are washed and dried to produce viscose fiber. The process is well-established but environmentally problematic: carbon disulfide is hazardous to workers and largely not recovered in conventional production. Lenzing's Ecovero is a more sustainable viscose variant with reduced environmental impact and verified wood sourcing.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Applications</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Drape:</span> Exceptional — fluid, silk-like drape that polyester cannot replicate at low cost</li>
+          <li class="fp-spec"><span class="spec-k">Breathability:</span> Cellulosic origin means it breathes like cotton — far better than polyester</li>
+          <li class="fp-spec"><span class="spec-k">Dye uptake:</span> Excellent color depth — accepts reactive and direct dyes like cotton</li>
+          <li class="fp-spec"><span class="spec-k">Wet strength:</span> Significantly weaker when wet — must be handled carefully when laundering</li>
+          <li class="fp-spec"><span class="spec-k">Environment:</span> Natural raw material, biodegradable, but conventional production process is chemically intensive</li>
+          <li class="fp-spec"><span class="spec-k">Applications:</span> Linings, blouses, dresses, scarves, suiting blend fabrics, activewear blend</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-vs"><strong>Natural analog attempt:</strong> Viscose replicates silk's drape and fluid behavior at a fraction of the cost. It succeeds remarkably well in feel and appearance but lacks silk's strength, luster depth, and the distinctive temperature management behavior of a true protein fiber.</div>
+  </div>
+
+  <!-- LYOCELL -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Lyocell</div>
+        <div class="fp-aka">Tencel™ (Lenzing) · NMMO closed-loop process · wood pulp origin</div>
+      </div>
+      <span class="fp-badge badge-regen">Regenerated · closed-loop · sustainable</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">The Closed-Loop Difference</div>
+        <p class="fp-desc">Lyocell uses essentially the same dissolution-and-extrusion process as viscose, but with one transformative difference: the solvent. NMMO (N-methylmorpholine N-oxide) is used instead of carbon disulfide, and it is recovered and reused in a closed-loop system that returns over 99% of the solvent to the process. The wood used is sourced from sustainably managed forests (Lenzing's Tencel uses Austrian and Scandinavian eucalyptus, beech, and pine). The result is a fiber with the performance profile of viscose — fluid drape, breathability, excellent dye uptake — but with a dramatically lower environmental footprint. Lyocell is also stronger than viscose, wet or dry, and has a distinctive tendency to fibrillate (develop a micro-fuzzy surface) when wet and agitated, which can be exploited for soft, peach-skin finishes.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Applications</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Drape:</span> Excellent — comparable to viscose, with slightly more body</li>
+          <li class="fp-spec"><span class="spec-k">Strength:</span> Stronger than viscose wet and dry — significantly better washability</li>
+          <li class="fp-spec"><span class="spec-k">Sustainability:</span> Closed-loop solvent recovery, sustainably sourced wood, biodegradable</li>
+          <li class="fp-spec"><span class="spec-k">Fibrillation:</span> Tendency to develop surface fuzz under wet abrasion — can be a feature (peach-skin) or managed with enzyme finishing</li>
+          <li class="fp-spec"><span class="spec-k">Blending:</span> Excellent blend partner — often combined with cotton, linen, or wool to add drape and sustainability credentials</li>
+          <li class="fp-spec"><span class="spec-k">Applications:</span> Denim (Tencel denim is a significant market), casual wear, activewear, bedding, blended fabrics</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-vs"><strong>Why lyocell matters for sustainable design:</strong> It is one of the very few fibers that delivers both strong aesthetic performance (drape, softness, dye brilliance) and a verifiable, substantially lower environmental footprint compared to both conventional synthetic and regenerated alternatives. For designers and brands making credible sustainability claims, lyocell is not a niche — it is mainstream infrastructure.</div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>The burn test for synthetic and regenerated fibers</h3>
+    <p>Synthetic fibers behave in a way that is completely unlike both plant and animal fibers under heat. Because they are thermoplastic polymers, they melt before (or instead of) burning. The key observable is the residue: synthetics leave a hard, shiny, often dark plastic bead that cannot be crushed between the fingers — the opposite of the soft ash left by natural fibers. They may or may not continue burning after the flame is removed; many self-extinguish. They smell chemical, plastic, or sweet — depending on the polymer type. Regenerated cellulosic fibers (viscose, lyocell, modal) behave more like their plant fiber relatives — burning freely and leaving soft ash — because their cellulosic chemistry has been preserved through the production process.</p>
+  </div>
+
+  <div class="burn-grid">
+    <div class="burn-card">
+      <div class="burn-fiber">Polyester</div>
+      <div class="burn-row"><strong>Burns:</strong> Melts + burns slowly</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Often yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Sweet / chemical</div>
+      <div class="burn-row"><strong>Residue:</strong> Hard black bead</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Nylon</div>
+      <div class="burn-row"><strong>Burns:</strong> Melts, drips</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Celery / chemical</div>
+      <div class="burn-row"><strong>Residue:</strong> Hard tan/grey bead</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Acrylic</div>
+      <div class="burn-row"><strong>Burns:</strong> Burns rapidly, sputters</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> No</div>
+      <div class="burn-row"><strong>Smell:</strong> Acrid / bitter</div>
+      <div class="burn-row"><strong>Residue:</strong> Brittle black ash/bead</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber regen">Viscose</div>
+      <div class="burn-row"><strong>Burns:</strong> Freely, like cotton</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> No</div>
+      <div class="burn-row"><strong>Smell:</strong> Paper / burning wood</div>
+      <div class="burn-row"><strong>Residue:</strong> Soft gray ash</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber regen">Lyocell</div>
+      <div class="burn-row"><strong>Burns:</strong> Like viscose/cotton</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> No</div>
+      <div class="burn-row"><strong>Smell:</strong> Paper / clean burn</div>
+      <div class="burn-row"><strong>Residue:</strong> Soft gray ash</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Elastane</div>
+      <div class="burn-row"><strong>Burns:</strong> Melts, curls, shrinks</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Chemical / sharp</div>
+      <div class="burn-row"><strong>Residue:</strong> Soft black ash</div>
+    </div>
+  </div>
+
+  <div class="callout callout-note">
+    <div class="callout-label">↳ The complete burn test — all four fiber families now covered</div>
+    <p><strong>Plant (cellulosic):</strong> Burns freely, no melt, paper smell, soft gray ash. <strong>Regenerated cellulosic (viscose, lyocell):</strong> Same as plant — burns freely, soft ash. <strong>Animal (protein):</strong> Smolders, self-extinguishes, hair smell, brittle black ash. <strong>Synthetic (polyester, nylon, acrylic):</strong> Melts and/or burns, chemical smell, hard plastic bead or fused residue. This four-way system now covers essentially everything you will encounter in professional practice.</p>
+  </div>
+</section>
+
+<!-- ══════════ 05 COMPLETE GUIDE ══════════ -->
+<section class="lesson-section" id="guide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div>
+      <div class="section-label">Complete Written Guide</div>
+      <h2 class="section-title">Synthetic & Man-Made Fibers — A complete guide</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <h3>Introduction: The Chemistry of Replication</h3>
+    <p>Every synthetic and man-made fiber begins with a question. The question is always some version of: <em>what does this natural fiber do that we cannot afford, produce at scale, or reliably source — and can chemistry give us something comparable at lower cost, with better performance, or both?</em> Polyester asked that question about silk's drape and rapid drying. Nylon asked it about silk's luster and strength. Acrylic asked it about wool's warmth. Viscose asked it about silk's fluid behavior for mass-market applications. Lyocell asked it about the environmental failures of all the answers that came before.</p>
+    <p>This design intent — the natural predecessor each synthetic was trying to replicate — is the single most useful framework for learning and remembering man-made fibers. It converts a list of polymer chemistry into a story of competing solutions to real problems, and it immediately makes the performance tradeoffs logical rather than arbitrary.</p>
+
+    <h3>I. Polyester — The Fiber That Won</h3>
+    <p>No fiber in history has grown as fast, spread as widely, or displaced as many competitors as polyester. It now represents more than 54% of all fiber produced globally — a number that would have been almost unimaginable when DuPont chemists synthesized the first polyethylene terephthalate in 1941. The reasons for its dominance are not mysterious: polyester is cheap, durable, wrinkle-resistant, colorfast, and can be engineered into an almost unlimited range of textures, weights, and performance profiles. It can be made to feel like silk, to wick moisture like a high-performance sportswear fabric, to provide the structural stability of a suit interfacing, or to insulate like synthetic down filling. No natural fiber offers this engineering flexibility.</p>
+    <p>Polyester's defining limitation is that it is hydrophobic — it repels water rather than absorbing it. This has two consequences. In terms of performance, it means polyester garments can wick moisture to the surface (which is desirable in athletic wear) but do not actually absorb perspiration (which means they retain odor-causing bacteria). In terms of dyeing, it means polyester cannot be dyed with the same dyes used for cotton or wool — it requires disperse dyes applied at high temperature (130°C+) in a process that is significantly more energy-intensive than dyeing natural fibers. This also means that polyester-cotton blends cannot be dyed to a perfectly uniform color with a single dye — the two fiber types will absorb different dyes at different rates, which requires careful planning in fabric development.</p>
+    <p>The environmental case against polyester is substantial and increasingly well-documented. It is derived from finite petroleum reserves. It takes more than 200 years to biodegrade in the environment. It sheds hundreds of thousands of microplastic particles per laundry cycle — particles that pass through wastewater treatment systems, enter waterways and oceans, and have been detected in the tissue of marine life, in drinking water, and in human blood. The development of recycled polyester (rPET) — made from reclaimed plastic bottles or post-consumer textile waste — partially addresses the petroleum dependency issue but does not resolve the microplastic problem, since rPET sheds at comparable rates to virgin polyester.</p>
+
+    <h3>II. Nylon — The Original Synthetic</h3>
+    <p>Nylon holds a unique historical position: it was the first fully synthetic fiber, and its 1939 public introduction via women's stockings was one of the most commercially dramatic moments in textile history. Silk stockings, which had been a luxury item requiring careful handling and frequent replacement, were replaced almost overnight by nylon stockings that were cheaper, stronger, and more durable. The message to the industry was clear: synthetic chemistry could produce materials that outperformed natural fibers in specific applications.</p>
+    <p>The applications where nylon outperforms everything else are applications requiring abrasion resistance and high tensile strength. In the sock industry, even a small percentage of nylon added to a wool or cotton blend dramatically extends the life of the heel and toe. In luggage and outdoor gear, nylon's combination of strength-to-weight ratio and abrasion resistance makes it the dominant choice. In hosiery, swimwear, and athletic wear, nylon's combination of smooth, silk-like surface and good elasticity (better than polyester without added elastane) makes it the preferred fiber.</p>
+    <p>Nylon's environmental profile is complicated. Its production generates nitrous oxide (N₂O), a greenhouse gas approximately 300 times more potent than CO₂, as a byproduct. Recycled nylon (marketed as Econyl by Aquafil) made from reclaimed fishing nets, carpet waste, and other nylon waste streams has emerged as a credible sustainable alternative and is now used by brands from Patagonia to Stella McCartney.</p>
+
+    <h3>III. The Regenerated Revolution — Viscose, Modal, and Lyocell</h3>
+    <p>Regenerated fibers occupy a genuinely interesting middle ground that confuses many people in the industry. They are derived from natural raw materials — wood pulp is just cellulose from trees — and the resulting fiber is chemically identical to cotton in its essential structure. Viscose and lyocell both consist of cellulose chains and burn like plant fibers, dye like plant fibers, and biodegrade like plant fibers. But they are produced through an industrial chemical process that is anything but natural.</p>
+    <p>This ambiguity matters commercially. Viscose is technically natural in origin but environmentally problematic in process. Conventional viscose production releases significant quantities of carbon disulfide — a neurotoxic solvent — into the air and waterways, and the facilities where this happens are concentrated in regions with limited environmental regulation. A garment labeled "made from natural materials" that is 100% viscose may have a larger industrial chemical footprint than a polyester garment. This is exactly the kind of nuance that separates informed from uninformed sustainability claims.</p>
+    <p>Lyocell — most famously Lenzing's Tencel brand — represents the regenerated fiber category at its best. The same cellulosic raw material is processed using NMMO solvent in a closed-loop system that recovers and reuses over 99% of the chemical input. The wood is sourced from certified sustainable forestry. The resulting fiber biodegrades. In terms of the sustainability metrics that actually matter — water use, chemical waste, land use, end-of-life behavior — lyocell performs significantly better than both conventional viscose and most synthetic alternatives. For this reason, it has become the go-to "sustainable premium fabric" for brands that want to make credible material claims without sacrificing the drape and softness their customers expect.</p>
+
+    <h3>IV. The Microplastic Problem — Understanding the Scale</h3>
+    <p>The microplastic issue deserves dedicated attention because it represents one of the most significant environmental failures in the history of industrial textile production, and because every textile professional now operates in a context where this problem is part of the commercial reality.</p>
+    <p>When synthetic textiles are washed, mechanical agitation loosens tiny fiber fragments from the fabric surface. These fragments — typically 1–5mm long for visible fibers, much smaller for microfibers — pass through washing machine drainage into wastewater treatment systems. Wastewater treatment was not designed to capture particles this small, and a significant fraction passes through into waterways. Research has found synthetic microfibers in samples from the deepest ocean trenches, in Arctic sea ice, in the tissue of fish consumed by humans, and in human blood. A 2016 study estimated that a single 6kg load of acrylic fabric releases nearly 730,000 microfiber particles per wash.</p>
+    <p>Solutions currently being developed include washing bags that capture microfibers (Guppyfriend), filter systems that can be retrofitted to washing machines, laundry balls that reduce friction and fiber shedding, and fabric engineering approaches that reduce shedding at the production level. None of these is yet a comprehensive solution, but awareness of the problem is the first step toward either mitigation or substitution with lower-impact fiber choices.</p>
+
+    <h3>V. Engineering Advantage — What Synthetics Do Better</h3>
+    <p>Fairness demands acknowledging what synthetic fibers genuinely do better than natural alternatives — not to promote them uncritically, but because an honest understanding of the competitive landscape is necessary for professional decision-making.</p>
+    <p>Spandex/elastane does something nothing in nature replicates: it stretches to 500–600% of its resting length and returns completely. This property, delivered in 2–8% additions to otherwise natural fiber fabrics, has transformed the fit expectations of modern clothing — the stretch jeans, the fitted suits, the shaped T-shirts that contemporary consumers expect. There is no natural analog to elastane's performance at any price point. Similarly, microfiber technology produces fabrics with a softness and surface quality that natural fibers struggle to match at comparable price points — the reason ultra-soft fleece blankets and performance base layers are made of polyester is not just cost, but genuine performance characteristics that are difficult to replicate naturally at scale.</p>
+
+    <h3>Summary</h3>
+    <div class="summary-box">
+      <h3>Key takeaways from C1.L4</h3>
+      <p>Man-made fibers divide into two families: <strong>synthetics</strong> (polyester, nylon, acrylic — petroleum-derived, thermoplastic, non-biodegradable) and <strong>regenerated cellulosics</strong> (viscose, lyocell, modal — wood-pulp-derived, biodegradable, but process varies dramatically in environmental impact). Every fiber in this lesson was designed to replicate or improve on a natural predecessor — understanding that design intent makes the performance tradeoffs logical.</p>
+      <p><strong>Polyester dominates</strong> global fiber production at 54%+ and is irreplaceable in many industrial and performance applications — but its microplastic shedding and petroleum origin are genuine environmental liabilities. <strong>Lyocell (Tencel)</strong> currently represents the best available balance between performance and environmental credibility among man-made fibers. The <strong>burn test</strong> for synthetics is distinctive: they melt and leave a hard plastic bead — the opposite of natural fiber ash.</p>
+      <p>The sustainability narrative around man-made fibers is genuinely complex: viscose is "natural" in origin but potentially more harmful in production than some synthetics; rPET recycles a waste stream but doesn't solve microplastics; lyocell closes the chemical loop but doesn't eliminate industrial processing. <strong>A professional who can navigate this nuance — rather than applying simple natural/synthetic = good/bad shortcuts — is a more effective advocate for genuinely better choices.</strong></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 06 PRACTICE ══════════ -->
+<section class="lesson-section" id="practice">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div>
+      <div class="section-label">Hands-On Exercise</div>
+      <h2 class="section-title">The full fiber identification audit</h2>
+    </div>
+  </div>
+  <div class="practice-box">
+    <div class="practice-eyebrow">// Practical Exercise · C1.L4</div>
+    <h3>Label Hunt, Burn Test & Blend Deconstruction</h3>
+    <p>This is the capstone exercise for Module C1's fiber lessons. You've now studied plant fibers (C1.L2), animal fibers (C1.L3), and man-made fibers (C1.L4). This exercise puts all three together in a systematic audit that builds the complete fiber identification skill set.</p>
+    <ol class="practice-steps">
+      <li><span class="step-num">01</span><strong> The wardrobe sweep.</strong> Go through every garment and textile item you own and read every care label. Sort them by fiber family: 100% natural plant, 100% natural animal, 100% synthetic, 100% regenerated, and blends. Count how many items fall into each category. Most people are surprised by how heavily synthetic their wardrobe actually is.</li>
+      <li><span class="step-num">02</span><strong> The complete burn test.</strong> Pull one thread each from a cotton item, a wool item, a polyester item, and if available a viscose item. Burn each safely one at a time. The differences should now be clear and memorable: cotton burns cleanly and leaves soft gray ash; wool smolders and smells like hair; polyester melts and leaves a hard bead; viscose burns like cotton. Write one sentence describing each result before looking at your notes.</li>
+      <li><span class="step-num">03</span><strong> The blend deconstruction.</strong> Find three garments with blended fiber content — ideally one athletic item (probably polyester/elastane), one casual top (probably cotton/polyester or cotton/viscose), and one knitwear item (possibly acrylic/wool or cotton/modal). For each blend, write: (a) what each fiber contributes to the blend, (b) what the designer was trying to achieve, and (c) which fiber is the dominant material and why.</li>
+      <li><span class="step-num">04</span><strong> The sustainability audit.</strong> Using what you've learned, rank your five most-worn garments from most to least environmentally impactful based on fiber content alone. Consider: petroleum-derived vs. natural/regenerated; biodegradable vs. non-biodegradable; microplastic-shedding vs. non-shedding. Note any surprises.</li>
+      <li><span class="step-num">05</span><strong> The touch test — the synthetic tell.</strong> Hold a 100% polyester fabric next to a 100% cotton fabric of similar weight. Rub each between your fingers. Feel the thermal difference: synthetics feel warmer faster (lower thermal conductivity — they trap your body heat rather than conducting it away). This "plastic warmth" is one of the tactile indicators experienced buyers use to quickly identify high-synthetic-content fabrics without seeing the label.</li>
+      <li><span class="step-num">06</span><strong> The care label literacy check.</strong> Find a lyocell or Tencel garment if possible (check denim or casual shirts). Read the care instructions. Note whether it specifies gentle cycle, low heat, and no tumble dry — these are the lyocell fibrillation prevention instructions. Understanding why those instructions exist (fibrillation under wet abrasion) makes them memorable rather than arbitrary.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════ 07 PRO TIPS ══════════ -->
+<section class="lesson-section" id="tips">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div>
+      <div class="section-label">From the Industry</div>
+      <h2 class="section-title">Pro tips & common mistakes</h2>
+    </div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">♻️</div>
+      <div class="tip-title">rPET doesn't solve microplastics</div>
+      <div class="tip-text">Recycled polyester is genuinely better than virgin polyester in terms of petroleum use and carbon footprint — but it sheds microplastic at comparable rates. A brand claiming rPET is "ocean-safe" or "microplastic-free" is making a misleading claim. Know the difference between what recycling solves (upstream resource use) and what it doesn't (downstream shedding).</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <div class="tip-title">Never iron polyester on cotton setting</div>
+      <div class="tip-text">Polyester melts at around 260°C; a cotton iron setting is typically 200°C+ and will permanently fuse the fiber structure, leaving shiny, glazed patches that cannot be recovered. This mistake is made constantly in production. Always check fiber content before applying heat — and specify iron temperature in care labels based on the most heat-sensitive fiber in the blend.</div>
+    </div>
+    <div class="tip-card regen">
+      <div class="tip-icon">🌲</div>
+      <div class="tip-title">"Natural" viscose is not sustainable by default</div>
+      <div class="tip-text">Viscose is derived from wood — a natural, renewable material. But the production process using carbon disulfide is one of the more environmentally and occupationally hazardous in the textile industry. When sourcing viscose for a sustainability-positioned brand, specify Ecovero, Lenzing viscose, or lyocell — not generic viscose. The distinction is meaningful and verifiable.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎨</div>
+      <div class="tip-title">Polyester in blends creates dye complexity</div>
+      <div class="tip-text">Cotton and polyester require different dye chemistries and conditions. A 60/40 cotton-poly blend dyed in a single bath will often show a "heathered" or two-tone effect because the cotton accepts the dye differently from the polyester. This can be intentional (marled T-shirts) or a defect. When specifying blended fabrics for solid-color end-uses, always clarify dye method with the mill.</div>
+    </div>
+    <div class="tip-card regen">
+      <div class="tip-icon">💧</div>
+      <div class="tip-title">Lyocell fibrillation is a feature, not just a risk</div>
+      <div class="tip-text">Lyocell's tendency to develop a micro-fibrous surface under wet abrasion (fibrillation) can be controlled and exploited. Enzyme biopolishing removes surface fibrils for a smooth finish. Controlled fibrillation produces a velvet-like "peach skin" surface. Understanding fibrillation as a manageable process parameter — not just a defect risk — opens up design possibilities specific to this fiber.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📊</div>
+      <div class="tip-title">Elastane percentage changes garment category</div>
+      <div class="tip-text">2% elastane in a woven fabric adds light stretch and recovery — typical in contemporary suit trousers and dress shirts. 5–8% in a knit produces strong shape retention — typical in T-shirts and casual wear. 15–40% moves into activewear and compression territory. The percentage is not just a specification — it signals the garment's intended performance category to any experienced manufacturer or buyer reading the spec sheet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 MODULE SYNTHESIS ══════════ -->
+<section class="lesson-section" id="synthesis">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div>
+      <div class="section-label">Module C1 — Synthesis</div>
+      <h2 class="section-title">Top takeaways, how lessons connect & what this unlocks</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>With four lessons complete, you now have the full fiber spectrum — plant, animal, and man-made. This is the most important synthesis moment in Module C1. The two remaining lessons (C1.L5 fiber blends, C1.L6 yarn construction) build directly on this complete fiber map.</p>
+  </div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="takeaway-num">01</div>
+      <div class="takeaway-title">Every fiber family has a distinct molecular logic</div>
+      <div class="takeaway-text">Cellulosic plant fibers (cotton, linen): absorbent, dye well with reactive dyes, burn cleanly. Protein animal fibers (wool, silk): elastic, dye with acid dyes, self-extinguish in burn test. Synthetic polymers: thermoplastic, melt under heat, leave plastic bead. Regenerated cellulosics: burn like plant fibers, dye like plant fibers. This four-way framework organizes everything else.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">02</div>
+      <div class="takeaway-title">Polyester dominance is real and the reasons are legitimate</div>
+      <div class="takeaway-text">54%+ of global fiber production is polyester because it is genuinely better than natural alternatives in specific applications: durability, wrinkle resistance, color retention, cost, engineering flexibility. Dismissing synthetics as inferior because they are "artificial" is commercially naive. The professional question is always: which fiber is best for this specific application, at this cost, for this customer?</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">03</div>
+      <div class="takeaway-title">The sustainability narrative is complex — resist simplification</div>
+      <div class="takeaway-text">Natural ≠ sustainable (conventional cotton, viscose). Synthetic ≠ unsustainable (rPET, Econyl). Regenerated ≠ green by default (viscose vs. lyocell). The only honest sustainability assessment examines the full production system: raw material origin, processing chemistry, water use, carbon footprint, end-of-life behavior, and worker conditions. Knowing how to read this map is a professional advantage.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">04</div>
+      <div class="takeaway-title">The burn test is now complete for all fiber families</div>
+      <div class="takeaway-text">Plant/regenerated: burns freely, soft gray ash, paper smell. Animal: smolders, self-extinguishes, black brittle ash, hair smell. Synthetic: melts, hard plastic bead or fused residue, chemical smell. This system covers the practical identification needs of professional textile work. Practice it on real samples until the distinctions are instinctive.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">05</div>
+      <div class="takeaway-title">Blending is where fiber knowledge becomes design intelligence</div>
+      <div class="takeaway-text">Having studied all four fiber families, you can now read any blend label and reconstruct the design intent: what was each fiber contributing, what problem was being solved, and what tradeoffs were made? This analytical ability — learned in C1, applied continuously from C2 onward — distinguishes a professional who uses materials intentionally from one who uses them by habit.</div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>How C1.L4 connects to the full C1 module</h3>
+    <p>C1.L1 gave you the hierarchy and vocabulary framework. C1.L2 populated it with plant fibers. C1.L3 added animal fibers and completed the natural fiber world. <strong>C1.L4 (this lesson)</strong> has now added the man-made fiber world — which represents the majority of commercial textile production. With these four lessons complete, you have a fully populated fiber map. <strong>C1.L5</strong> (fiber blends) will show you what happens when fibers from different families are deliberately combined — a topic that now makes complete sense because you understand what each fiber contributes. <strong>C1.L6</strong> (yarn construction) then shows how the fiber's physical properties determine how it must be spun and what yarn structures it can form.</p>
+  </div>
+
+  <div class="callout callout-tip" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ What Module C1 (near complete) unlocks for Module C2</div>
+    <p>You are two lessons away from completing the fiber foundation of this entire curriculum. Module C2 — Fabric Construction — will make far more sense with C1 complete because every fabric structure question immediately becomes a fiber question too. A twill weave in 100% cotton behaves completely differently from a twill weave in 100% polyester, or in a 70/30 wool-polyester blend. A jersey knit in cotton doesn't stretch the same way as one in nylon-elastane. The construction is the same; the fiber is what differentiates the material. That insight — that construction and fiber are equally important determinants of fabric behavior — is the key takeaway of the C1-C2 transition.</p>
+  </div>
+</section>
+
+<!-- ══════════ 09 RESOURCES ══════════ -->
+<section class="lesson-section" id="resources">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div>
+      <div class="section-label">Go Deeper</div>
+      <h2 class="section-title">Books, videos & resources</h2>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-group">
+      <div class="rg-head">📚 Essential Books</div>
+      <div class="resource-item">
+        <div class="ri-title">Fashionopolis: The Price of Fast Fashion and the Future of Clothes</div>
+        <div class="ri-author">Dana Thomas (2019)</div>
+        <div class="ri-desc">Investigates the full cost of synthetic fiber dominance in fast fashion — supply chains, environmental impact, labor conditions, and the emerging alternatives. Particularly strong on polyester's global spread and the microplastic problem.</div>
+        <span class="ri-why">Best for: Understanding polyester dominance in commercial context</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Textiles (12th Edition)</div>
+        <div class="ri-author">Sara Kadolph & Sara Marcketti</div>
+        <div class="ri-desc">Chapters 9–14 cover all major synthetic and regenerated fiber categories with technical thoroughness — polymer chemistry, production processes, performance testing, and care. The reference standard for this lesson.</div>
+        <span class="ri-why">Best for: Technical depth on fiber chemistry and production</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Conscious Closet</div>
+        <div class="ri-author">Elizabeth L. Cline (2019)</div>
+        <div class="ri-desc">A practical guide to sustainable fashion choices, with strong coverage of fiber types, their environmental profiles, and how to make informed decisions. Accessible and well-researched — good for calibrating the sustainability arguments in this lesson.</div>
+        <span class="ri-why">Best for: Practical sustainability decision-making around fibers</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Plastic: A Toxic Love Story</div>
+        <div class="ri-author">Susan Freinkel (2011)</div>
+        <div class="ri-desc">Broader context on plastic — including synthetic textile fibers — as a material class. The chapter on nylon provides historical depth on the fiber's development that is difficult to find elsewhere.</div>
+        <span class="ri-why">Best for: Historical and cultural context for nylon and synthetic polymers</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎥 YouTube — Search These Terms</div>
+      <div class="resource-item">
+        <div class="ri-title">How polyester is made — melt spinning process</div>
+        <div class="ri-desc">Several industrial video documentaries show the full polyester production sequence from PET pellets through melt extrusion, drawing, texturing, and winding. Watching the spinneret in operation makes the fiber engineering concepts concrete.</div>
+        <span class="ri-why">Search: "polyester fiber manufacturing melt spinning process"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Tencel / lyocell production — Lenzing factory</div>
+        <div class="ri-desc">Lenzing AG has produced several videos about their lyocell production process, specifically emphasizing the closed-loop solvent recovery system. Essential viewing for understanding what distinguishes lyocell from viscose at the production level.</div>
+        <span class="ri-why">Search: "Lenzing Tencel lyocell production closed loop"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Microplastics from laundry — documentary evidence</div>
+        <div class="ri-desc">Several environmental documentary segments visualize the microplastic release from synthetic textiles during washing — microscopy footage of fibers in laundry water is particularly striking. Look for segments from BBC Panorama, NatGeo, or Patagonia's environmental research films.</div>
+        <span class="ri-why">Search: "microplastics synthetic clothing washing machine documentary"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Complete burn test — all fiber types side by side</div>
+        <div class="ri-desc">For C1.L4 specifically, search for burn tests that include synthetic fibers alongside natural ones — the contrast between the clean ash of cotton and the melting bead of polyester is the most instructive comparison in the test.</div>
+        <span class="ri-why">Search: "complete fabric burn test cotton wool polyester nylon"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">History of nylon — DuPont and the synthetic revolution</div>
+        <div class="ri-desc">The story of nylon's invention and introduction to the public is one of the most dramatic in industrial history. Several documentary segments cover the nylon stocking phenomenon of 1939 and its implications for the textile industry.</div>
+        <span class="ri-why">Search: "history of nylon DuPont synthetic fiber invention"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🌐 Free Online Resources</div>
+      <div class="resource-item">
+        <div class="ri-title">Textile Exchange — Preferred Fiber & Materials Reports</div>
+        <div class="ri-author">textileexchange.org</div>
+        <div class="ri-desc">Annual reports providing current production data for synthetic and regenerated fibers, including recycled polyester adoption rates, lyocell market growth, and brand commitment tracking. Essential for understanding the current commercial landscape.</div>
+        <span class="ri-why">Free download · textileexchange.org/materials</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Plastic Soup Foundation — Microfiber research</div>
+        <div class="ri-author">plasticsoupfoundation.org</div>
+        <div class="ri-desc">The most comprehensive public resource on microplastic pollution from textiles — research summaries, washing test data, and solution landscape. Essential for understanding the scale and current state of the microplastic issue.</div>
+        <span class="ri-why">Free · plasticsoupfoundation.org/microfibers</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Lenzing Fiber Sustainability Reports</div>
+        <div class="ri-author">lenzing.com</div>
+        <div class="ri-desc">Lenzing publishes detailed sustainability data comparing their fibers (Tencel, Ecovero) against conventional viscose and cotton on key environmental metrics. Rare in its transparency and specificity.</div>
+        <span class="ri-why">Free · lenzing.com/sustainability</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Made-By Fiber Benchmark</div>
+        <div class="ri-author">made-by.org</div>
+        <div class="ri-desc">A fiber environmental benchmark developed by the industry organization Made-By, rating fibers A–E on environmental impact across multiple metrics. A useful quick-reference for comparative sustainability assessment.</div>
+        <span class="ri-why">Free · available via search "Made-By fiber benchmark"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎙️ Documentaries</div>
+      <div class="resource-item">
+        <div class="ri-title">The True Cost (2015)</div>
+        <div class="ri-desc">While focused on fast fashion broadly, the film directly addresses the environmental consequences of synthetic fiber dominance, fast fashion production volumes, and the human cost of cheap garment manufacturing. Essential context for everything covered in C1.L4.</div>
+        <span class="ri-why">Netflix / YouTube</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">RiverBlue (2017)</div>
+        <div class="ri-desc">Documents water pollution from textile dyeing — much of which involves synthetic fiber dyeing processes that require high temperatures and specific chemical dye classes. Directly relevant to polyester's dyeing challenge discussed in this lesson.</div>
+        <span class="ri-why">Vimeo / streaming platforms</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Stacey Dooley: Fashion's Dirty Secrets (BBC, 2018)</div>
+        <div class="ri-desc">Investigates the Aral Sea disaster, largely attributed to cotton irrigation — but also examines the synthetic alternatives and their tradeoffs. Useful for understanding the full environmental complexity of the fiber choice landscape.</div>
+        <span class="ri-why">BBC iPlayer / YouTube</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 10 WHAT'S NEXT ══════════ -->
+<section class="lesson-section" id="next" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div>
+      <div class="section-label">Before You Move On</div>
+      <h2 class="section-title">What to understand before C1.L5</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Lesson C1.L5 covers <strong>fiber blends and performance fabrics</strong> — what happens when two or more fibers from any of the four families you've studied are deliberately combined in a single yarn or fabric. To decode any blend intelligently, you need a solid understanding of what each individual fiber contributes. C1.L5 is where fiber knowledge becomes design intelligence, and it will only reward you in proportion to how well the individual fibers are understood.</p>
+  </div>
+  <div class="next-card">
+    <div>
+      <div class="next-eyebrow">// Prerequisites for</div>
+      <div class="next-title">C1.L5 — Fiber Blends & Performance Fabrics</div>
+      <ul class="next-prereqs">
+        <li><span class="prereq-check">✓</span> You can name the two families of man-made fibers (synthetic vs. regenerated) and give two examples of each</li>
+        <li><span class="prereq-check">✓</span> You can explain the melt spinning process for polyester and the closed-loop wet spinning difference for lyocell vs. viscose</li>
+        <li><span class="prereq-check">✓</span> You can perform the complete four-family burn test and correctly identify which family a sample belongs to based on burn behavior alone</li>
+        <li><span class="prereq-check">✓</span> You can articulate the "natural predecessor" for polyester, nylon, acrylic, and viscose — and where each succeeds and fails at the replication</li>
+        <li><span class="prereq-check">✓</span> You understand why polyester and cotton require different dye chemistries and what this means for blended fabric production</li>
+        <li><span class="prereq-check">✓</span> You have completed the wardrobe audit exercise and can read a multi-fiber blend label and reconstruct the design intent</li>
+      </ul>
+    </div>
+    <div class="next-badge">
+      <span class="nb-code">C1.L5</span>
+      <span class="nb-label">Next lesson</span>
+    </div>
+  </div>
+  <div class="callout callout-tip" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ The framing that makes C1.L5 immediately useful</div>
+    <p>Enter C1.L5 with this question already formed: <em>"Every blend is a problem-solving decision — what weakness in fiber A was the designer trying to fix by adding fiber B?"</em> Cotton/polyester: adding polyester reduces wrinkling and improves durability while keeping cotton's comfort. Wool/nylon in socks: adding nylon at the high-wear points dramatically extends sock life. Silk/cashmere: adding silk adds luster and drape to cashmere's softness. Reading blends as design decisions — rather than arbitrary combinations — is the skill C1.L5 will formalize.</p>
+  </div>
+</section>
+
+</div><!-- end content -->
+
+<footer style="background:var(--ink); color:#4a4a60; padding:2rem 3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-align:center; text-transform:uppercase;">
+  Textile Mastery · C1.L4 · Synthetic & Man-Made Fibers · Track I — Craft
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1.L1 — What is a Textile?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf7f2;
+    --bg2: #f3ede3;
+    --ink: #1c1814;
+    --ink-mid: #4a4030;
+    --ink-soft: #8a7a68;
+    --fiber: #8b5e3c;
+    --fiber-light: #f5ede3;
+    --accent: #c4763a;
+    --accent2: #3a7a6a;
+    --accent2-light: #e3f5f0;
+    --warn: #c43a3a;
+    --border: #e0d8cc;
+    --border-dark: #c8bfb0;
+    --gold: #b89a5a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAVIGATION ── */
+  .top-nav {
+    background: var(--ink);
+    padding: 0.7rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .nav-course {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5a5040;
+  }
+
+  .nav-sep { color: #3a3028; font-size: 0.6rem; }
+
+  .nav-lesson {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    margin-left: auto;
+    display: flex; gap: 0.5rem;
+  }
+
+  .nav-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5a5040;
+    text-decoration: none;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid #2a2420;
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .nav-link:hover { color: var(--bg); background: #2a2420; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 5rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.012) 3px,
+      rgba(255,255,255,0.012) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.008) 20px,
+      rgba(255,255,255,0.008) 21px
+    );
+    pointer-events: none;
+  }
+
+  .hero-meta {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .lesson-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(196,118,58,0.2);
+    color: var(--accent);
+    border: 1px solid rgba(196,118,58,0.3);
+    padding: 0.3rem 0.8rem;
+    border-radius: 3px;
+  }
+
+  .module-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5a5040;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: #8a7a68;
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+
+  .hero-tag {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+
+  .tag-theory { background: rgba(139,94,60,0.12); color: #c4763a; border-color: rgba(196,118,58,0.25); }
+  .tag-vocab { background: rgba(58,122,106,0.12); color: #3a9a7a; border-color: rgba(58,154,122,0.25); }
+  .tag-foundation { background: rgba(184,154,90,0.12); color: var(--gold); border-color: rgba(184,154,90,0.25); }
+
+  /* ── TOC ── */
+  .toc-bar {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 3rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+
+  .toc-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: white;
+    transition: all 0.15s;
+  }
+  .toc-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* Sections */
+  .lesson-section {
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+  }
+
+  .section-title-block {}
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  /* Prose */
+  .prose p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink-mid);
+    font-weight: 300;
+    margin-bottom: 1.3rem;
+  }
+
+  .prose p:last-child { margin-bottom: 0; }
+
+  .prose strong { color: var(--ink); font-weight: 600; }
+
+  .prose em { font-style: italic; color: var(--fiber); }
+
+  .prose h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 2rem 0 0.8rem;
+    letter-spacing: -0.01em;
+  }
+
+  .prose h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: 6px;
+    padding: 1.4rem 1.6rem;
+    margin: 1.8rem 0;
+    border-left: 4px solid;
+  }
+
+  .callout-why {
+    background: var(--fiber-light);
+    border-color: var(--accent);
+  }
+
+  .callout-tip {
+    background: var(--accent2-light);
+    border-color: var(--accent2);
+  }
+
+  .callout-warning {
+    background: #fdf0f0;
+    border-color: var(--warn);
+  }
+
+  .callout-note {
+    background: var(--bg2);
+    border-color: var(--border-dark);
+  }
+
+  .callout-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .callout-why .callout-label { color: var(--accent); }
+  .callout-tip .callout-label { color: var(--accent2); }
+  .callout-warning .callout-label { color: var(--warn); }
+  .callout-note .callout-label { color: var(--ink-soft); }
+
+  .callout p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .callout-why p { color: #5a3010; }
+  .callout-tip p { color: #1a3a30; }
+  .callout-warning p { color: #5a1010; }
+  .callout-note p { color: var(--ink-mid); }
+
+  /* Concept cards */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.8rem 0;
+  }
+
+  .concept-card {
+    background: white;
+    padding: 1.3rem;
+    transition: background 0.15s;
+  }
+  .concept-card:hover { background: var(--fiber-light); }
+
+  .concept-term {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .concept-phonetic {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.6rem;
+  }
+
+  .concept-def {
+    font-size: 0.83rem;
+    color: var(--ink-mid);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .concept-example {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--border);
+    padding-top: 0.4rem;
+  }
+
+  /* Hierarchy diagram */
+  .hierarchy {
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 8px;
+    padding: 2rem;
+    margin: 1.8rem 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1;
+  }
+
+  .hier-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #5a5040;
+    margin-bottom: 1.5rem;
+  }
+
+  .hier-row {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 0;
+  }
+
+  .hier-level {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hier-box {
+    padding: 0.7rem 1.2rem;
+    border-radius: 4px;
+    display: flex; align-items: center; gap: 0.7rem;
+    margin: 3px 0;
+    transition: all 0.15s;
+    cursor: default;
+  }
+  .hier-box:hover { filter: brightness(1.15); }
+
+  .hb-fiber { background: rgba(196,118,58,0.25); color: #f0a878; border-left: 3px solid var(--accent); }
+  .hb-yarn { background: rgba(58,154,122,0.2); color: #78d0b8; border-left: 3px solid #3a9a7a; }
+  .hb-fabric { background: rgba(184,154,90,0.2); color: #d8c080; border-left: 3px solid var(--gold); }
+  .hb-finished { background: rgba(140,100,200,0.2); color: #c0a0e8; border-left: 3px solid #8c64c8; }
+
+  .hb-num {
+    font-size: 0.65rem;
+    opacity: 0.5;
+  }
+
+  .hb-name { font-weight: 500; }
+
+  .hb-examples {
+    font-size: 0.68rem;
+    opacity: 0.6;
+    margin-left: auto;
+  }
+
+  .hier-arrow {
+    display: flex; align-items: center; justify-content: center;
+    color: #3a3028;
+    font-size: 0.8rem;
+    margin: 0 0.5rem;
+    padding: 0.3rem 0;
+  }
+
+  /* Ordered list with custom style */
+  .styled-list {
+    list-style: none;
+    margin: 1rem 0 1.3rem;
+    padding: 0;
+  }
+
+  .styled-list li {
+    display: flex; gap: 0.7rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.93rem;
+    color: var(--ink-mid);
+    font-weight: 300;
+    line-height: 1.6;
+    align-items: flex-start;
+  }
+
+  .styled-list li:last-child { border-bottom: none; }
+
+  .list-marker {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    background: var(--fiber-light);
+    padding: 0.1rem 0.35rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    font-weight: 500;
+  }
+
+  /* Practice box */
+  .practice-box {
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    margin: 1.8rem 0;
+  }
+
+  .practice-box .practice-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .practice-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--bg);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .practice-box p {
+    color: #8a7a68;
+    font-weight: 300;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    margin-bottom: 0.8rem;
+  }
+
+  .practice-steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0;
+  }
+
+  .practice-steps li {
+    display: flex; gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #2a2420;
+    font-size: 0.88rem;
+    color: #a09080;
+    font-weight: 300;
+    line-height: 1.6;
+    align-items: flex-start;
+  }
+  .practice-steps li:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    padding-top: 0.1rem;
+    min-width: 24px;
+  }
+
+  /* Pro tips */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1.8rem 0;
+  }
+
+  .tip-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    border-top: 3px solid var(--accent);
+    transition: all 0.2s;
+  }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+
+  .tip-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .tip-text {
+    font-size: 0.81rem;
+    color: var(--ink-mid);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* Reference table */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 1.5rem 0;
+  }
+
+  .ref-table th {
+    text-align: left;
+    padding: 0.65rem 1rem;
+    background: var(--bg2);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--border-dark);
+  }
+
+  .ref-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-mid);
+    vertical-align: top;
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  .ref-table tr:hover td { background: var(--fiber-light); }
+
+  .ref-table td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+  }
+
+  /* Resources section */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.8rem;
+  }
+
+  .resource-group {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .rg-head {
+    background: var(--bg2);
+    padding: 0.8rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .resource-item {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: var(--bg); }
+
+  .ri-title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 0.12rem;
+    color: var(--ink);
+  }
+
+  .ri-author {
+    font-size: 0.73rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 0.25rem;
+  }
+
+  .ri-desc {
+    font-size: 0.78rem;
+    color: var(--ink-mid);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  .ri-why {
+    margin-top: 0.4rem;
+    font-size: 0.73rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    background: var(--fiber-light);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Next lesson card */
+  .next-card {
+    background: var(--ink);
+    border-radius: 8px;
+    padding: 2.5rem;
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .next-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5a5040;
+    margin-bottom: 0.5rem;
+  }
+
+  .next-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--bg);
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+  }
+
+  .next-prereqs {
+    list-style: none; padding: 0;
+  }
+
+  .next-prereqs li {
+    font-size: 0.85rem;
+    color: #8a7a68;
+    font-weight: 300;
+    padding: 0.3rem 0;
+    display: flex; gap: 0.5rem;
+    border-bottom: 1px solid #1a1814;
+  }
+  .next-prereqs li:last-child { border-bottom: none; }
+
+  .prereq-check { color: var(--accent2); }
+
+  .next-badge {
+    background: rgba(196,118,58,0.15);
+    border: 1px solid rgba(196,118,58,0.2);
+    border-radius: 6px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .nb-code {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.5rem;
+    color: var(--accent);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .nb-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: #5a5040;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Summary box */
+  .summary-box {
+    background: var(--fiber-light);
+    border: 1px solid rgba(196,118,58,0.2);
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    margin: 2rem 0;
+  }
+
+  .summary-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .summary-box p {
+    font-size: 0.93rem;
+    color: #5a3010;
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 0.7rem;
+  }
+
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  /* Divider */
+  .section-divider {
+    text-align: center;
+    padding: 1rem 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--border-dark);
+    letter-spacing: 0.3em;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .toc-bar, .content { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .next-card { grid-template-columns: 1fr; }
+    .concept-grid { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-course">Textile Mastery</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Track I — Craft</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Module C1</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-lesson">C1.L1</span>
+  <nav class="nav-links">
+    <a href="#big-picture" class="nav-link">Why it matters</a>
+    <a href="#concepts" class="nav-link">Concepts</a>
+    <a href="#guide" class="nav-link">Full guide</a>
+    <a href="#practice" class="nav-link">Practice</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-meta">
+    <span class="lesson-badge">C1.L1</span>
+    <span class="module-badge">Module C1 — Foundations of Textile Science · Lesson 1 of 6</span>
+  </div>
+  <h1>What is<br>a <em>Textile?</em></h1>
+  <p class="hero-subtitle">The complete world of textiles — fibers, yarns, fabrics, and finished goods. Scope, hierarchy, and the vocabulary that unlocks everything else in this curriculum.</p>
+  <div class="hero-tags">
+    <span class="hero-tag tag-theory">Theory</span>
+    <span class="hero-tag tag-vocab">Vocabulary</span>
+    <span class="hero-tag tag-foundation">Foundation</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <a href="#big-picture" class="toc-item">01 · Why it matters</a>
+  <a href="#lesson" class="toc-item">02 · Lesson overview</a>
+  <a href="#concepts" class="toc-item">03 · Key concepts</a>
+  <a href="#deep-dive" class="toc-item">04 · Deep dive</a>
+  <a href="#guide" class="toc-item">05 · Complete guide</a>
+  <a href="#practice" class="toc-item">06 · Practice exercise</a>
+  <a href="#tips" class="toc-item">07 · Pro tips</a>
+  <a href="#synthesis" class="toc-item">08 · Module synthesis</a>
+  <a href="#resources" class="toc-item">09 · Resources</a>
+  <a href="#next" class="toc-item">10 · What's next</a>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════
+     01 — WHY IT MATTERS
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div class="section-title-block">
+      <div class="section-label">The Big Picture</div>
+      <h2 class="section-title">Why does this matter, and where does it fit?</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Every single thing you will learn in this curriculum — from how to choose the right thread weight to how to cost a production run — depends on understanding one foundational truth: <strong>textiles are not just materials. They are a system.</strong> A layered, hierarchical system that begins at the molecular level and ends with the clothes on your body, the upholstery on your chair, and the airbag that saved someone's life today.</p>
+
+    <p>Before you can talk intelligently about fabric, you need to understand where fabric comes from. Before you can design a garment, you need to know what you're designing with. And before you can run a manufacturing business, you need to speak the language of the industry fluently — because every supplier, every client, and every factory floor operates using precise terminology that has no room for ambiguity.</p>
+
+    <div class="callout callout-why">
+      <div class="callout-label">⬡ Why This Lesson Is First</div>
+      <p>This lesson is the skeleton key. It defines the vocabulary, establishes the hierarchy, and draws the map of everything that follows. Students who skip or rush foundational vocabulary lessons spend the rest of their studies confused. Students who internalize them find that every subsequent lesson clicks into place faster and deeper.</p>
+    </div>
+
+    <p>In the bigger picture of textile and fashion, this lesson sits at the very base of the pyramid. Textile science feeds into fabric selection, which feeds into design, which feeds into production, which feeds into the business. You cannot optimize what you don't understand. You cannot communicate what you cannot name.</p>
+
+    <p>The fashion industry moves billions of dollars and employs hundreds of millions of people globally — and at the center of all of it is a piece of interlocked fiber. Understanding what that means, technically and conceptually, is where mastery begins.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     02 — LESSON OVERVIEW
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="lesson">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div class="section-title-block">
+      <div class="section-label">Lesson Overview</div>
+      <h2 class="section-title">What this lesson covers</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>This lesson answers a deceptively simple question: <em>what exactly is a textile?</em> The answer is broader and more structured than most people expect. We will build a clear mental model of the textile world by moving through four levels of the production hierarchy, then establish the vocabulary that defines each level.</p>
+
+    <p>By the end of this lesson you will be able to:</p>
+  </div>
+
+  <ul class="styled-list">
+    <li><span class="list-marker">01</span> Define "textile" in the technical, industrial sense — not just colloquially</li>
+    <li><span class="list-marker">02</span> Identify and distinguish the four levels of the textile hierarchy: fiber → yarn → fabric → finished good</li>
+    <li><span class="list-marker">03</span> Name and classify the major fiber categories: natural (plant & animal) and man-made (synthetic & semi-synthetic)</li>
+    <li><span class="list-marker">04</span> Understand the three primary methods of fabric construction: weaving, knitting, and non-woven processes</li>
+    <li><span class="list-marker">05</span> Use 20+ core industry terms correctly in context</li>
+    <li><span class="list-marker">06</span> Recognize textiles beyond apparel — in interiors, medical, automotive, and technical applications</li>
+  </ul>
+</section>
+
+<!-- ══════════════════════════════════════════
+     03 — KEY CONCEPTS
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="concepts">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div class="section-title-block">
+      <div class="section-label">Core Vocabulary</div>
+      <h2 class="section-title">Key concepts & terms</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>These are the foundational terms of textile science. Every single one will reappear throughout the curriculum. Learn them as a system, not as isolated definitions — notice how each term builds on the previous one.</p>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-term">Textile</div>
+      <div class="concept-def">Any material made from interlocking or bonded fibers, yarns, or filaments. The word comes from the Latin <em>texere</em> — "to weave." In industry, it refers to the entire spectrum from raw fiber to finished fabric.</div>
+      <div class="concept-example">Ex: Cotton denim, nylon rope, and a surgical mesh are all textiles.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Fiber</div>
+      <div class="concept-def">The fundamental unit of a textile. A fiber is a single, thin, hair-like strand of material — either natural (grown or produced by an animal) or manufactured. Fibers are the smallest level of the textile hierarchy.</div>
+      <div class="concept-example">Ex: A single strand of cotton fluff, a silk filament from a cocoon.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Staple fiber</div>
+      <div class="concept-def">A fiber of finite, short length — typically less than a few inches. Most natural fibers are staple. They must be spun together (twisted) to create a continuous yarn.</div>
+      <div class="concept-example">Ex: Cotton bolls produce short staple fibers; wool shearings produce medium staple.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Filament fiber</div>
+      <div class="concept-def">A fiber of continuous, near-infinite length. Silk is the only natural filament. All synthetic fibers are produced as filaments and can be either left as continuous strands or cut into staple lengths.</div>
+      <div class="concept-example">Ex: A single thread from a silkworm cocoon can be up to 1,600 meters long.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Yarn</div>
+      <div class="concept-def">Fibers that have been twisted, spun, or bonded together into a continuous strand suitable for weaving, knitting, or other fabric construction. Yarn is the second level of the hierarchy.</div>
+      <div class="concept-example">Ex: The thread on a spool, the ball of wool used in hand-knitting.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Spun yarn</div>
+      <div class="concept-def">Yarn made by spinning (twisting) staple fibers together. Creates a softer, more textured surface. Characteristic of natural fiber fabrics like cotton and linen.</div>
+      <div class="concept-example">Ex: Ring-spun cotton yarn — the standard for premium T-shirts.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Filament yarn</div>
+      <div class="concept-def">Yarn made from continuous filament fibers, either twisted lightly or simply bundled together. Creates smoother, more lustrous fabrics. Typical of silk and synthetic fabrics.</div>
+      <div class="concept-example">Ex: Satin-weave polyester, silk charmeuse.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Fabric</div>
+      <div class="concept-def">A planar (flat sheet-like) textile structure created by interlacing, interloping, or bonding yarns or fibers. Fabric is the third level of the hierarchy and the primary material in garment production.</div>
+      <div class="concept-example">Ex: Denim, jersey knit, chiffon, polar fleece.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Woven fabric</div>
+      <div class="concept-def">Fabric made by interlacing two sets of yarn at right angles on a loom: the warp (lengthwise) and the weft (crosswise). The most common fabric construction method globally.</div>
+      <div class="concept-example">Ex: Denim, canvas, poplin, tweed, satin.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Knit fabric</div>
+      <div class="concept-def">Fabric made by interloping a single yarn (or set of yarns) into a series of interconnected loops. Knit fabrics are inherently stretchier than wovens and more conforming to the body.</div>
+      <div class="concept-example">Ex: T-shirt jersey, ribbed knitwear, athletic wear.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Non-woven fabric</div>
+      <div class="concept-def">Fabric made by bonding fibers together through heat, chemicals, or mechanical pressure — without spinning into yarn or weaving/knitting. Typically used in industrial, medical, or disposable applications.</div>
+      <div class="concept-example">Ex: Interfacing, surgical masks, felt, disposable wipes.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Finished good</div>
+      <div class="concept-def">The final product made from fabric: a garment, accessory, home textile, or technical product. The fourth and final level of the textile hierarchy.</div>
+      <div class="concept-example">Ex: A jacket, a bed sheet, a car seat, a fire-resistant uniform.</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h4>Additional vocabulary to know</h4>
+  </div>
+
+  <table class="ref-table">
+    <thead>
+      <tr>
+        <th>Term</th>
+        <th>Definition</th>
+        <th>Context</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>GSM</td><td>Grams per square meter — the standard measure of fabric weight. Higher GSM = heavier, denser fabric.</td><td>Spec sheets, mill orders</td></tr>
+      <tr><td>Hand / Handle</td><td>How a fabric feels when touched — its tactile quality. Softness, drape, crispness, warmth.</td><td>Design, sourcing</td></tr>
+      <tr><td>Drape</td><td>How a fabric falls and flows under gravity. Affects silhouette and garment behavior.</td><td>Design, pattern making</td></tr>
+      <tr><td>Grain</td><td>The direction of the threads in a woven fabric. Straight grain = parallel to warp. Critical in cutting.</td><td>Pattern making, cutting</td></tr>
+      <tr><td>Selvage</td><td>The finished, non-fraying edge of a woven fabric — produced automatically on the loom.</td><td>Fabric inspection, cutting</td></tr>
+      <tr><td>End-use</td><td>The final application a fabric is designed for. Guides every decision in fabric selection.</td><td>Sourcing, design</td></tr>
+      <tr><td>Substrate</td><td>The base fabric on which a finish, print, or coating is applied.</td><td>Finishing, printing</td></tr>
+      <tr><td>Loom state</td><td>Fabric as it comes off the loom, before any dyeing, finishing, or treatment.</td><td>Mill ordering</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════════════════════════════════════
+     04 — DEEP DIVE
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="deep-dive">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div class="section-title-block">
+      <div class="section-label">Technical Deep Dive</div>
+      <h2 class="section-title">The textile hierarchy — from fiber to finished good</h2>
+    </div>
+  </div>
+
+  <div class="hierarchy">
+    <div class="hier-title">// The Textile Production Hierarchy</div>
+
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <div class="hier-box hb-fiber">
+        <span class="hb-num">01</span>
+        <span class="hb-name">FIBER</span>
+        <span class="hb-examples">cotton · wool · polyester · silk · linen · nylon · acrylic</span>
+      </div>
+      <div style="padding-left:1rem; color:#3a3028; font-size:0.7rem;">↓ spinning &amp; twisting</div>
+      <div class="hier-box hb-yarn">
+        <span class="hb-num">02</span>
+        <span class="hb-name">YARN</span>
+        <span class="hb-examples">spun yarn · filament yarn · ply yarn · textured yarn</span>
+      </div>
+      <div style="padding-left:1rem; color:#3a3028; font-size:0.7rem;">↓ weaving · knitting · bonding</div>
+      <div class="hier-box hb-fabric">
+        <span class="hb-num">03</span>
+        <span class="hb-name">FABRIC</span>
+        <span class="hb-examples">woven · knit · non-woven · lace · felt · laminate</span>
+      </div>
+      <div style="padding-left:1rem; color:#3a3028; font-size:0.7rem;">↓ cutting · sewing · finishing</div>
+      <div class="hier-box hb-finished">
+        <span class="hb-num">04</span>
+        <span class="hb-name">FINISHED GOOD</span>
+        <span class="hb-examples">garments · home textiles · technical textiles · accessories</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Level 1 — Fiber</h3>
+    <p>Fiber is where everything begins. Fibers are classified into two broad families: <strong>natural fibers</strong> (grown in nature) and <strong>man-made fibers</strong> (produced through industrial chemical processes).</p>
+    <p>Natural fibers split into plant-based (cellulosic) — cotton, linen, hemp, jute — and animal-based (protein) — wool, silk, cashmere, alpaca. Man-made fibers split into synthetic (made entirely from petroleum-derived chemicals, like polyester and nylon) and semi-synthetic, also called regenerated (made from natural raw materials dissolved and re-extruded, like viscose/rayon and lyocell/Tencel).</p>
+
+    <div class="callout callout-note">
+      <div class="callout-label">↳ Why fiber classification matters</div>
+      <p>A fiber's origin determines almost everything downstream: its behavior in dyeing, its care requirements, its environmental footprint, its comfort properties, and its price. You cannot make good decisions about fabric without understanding fiber first.</p>
+    </div>
+
+    <h3>Level 2 — Yarn</h3>
+    <p>Fibers are useless on their own — too short, too fine, too fragile. Spinning transforms them into yarn: a continuous strand strong enough to be woven or knitted. The spinning process (how tightly fibers are twisted, in which direction, with how many plies) dramatically affects the final fabric's texture, strength, and appearance.</p>
+    <p>A key metric to learn is <strong>yarn count</strong> — a numbering system that expresses yarn thickness. There are multiple count systems (Ne for cotton, Nm for metric, denier for filaments) and they work in opposite directions: in some systems a higher number means finer yarn; in others, thicker. You will encounter all of them.</p>
+
+    <h3>Level 3 — Fabric</h3>
+    <p>Fabric is the material you actually design and sew with. It is created from yarn through one of three fundamental methods:</p>
+    <ul class="styled-list">
+      <li><span class="list-marker">Woven</span> Two perpendicular sets of yarn interlaced on a loom. Stable, structured, minimal stretch on grain. Frays when cut. Dominant in tailoring and wovens-based garments.</li>
+      <li><span class="list-marker">Knit</span> One or more yarns looped continuously into rows of interlocking loops. Inherently stretchy, recovery-oriented. Does not fray. Dominant in activewear, T-shirts, and knitwear.</li>
+      <li><span class="list-marker">Non-woven</span> Fibers bonded directly without forming yarn first. Not used in most apparel, but critical in interlinings, interfacings, and technical/industrial applications.</li>
+    </ul>
+
+    <h3>Level 4 — Finished Goods</h3>
+    <p>This is where textiles become products. The fashion world focuses on apparel, but the textile industry is far larger. <strong>Technical textiles</strong> — geotextiles, medical fabrics, automotive textiles, protective workwear — represent a significant and growing segment of the global market. Understanding the full scope of "finished goods" gives you a much richer map of where your skills and knowledge can take you.</p>
+
+    <h3>The scope beyond fashion</h3>
+    <p>When most people hear "textiles," they think clothing. But consider that every airplane seat, every hospital wound dressing, every bullet-proof vest, every agricultural crop-cover, every bank note, and every piece of architectural shade fabric is a textile. The industry is gigantic — roughly a $1.7 trillion global market — and fashion apparel represents only a portion of it. Knowing this changes how you think about what you're learning.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     05 — COMPLETE GUIDE
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="guide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div class="section-title-block">
+      <div class="section-label">Complete Written Guide</div>
+      <h2 class="section-title">What is a Textile? — A complete guide</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <h3>Introduction: A Word That Contains a World</h3>
+    <p>The word "textile" comes from the Latin <em>texere</em> — to weave. But in the twenty-first century, calling something a "woven material" would severely undersell what the term encompasses. A textile today might be a silk blouse, a carbon-fiber Formula 1 chassis, a hospital burn dressing, or the Kevlar panel in a soldier's vest. What unites these objects is not their material, their use, or their appearance. What unites them is their structure: they are all made from fibers, organized into a cohesive planar material through some form of mechanical or chemical process.</p>
+    <p>For the aspiring textile designer or industry professional, understanding the word "textile" in its full technical depth is not pedantry — it is the essential first move. The industry operates on a shared vocabulary, and that vocabulary begins here.</p>
+
+    <h3>I. The Four-Level Hierarchy</h3>
+    <p>The textile world is organized as a production hierarchy: each level is created from the previous one, and each level has its own set of specialists, equipment, vocabulary, and economics. The hierarchy has four levels.</p>
+
+    <p><strong>Fiber</strong> is the raw material — the smallest unit of the system. A fiber is a single, hair-thin strand of material with a high length-to-width ratio. Fibers are categorized first by their origin (natural or man-made), then by their specific source (plant, animal, petroleum, wood pulp, etc.). A fiber's chemical composition determines almost every property it will carry through the hierarchy: how it absorbs moisture, how it responds to heat, how it accepts dye, how it feels against skin, how it degrades at end of life.</p>
+
+    <p><strong>Yarn</strong> is the product of transforming loose fibers into a continuous, useful strand. This transformation — called spinning — involves drafting (drawing fibers into alignment) and twisting (locking them together through mechanical tension). The character of a yarn — its thickness, twist direction, ply count, and surface texture — has an enormous influence on the final fabric. A loosely spun, low-twist yarn will produce a soft, somewhat fuzzy fabric; a tightly spun, high-twist yarn will produce a harder, crisper one. The same fiber can produce dramatically different fabrics simply by changing how it was spun.</p>
+
+    <p><strong>Fabric</strong> is what most people mean when they say "textile" in casual conversation, and it is the primary working material of garment production. Fabric is a planar textile structure — a flat sheet — built by organizing yarns (or raw fibers, in the case of non-wovens) into an interlocked structure through weaving, knitting, or bonding. This is the level where most design decisions are made: what the fabric looks like, how it moves, how it drapes, how stiff or fluid it is, whether it stretches, and how it responds to the body.</p>
+
+    <p><strong>Finished goods</strong> are the final products: the garments, accessories, home textiles, and technical articles that leave the factory and enter use. This is the level that consumers interact with directly, and the level where commercial value is realized. Everything at this level — its quality, its cost, its aesthetic, its performance, its durability — was determined by decisions made at every level below it.</p>
+
+    <h3>II. Natural Fibers — From the Earth</h3>
+    <p>Natural fibers have been the foundation of human textile production for millennia. They divide into two families: plant-based (cellulosic) fibers and animal-based (protein) fibers.</p>
+
+    <p>Plant-based fibers are composed primarily of cellulose — the structural polymer that gives plants their rigidity. The most important is <strong>cotton</strong>, cultivated across warm climates worldwide and valued for its softness, breathability, and excellent dyeability. Its cousin <strong>linen</strong>, derived from the flax plant, is coarser and stiffer when new but softens beautifully with use and washing, offering superior coolness in heat. <strong>Hemp</strong> is one of the strongest natural fibers and is increasingly relevant in sustainable fashion for its low water requirements and rapid growth cycle.</p>
+
+    <p>Animal-based fibers are protein structures. <strong>Wool</strong> — shorn from sheep — is the quintessential protein fiber: it is naturally crimped (giving it elasticity), moisture-wicking, fire-resistant, and one of the most thermally effective fibers in existence. <strong>Silk</strong> is the only natural filament fiber, produced by silkworm larvae as they spin their cocoons. It is uniquely lustrous, lightweight, and strong — and uniquely expensive. Specialty protein fibers include cashmere (from the undercoat of Cashmere goats), merino wool (from Merino sheep), alpaca, mohair, and vicuña — each commanding different price points and delivering different qualities.</p>
+
+    <h3>III. Man-Made Fibers — From the Laboratory</h3>
+    <p>The twentieth century radically expanded the fiber palette through chemistry. Man-made fibers fall into two groups: <em>synthetic</em> fibers, created entirely from petrochemical polymers, and <em>regenerated</em> (semi-synthetic) fibers, produced by dissolving a natural raw material and re-extruding it into fiber form.</p>
+
+    <p><strong>Polyester</strong> is the most produced fiber in the world — it now exceeds cotton in global volume. It is durable, wrinkle-resistant, quick-drying, and inexpensive. Its weaknesses are well known: it doesn't breathe well, it retains odors, and it sheds microplastics. <strong>Nylon</strong> (polyamide) is stronger and more abrasion-resistant than polyester, making it the fiber of choice for performance applications — swimwear, hosiery, outdoor gear, luggage. <strong>Acrylic</strong> is the synthetic wool analog: warm, lightweight, and far cheaper than natural wool, though significantly inferior in performance and feel.</p>
+
+    <p>Among regenerated fibers, <strong>viscose (rayon)</strong> was the first commercial man-made fiber, developed in the late nineteenth century. It is derived from wood pulp and drapes beautifully, making it popular for linings and fluid garments. Its environmental record, however, is complicated by the chemical-intensive production process. <strong>Lyocell</strong> (sold under the brand name Tencel) represents a cleaner regenerated fiber: it uses a closed-loop solvent process that recovers and recycles nearly all chemicals used. It produces a fiber that is soft, breathable, biodegradable, and increasingly favored in sustainable collections.</p>
+
+    <h3>IV. How Fabric is Made — Three Paths</h3>
+    <p>Given yarn, there are three fundamentally different ways to construct fabric, each producing a distinctly different material with different properties, behaviors, and applications.</p>
+
+    <p><strong>Weaving</strong> interlaces two sets of yarns at right angles on a mechanical device called a loom. The lengthwise yarns (the warp) are threaded through the loom under tension; the crosswise yarns (the weft) are passed back and forth through them. The pattern of interlacing — which warp threads the weft passes over and under, and in what sequence — creates what is called the weave structure, and it determines the fabric's appearance and properties. A plain weave alternates simply over-one, under-one; a twill weave creates diagonal lines by passing over multiple warps before going under; a satin weave floats over many warps to create a smooth, reflective surface. Woven fabrics are structurally stable, do not stretch significantly on the grain, and require seam finishing because they fray when cut.</p>
+
+    <p><strong>Knitting</strong> uses a single yarn (or a set of yarns working in parallel) bent into a series of interlocking loops. Because the loops can expand and contract, knit fabrics stretch — in some cases considerably. This stretch makes them uniquely suited to body-conforming garments and applications requiring movement. The trade-off is that knit fabrics are generally less structurally stable than wovens, which affects how they are cut, sewn, and finished. Most performance and casual garments today — T-shirts, sweatshirts, leggings, socks — are knit constructions.</p>
+
+    <p><strong>Non-woven construction</strong> bypasses the yarn-forming step entirely, bonding fibers directly into a sheet through heat, pressure, adhesives, or needle-punching. The result is a fabric without the directionality of woven or knit structures — it behaves more or less the same in all directions, does not fray, and is often cheaper to produce. Non-wovens are ubiquitous in interlinings (the stiffening layers inside collar bands and waistbands), disposable medical and protective garments, filters, and geotextiles.</p>
+
+    <h3>V. Textiles Beyond Apparel</h3>
+    <p>It bears emphasizing — especially for students entering through the fashion door — that apparel represents roughly a third of global textile consumption. The remaining two thirds are divided among home textiles (bedding, towels, upholstery, curtains), technical textiles (geotextiles, medical textiles, automotive, aerospace, construction), and industrial textiles (ropes, nets, conveyor belts, filtration media).</p>
+    <p>This matters because many of the materials, processes, and suppliers you will encounter in apparel production also serve these other markets — and because understanding the full scope of the industry gives you a much more accurate picture of where innovation is happening, what fibers are being developed, and why certain technologies exist.</p>
+
+    <h3>Summary</h3>
+    <div class="summary-box">
+      <h3>Key takeaways from C1.L1</h3>
+      <p>A <strong>textile</strong> is any material made from interlocked or bonded fibers — the term encompasses far more than clothing. The textile world is organized as a four-level hierarchy: <strong>fiber → yarn → fabric → finished good</strong>, and each level has its own specialists, vocabulary, and economic logic.</p>
+      <p>Fibers are classified as <strong>natural</strong> (plant-based or animal-based) or <strong>man-made</strong> (synthetic or regenerated). Each fiber's chemical identity determines its behavior throughout the hierarchy. Fabrics are made through three primary construction methods: <strong>weaving, knitting, or non-woven bonding</strong>, each producing a material with distinct structural properties.</p>
+      <p>The vocabulary introduced in this lesson — fiber, staple, filament, yarn, woven, knit, non-woven, drape, hand, GSM, grain, selvage — is the working language of the industry. Every subsequent lesson in this curriculum assumes you are fluent in it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     06 — PRACTICE
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="practice">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div class="section-title-block">
+      <div class="section-label">Hands-On Exercise</div>
+      <h2 class="section-title">The textile audit</h2>
+    </div>
+  </div>
+
+  <div class="practice-box">
+    <div class="practice-eyebrow">// Practical Exercise · C1.L1</div>
+    <h3>The 10-Item Textile Audit</h3>
+    <p>This exercise takes about 30–45 minutes and requires nothing more than what's already around you. It builds the skill of reading objects as textile professionals do — as the sum of deliberate material decisions — and will immediately make the vocabulary from this lesson feel concrete and personal.</p>
+    <p>Find 10 textile items in your home — garments, accessories, household items, anything made from fabric. For each one, go through the following steps:</p>
+
+    <ol class="practice-steps">
+      <li><span class="step-num">01</span> <strong>Read the label.</strong> Note the fiber content percentage. Is it 100% one fiber, or a blend? If it's a blend, think about why those two fibers might have been combined.</li>
+      <li><span class="step-num">02</span> <strong>Classify the fiber(s).</strong> For each fiber listed, identify it as: natural plant-based / natural animal-based / synthetic / regenerated. If you don't recognize a fiber name, look it up.</li>
+      <li><span class="step-num">03</span> <strong>Identify the fabric construction.</strong> Hold the item up to light. Pull it gently in multiple directions. Is it woven (structured, frays at raw edges, limited stretch on grain)? Knit (stretchy, loops visible under magnification)? Or something else?</li>
+      <li><span class="step-num">04</span> <strong>Describe the hand.</strong> Write down 3 words describing how it feels. Is it smooth or rough? Crisp or fluid? Heavy or light? Warm or cool to the touch?</li>
+      <li><span class="step-num">05</span> <strong>Estimate the GSM.</strong> Without measuring, estimate whether it feels lightweight (&lt;150 GSM), mid-weight (150–300 GSM), or heavyweight (&gt;300 GSM). Compare between items.</li>
+      <li><span class="step-num">06</span> <strong>Note the end-use logic.</strong> Why was this particular fiber/fabric chosen for this particular item? Does the material match the purpose? Would a different construction have worked better or worse?</li>
+    </ol>
+
+    <p>When you're done, you will have touched and described 10 textiles with professional vocabulary. That sensory memory stays with you. The industry is full of people who can look at and touch fabric and instantly know what it is — this exercise is the beginning of that skill.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     07 — PRO TIPS
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="tips">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div class="section-title-block">
+      <div class="section-label">From the Industry</div>
+      <h2 class="section-title">Pro tips & common mistakes</h2>
+    </div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🔥</div>
+      <div class="tip-title">The burn test is your best friend</div>
+      <div class="tip-text">When in doubt about a fiber's identity — especially in vintage or unlabeled fabric — burn a small thread. Cotton burns like paper and leaves gray ash. Wool smolders and smells like burning hair. Polyester melts, beads, and doesn't self-extinguish. This quick test is used daily in professional settings.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏷️</div>
+      <div class="tip-title">Never trust a label completely</div>
+      <div class="tip-text">Care labels and fiber content labels are legally required but not always accurate — especially on lower-cost imported goods. Train your hands. Your tactile instincts, developed over time, will often tell you more than a label. Cross-reference with the burn test when stakes are high.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📐</div>
+      <div class="tip-title">GSM is a starting point, not a verdict</div>
+      <div class="tip-text">Two fabrics can have identical GSM but completely different hand, drape, and performance because they are made from different fibers. Always evaluate fiber content and construction alongside weight. A 200 GSM linen and a 200 GSM polyester are radically different materials.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔍</div>
+      <div class="tip-title">Build a physical reference library</div>
+      <div class="tip-text">Start collecting fabric swatches. Label each with fiber, construction, GSM, supplier, and price. The most skilled textile professionals in the industry carry this kind of sensory database in their fingers — built over years of handling materials. Start yours now.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💬</div>
+      <div class="tip-title">Vocabulary precision wins trust</div>
+      <div class="tip-text">In a supplier meeting, saying "I need a medium-weight woven with a twill structure in cotton-polyester blend, approximately 200 GSM" gets you exactly what you need. Saying "I need something kind of thick, like jeans but softer" opens a guessing game. Learn the language early; it earns professional credibility immediately.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚠️</div>
+      <div class="tip-title">The biggest beginner mistake</div>
+      <div class="tip-text">Treating "fabric" and "textile" as the same word. They are not. A textile is a category; fabric is one level within it. When talking to industry professionals, using these terms correctly signals whether you understand the system or are still on the outside of it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     08 — MODULE SYNTHESIS
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="synthesis">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div class="section-title-block">
+      <div class="section-label">Module C1 — Synthesis</div>
+      <h2 class="section-title">Top takeaways, connections & what this unlocks</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>This synthesis covers Module C1 as a whole — <em>Foundations of Textile Science</em>. Even though you are at the first lesson, this section is designed to show you the arc of the entire module so you know where you're headed and how each lesson feeds the next. Return to this section after completing all six lessons in C1 to consolidate everything.</p>
+  </div>
+
+  <div class="tips-grid" style="margin-top:1.5rem;">
+    <div class="tip-card">
+      <div class="tip-icon">01</div>
+      <div class="tip-title">Textiles are a hierarchy, not a material</div>
+      <div class="tip-text">The single most important mental model in this module: fiber → yarn → fabric → finished good. Every decision at one level cascades through all the levels below it. This framework organizes everything else you will ever learn about textiles.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">02</div>
+      <div class="tip-title">Fiber identity determines everything downstream</div>
+      <div class="tip-text">A fiber's chemical composition — whether it's cellulosic, protein, synthetic polymer, or regenerated — dictates how it dyes, how it feels, how it performs, how it ages, and how much it costs. You cannot make intelligent fabric choices without this knowledge as your foundation.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">03</div>
+      <div class="tip-title">Yarn is the bridge between fiber and fabric</div>
+      <div class="tip-text">How a fiber is spun into yarn — twist direction, twist level, ply count, staple vs. filament — dramatically changes the final fabric's character. Two fabrics from the same fiber can feel completely different because of yarn construction alone. This is a lever designers and buyers rarely pay enough attention to.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">04</div>
+      <div class="tip-title">Construction method is as important as fiber content</div>
+      <div class="tip-text">Woven, knit, or non-woven: this choice determines stretch, drape, fraying behavior, structural stability, and appropriate end-use before a single design decision is made. A cotton woven and a cotton jersey are the same fiber but radically different materials.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">05</div>
+      <div class="tip-title">Vocabulary is a professional tool, not a formality</div>
+      <div class="tip-text">Every term introduced in C1 — GSM, staple, selvage, grain, hand, drape, filament, cellulosic — will appear in supplier conversations, spec sheets, production documents, and client briefs. Fluency in this vocabulary is what separates a designer who can execute from one who cannot.</div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:2.5rem;">
+    <h3>How the C1 lessons connect</h3>
+    <p>Module C1 is built as a deliberate sequence. <strong>L1 (this lesson)</strong> establishes the map — the hierarchy, the vocabulary, and the scope. <strong>L2 and L3</strong> populate that map with real fibers: first the plant-based naturals (cotton, linen, hemp), then the animal-based ones (wool, silk, cashmere). With fibers understood, <strong>L4</strong> explains how man-made fibers expand and sometimes replace what nature provides. <strong>L5</strong> shows what happens when fibers are combined — blends — and introduces performance textiles where engineering drives fiber selection. Finally, <strong>L6</strong> moves up the hierarchy from fiber to yarn, explaining how spinning transforms raw fiber into the building block of fabric.</p>
+    <p>Each lesson is the prerequisite for the next. You cannot evaluate a fiber blend (L5) without understanding what each individual fiber does (L2–L4). You cannot understand yarn construction (L6) without first knowing what fibers are being spun and why their characteristics matter.</p>
+  </div>
+
+  <div class="callout callout-tip" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ What Module C1 unlocks for Module C2</div>
+    <p>Module C2 — <em>Fabric Construction</em> — assumes you can walk into a room with a bolt of fabric and immediately ask intelligent questions about it: What fiber is this? Is it staple or filament? Is it woven, knit, or non-woven? What does its GSM tell me about its end-use? Without the fluency built in C1, Module C2 becomes a series of abstract weave structures floating without a material foundation. With C1 complete, every lesson in C2 snaps into place because you understand <em>what</em> is being woven, knitted, or bonded, and <em>why</em> the material behaves the way it does.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     09 — RESOURCES
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="resources">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div class="section-title-block">
+      <div class="section-label">Go Deeper</div>
+      <h2 class="section-title">Books, videos & resources</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>These are curated resources specifically relevant to the scope of C1.L1. Use them to reinforce, visualize, and expand what you've learned — not as replacements for the lesson, but as companions to it.</p>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-group">
+      <div class="rg-head">📚 Books — Essential Reading</div>
+      <div class="resource-item">
+        <div class="ri-title">The Fabric of Civilization</div>
+        <div class="ri-author">Virginia Postrel (2020)</div>
+        <div class="ri-desc">A sweeping, brilliantly written history of how textiles shaped human civilization — from ancient flax to modern synthetics. Covers fiber, yarn, weaving, and trade with narrative depth that makes the hierarchy come alive.</div>
+        <span class="ri-why">Best for: Understanding WHY the textile hierarchy exists</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Fashion Designer's Textile Directory</div>
+        <div class="ri-author">Gail Baugh (2011)</div>
+        <div class="ri-desc">A visual and technical directory of fabrics organized by fiber and construction. Photographs and properties for hundreds of fabric types. An essential desk reference for the entire curriculum.</div>
+        <span class="ri-why">Best for: Building visual + vocabulary recognition simultaneously</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Fabric for Fashion: The Complete Guide</div>
+        <div class="ri-author">Clive Hallett & Amanda Johnston (2014)</div>
+        <div class="ri-desc">Covers natural, man-made, and technical fabrics with beautiful photography. Excellent overview of all fiber categories and how they translate into commercial fabrics.</div>
+        <span class="ri-why">Best for: Connecting fiber theory to real commercial fabrics</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Textiles (12th Edition)</div>
+        <div class="ri-author">Sara Kadolph & Sara Marcketti</div>
+        <div class="ri-desc">The definitive academic textbook on textiles — used in university programs worldwide. Extremely thorough on fiber science, yarn, fabric construction, finishing, and performance. Technical but comprehensive.</div>
+        <span class="ri-why">Best for: Academic-depth reference for the full C1 module</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎥 YouTube — Search These Terms</div>
+      <div class="resource-item">
+        <div class="ri-title">"How cotton is made" — Discovery / How It's Made</div>
+        <div class="ri-desc">Dozens of factory walkthrough videos showing the full journey from cotton boll to yarn to fabric. Watching fiber become yarn is worth more than reading about it.</div>
+        <span class="ri-why">Search: "cotton fiber to fabric process"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">"How silk is made" — traditional reeling process</div>
+        <div class="ri-desc">Watch the silkworm cocoon being unraveled into a single continuous filament. No description makes the concept of "filament fiber" more visceral than seeing it.</div>
+        <span class="ri-why">Search: "silk reeling process traditional"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">"How weaving works" — Loom operation</div>
+        <div class="ri-desc">A working loom makes the concepts of warp, weft, and weave structure immediately understandable. Look for both hand-loom and industrial jacquard loom demonstrations.</div>
+        <span class="ri-why">Search: "how a loom works weaving process"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">"How polyester is made" — synthetic fiber production</div>
+        <div class="ri-desc">Watching petrochemicals become fiber through extrusion makes the difference between natural and synthetic crystal clear. Look for videos showing the melt-spinning process.</div>
+        <span class="ri-why">Search: "polyester fiber manufacturing process"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Textile arts channels — "How knitting works" (structure)</div>
+        <div class="ri-desc">Understanding the loop structure of knit fabric is much easier visually. Look for videos that slow-motion demonstrate how loops interlock and why this creates stretch.</div>
+        <span class="ri-why">Search: "weft knitting structure how it works"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🌐 Online — Free Resources</div>
+      <div class="resource-item">
+        <div class="ri-title">Textile Exchange — Preferred Fiber & Materials Reports</div>
+        <div class="ri-author">textileexchange.org</div>
+        <div class="ri-desc">Free annual reports on global fiber production volumes, market share, and sustainability metrics for every major fiber type. The best source for current real-world fiber data.</div>
+        <span class="ri-why">Free download at textileexchange.org/materials</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Fiber to Fashion — Technical articles</div>
+        <div class="ri-author">fibertofashion.com</div>
+        <div class="ri-desc">A large library of free technical articles covering fiber types, yarn production, fabric construction, and finishing. Written at an industry-professional level. Excellent companion for the full C1 module.</div>
+        <span class="ri-why">Free · fibertofashion.com</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">ITMF — International Textile Manufacturers Federation</div>
+        <div class="ri-author">itmf.org</div>
+        <div class="ri-desc">Industry statistics, production data, and technical standards. Useful for understanding the real scale and geography of global textile production.</div>
+        <span class="ri-why">Some free reports · itmf.org</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎙️ Documentary</div>
+      <div class="resource-item">
+        <div class="ri-title">The True Cost (2015)</div>
+        <div class="ri-desc">While primarily about fast fashion's human cost, this documentary provides an unflinching look at the entire textile supply chain — from cotton fields to garment factories to consumer landfills. Essential context for understanding the industry you're entering.</div>
+        <span class="ri-why">Available on Netflix and YouTube</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">RiverBlue (2017)</div>
+        <div class="ri-desc">Documents the environmental impact of textile dyeing — particularly in river systems in Asia. Bridges fiber-level decisions to large-scale industrial consequences. Motivating context for studying C3 (dyeing and finishing).</div>
+        <span class="ri-why">Available on Vimeo and streaming platforms</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     10 — WHAT'S NEXT
+══════════════════════════════════════════ -->
+<section class="lesson-section" id="next" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div class="section-title-block">
+      <div class="section-label">Before You Move On</div>
+      <h2 class="section-title">What to understand before C1.L2</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Lesson C1.L2 dives into <strong>natural plant-based fibers</strong> — cotton, linen, hemp, jute, and ramie — in full technical detail. To get the most from it, the following concepts from this lesson need to be genuinely solid, not just vaguely familiar.</p>
+  </div>
+
+  <div class="next-card">
+    <div>
+      <div class="next-eyebrow">// Prerequisites for</div>
+      <div class="next-title">C1.L2 — Natural Fibers: Plant-Based</div>
+      <ul class="next-prereqs">
+        <li><span class="prereq-check">✓</span> You can explain the difference between a staple fiber and a filament fiber without hesitation</li>
+        <li><span class="prereq-check">✓</span> You understand the four levels of the hierarchy and can state what happens at each transition</li>
+        <li><span class="prereq-check">✓</span> You can distinguish between the two families of natural fibers (plant vs. animal) and between natural and man-made</li>
+        <li><span class="prereq-check">✓</span> You understand what "cellulosic" means and why it matters for plant-based fibers</li>
+        <li><span class="prereq-check">✓</span> You have completed the 10-item textile audit — especially the fiber content reading and classification steps</li>
+        <li><span class="prereq-check">✓</span> You know what GSM is and can roughly estimate it by handling a fabric</li>
+      </ul>
+    </div>
+    <div class="next-badge">
+      <span class="nb-code">C1.L2</span>
+      <span class="nb-label">Next lesson</span>
+    </div>
+  </div>
+
+  <div class="callout callout-tip" style="margin-top:1.5rem">
+    <div class="callout-label">✦ Pro tip before moving on</div>
+    <p>If any of the prerequisite checkpoints above feel shaky, don't skip ahead. Ask Claude to quiz you: <em>"Test me on the key vocabulary from C1.L1 — give me 8 questions ranging from definitions to application."</em> The vocabulary in this lesson is the scaffolding for everything that follows. Weaknesses here compound at every subsequent lesson.</p>
+  </div>
+</section>
+
+</div><!-- end .content -->
+
+<footer style="background:var(--ink); color:#5a5040; padding:2rem 3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-align:center; text-transform:uppercase;">
+  Textile Mastery · C1.L1 · What is a Textile? · Track I — Craft
+</footer>
+
+</body>
+</html>

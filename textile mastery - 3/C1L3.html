@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1.L3 — Natural Fibers: Animal-Based</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf7f4;
+    --bg2: #f3ece4;
+    --ink: #1c1814;
+    --ink-mid: #4a4030;
+    --ink-soft: #8a7a68;
+    --fiber: #8a5a3a;
+    --fiber-light: #f5ebe0;
+    --accent: #8a5a3a;
+    --accent-gold: #b8943a;
+    --accent2: #3a6a7a;
+    --accent2-light: #e0f0f5;
+    --warn: #c43a3a;
+    --border: #e0d5c8;
+    --border-dark: #c8bcac;
+    --gold: #b8943a;
+    --silk: #c8a050;
+    --wool: #7a5a8a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  .top-nav {
+    background: var(--ink);
+    padding: 0.7rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    position: sticky; top: 0; z-index: 100;
+    flex-wrap: wrap;
+  }
+  .nav-course { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #5a5040; }
+  .nav-sep { color: #3a3028; font-size: 0.6rem; }
+  .nav-lesson { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-gold); }
+  .nav-links { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-link { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5a5040; text-decoration: none; padding: 0.25rem 0.6rem; border: 1px solid #2a2420; border-radius: 3px; transition: all 0.15s; }
+  .nav-link:hover { color: var(--bg); background: #2a2420; }
+
+  /* ── HERO ── */
+  .hero { background: var(--ink); color: var(--bg); padding: 5rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero-texture { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.012) 3px, rgba(255,255,255,0.012) 4px), repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255,255,255,0.008) 20px, rgba(255,255,255,0.008) 21px); pointer-events: none; }
+  .hero::after { content: 'WOOL · SILK · CASHMERE'; position: absolute; right: -1rem; bottom: -1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 900; opacity: 0.04; white-space: nowrap; pointer-events: none; letter-spacing: 0.05em; }
+  .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .lesson-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; background: rgba(184,148,58,0.2); color: var(--accent-gold); border: 1px solid rgba(184,148,58,0.35); padding: 0.3rem 0.8rem; border-radius: 3px; }
+  .module-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #5a5040; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 1rem; }
+  .hero h1 em { font-style: italic; color: var(--accent-gold); }
+  .hero-subtitle { font-size: 1rem; color: #8a7a68; font-weight: 300; max-width: 540px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .hero-tag { font-size: 0.68rem; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; border: 1px solid; }
+  .tag-theory { background: rgba(184,148,58,0.12); color: var(--accent-gold); border-color: rgba(184,148,58,0.3); }
+  .tag-technical { background: rgba(138,90,58,0.12); color: var(--fiber); border-color: rgba(138,90,58,0.3); }
+  .tag-premium { background: rgba(122,90,138,0.12); color: var(--wool); border-color: rgba(122,90,138,0.3); }
+
+  /* ── TOC BAR ── */
+  .toc-bar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1.2rem 3rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc-item { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 3px; background: white; transition: all 0.15s; }
+  .toc-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── CONTENT ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 0 2rem 6rem; }
+  .lesson-section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); background: var(--bg2); border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 3px; flex-shrink: 0; margin-top: 0.5rem; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 0.3rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; line-height: 1.05; color: var(--ink); }
+
+  /* ── PROSE ── */
+  .prose p { font-size: 1rem; line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin-bottom: 1.3rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .prose em { font-style: italic; color: var(--accent-gold); }
+  .prose h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); margin: 2rem 0 0.8rem; letter-spacing: -0.01em; }
+  .prose h4 { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); margin: 1.5rem 0 0.5rem; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-radius: 6px; padding: 1.4rem 1.6rem; margin: 1.8rem 0; border-left: 4px solid; }
+  .callout-why { background: var(--fiber-light); border-color: var(--accent); }
+  .callout-tip { background: var(--accent2-light); border-color: var(--accent2); }
+  .callout-warning { background: #fdf0f0; border-color: var(--warn); }
+  .callout-note { background: var(--bg2); border-color: var(--border-dark); }
+  .callout-gold { background: rgba(184,148,58,0.1); border-color: var(--accent-gold); }
+  .callout-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; }
+  .callout-why .callout-label { color: var(--accent); }
+  .callout-tip .callout-label { color: var(--accent2); }
+  .callout-warning .callout-label { color: var(--warn); }
+  .callout-note .callout-label { color: var(--ink-soft); }
+  .callout-gold .callout-label { color: var(--accent-gold); }
+  .callout p { font-size: 0.92rem; line-height: 1.7; margin: 0; }
+  .callout-why p { color: #3a1a08; }
+  .callout-tip p { color: #0a2a3a; }
+  .callout-warning p { color: #5a1010; }
+  .callout-note p { color: var(--ink-mid); }
+  .callout-gold p { color: #3a2a08; }
+
+  /* ── FIBER PROFILE CARDS ── */
+  .fiber-profile {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+    transition: box-shadow 0.2s;
+  }
+  .fiber-profile:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+  .fp-header {
+    padding: 1.4rem 1.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
+  }
+  .fp-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--ink); }
+  .fp-latin { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--ink-soft); margin-top: 0.2rem; font-style: italic; }
+  .fp-badge { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; }
+  .badge-wool { background: rgba(122,90,138,0.12); color: var(--wool); border: 1px solid rgba(122,90,138,0.25); }
+  .badge-silk { background: rgba(184,148,58,0.15); color: var(--silk); border: 1px solid rgba(200,160,80,0.3); }
+  .badge-luxury { background: rgba(138,90,58,0.12); color: var(--accent); border: 1px solid rgba(138,90,58,0.25); }
+  .fp-body { padding: 1.4rem 1.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .fp-section-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .fp-desc { font-size: 0.9rem; color: var(--ink-mid); font-weight: 300; line-height: 1.7; }
+  .fp-specs { list-style: none; padding: 0; }
+  .fp-spec { font-size: 0.82rem; color: var(--ink-mid); padding: 0.3rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; line-height: 1.5; }
+  .fp-spec:last-child { border-bottom: none; }
+  .spec-k { font-weight: 600; color: var(--ink); min-width: 80px; flex-shrink: 0; font-size: 0.78rem; }
+  .fp-footer { padding: 0.8rem 1.8rem; background: var(--bg2); border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--ink-soft); font-family: 'DM Mono', monospace; font-style: italic; }
+
+  /* ── MICRON SCALE ── */
+  .micron-scale {
+    background: var(--ink);
+    border-radius: 8px;
+    padding: 1.8rem 2rem;
+    margin: 1.8rem 0;
+  }
+  .ms-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #5a5040; margin-bottom: 1.5rem; }
+  .ms-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
+  .ms-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #c8c0b0; min-width: 120px; flex-shrink: 0; }
+  .ms-bar-wrap { flex: 1; background: #2a2420; border-radius: 2px; height: 10px; overflow: hidden; }
+  .ms-bar { height: 100%; border-radius: 2px; transition: width 0.3s; }
+  .ms-val { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: #8a7a68; min-width: 60px; text-align: right; }
+
+  /* ── COMPARISON TABLE ── */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 1.5rem 0; }
+  .ref-table th { text-align: left; padding: 0.65rem 1rem; background: var(--bg2); font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--border-dark); }
+  .ref-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-mid); vertical-align: top; font-weight: 300; line-height: 1.55; }
+  .ref-table tr:hover td { background: var(--fiber-light); }
+  .ref-table td:first-child { font-weight: 600; color: var(--accent-gold); font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+
+  /* ── BURN TEST GRID ── */
+  .burn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .burn-card { background: var(--ink); border-radius: 6px; padding: 1.2rem; transition: transform 0.2s; }
+  .burn-card:hover { transform: translateY(-2px); }
+  .burn-fiber { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--accent-gold); margin-bottom: 0.4rem; }
+  .burn-row { font-size: 0.75rem; color: #8a7a68; font-weight: 300; padding: 0.2rem 0; border-bottom: 1px solid #2a2420; line-height: 1.5; }
+  .burn-row:last-child { border-bottom: none; }
+  .burn-row strong { color: #c8c0b0; font-weight: 500; }
+
+  /* ── STYLED LIST ── */
+  .styled-list { list-style: none; margin: 1rem 0 1.3rem; padding: 0; }
+  .styled-list li { display: flex; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .styled-list li:last-child { border-bottom: none; }
+  .list-marker { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--accent-gold); background: var(--fiber-light); padding: 0.1rem 0.35rem; border-radius: 2px; flex-shrink: 0; margin-top: 0.15rem; font-weight: 500; }
+
+  /* ── CONCEPT GRID ── */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.8rem 0; }
+  .concept-card { background: white; padding: 1.3rem; transition: background 0.15s; }
+  .concept-card:hover { background: var(--fiber-light); }
+  .concept-term { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--accent-gold); margin-bottom: 0.15rem; }
+  .concept-sub { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .concept-def { font-size: 0.83rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+  .concept-example { margin-top: 0.5rem; font-size: 0.75rem; font-style: italic; color: var(--ink-soft); border-top: 1px solid var(--border); padding-top: 0.4rem; }
+
+  /* ── PRACTICE BOX ── */
+  .practice-box { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 2rem 2.5rem; margin: 1.8rem 0; }
+  .practice-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 0.6rem; }
+  .practice-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 1rem; line-height: 1.1; }
+  .practice-box p { color: #8a7a68; font-weight: 300; font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.8rem; }
+  .practice-steps { list-style: none; padding: 0; margin: 1.2rem 0; }
+  .practice-steps li { display: flex; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #2a2420; font-size: 0.88rem; color: #a09080; font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .practice-steps li:last-child { border-bottom: none; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent-gold); flex-shrink: 0; padding-top: 0.1rem; min-width: 24px; }
+
+  /* ── PRO TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .tip-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-top: 3px solid var(--accent-gold); transition: all 0.2s; }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .tip-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .tip-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── TAKEAWAYS ── */
+  .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .takeaway-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-left: 4px solid var(--accent-gold); }
+  .takeaway-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--border-dark); line-height: 1; margin-bottom: 0.3rem; }
+  .takeaway-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .takeaway-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── RESOURCES ── */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.8rem; }
+  .resource-group { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rg-head { background: var(--bg2); padding: 0.8rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .resource-item { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: var(--bg); }
+  .ri-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.12rem; color: var(--ink); }
+  .ri-author { font-size: 0.73rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.25rem; }
+  .ri-desc { font-size: 0.78rem; color: var(--ink-mid); font-weight: 300; line-height: 1.55; }
+  .ri-why { margin-top: 0.4rem; font-size: 0.73rem; font-family: 'DM Mono', monospace; color: var(--accent-gold); background: var(--fiber-light); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: var(--fiber-light); border: 1px solid rgba(184,148,58,0.2); border-radius: 8px; padding: 2rem 2.5rem; margin: 2rem 0; }
+  .summary-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--accent-gold); margin-bottom: 1rem; }
+  .summary-box p { font-size: 0.93rem; color: #3a2a08; font-weight: 300; line-height: 1.75; margin-bottom: 0.7rem; }
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ── NEXT CARD ── */
+  .next-card { background: var(--ink); border-radius: 8px; padding: 2.5rem; margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+  .next-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #5a5040; margin-bottom: 0.5rem; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 0.8rem; line-height: 1.1; }
+  .next-prereqs { list-style: none; padding: 0; }
+  .next-prereqs li { font-size: 0.85rem; color: #8a7a68; font-weight: 300; padding: 0.3rem 0; display: flex; gap: 0.5rem; border-bottom: 1px solid #1a1814; }
+  .next-prereqs li:last-child { border-bottom: none; }
+  .prereq-check { color: var(--accent-gold); }
+  .next-badge { background: rgba(184,148,58,0.15); border: 1px solid rgba(184,148,58,0.25); border-radius: 6px; padding: 1rem 1.5rem; text-align: center; flex-shrink: 0; }
+  .nb-code { font-family: 'DM Mono', monospace; font-size: 1.5rem; color: var(--accent-gold); font-weight: 500; display: block; margin-bottom: 0.3rem; }
+  .nb-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #5a5040; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .toc-bar, .content { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .fp-body { grid-template-columns: 1fr; }
+    .next-card { grid-template-columns: 1fr; }
+    .burn-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-course">Textile Mastery</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Track I — Craft</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Module C1</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-lesson">C1.L3</span>
+  <nav class="nav-links">
+    <a href="#big-picture" class="nav-link">Why it matters</a>
+    <a href="#concepts" class="nav-link">Concepts</a>
+    <a href="#deep-dive" class="nav-link">Deep dive</a>
+    <a href="#guide" class="nav-link">Full guide</a>
+    <a href="#synthesis" class="nav-link">Synthesis</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-meta">
+    <span class="lesson-badge">C1.L3</span>
+    <span class="module-badge">Module C1 — Foundations of Textile Science · Lesson 3 of 6</span>
+  </div>
+  <h1>Natural Fibers:<br><em>Animal-Based</em></h1>
+  <p class="hero-subtitle">Wool, silk, cashmere, alpaca, and mohair — their sourcing, grading systems, microscopic structure, performance properties, and why protein fibers occupy the premium end of the natural fiber market.</p>
+  <div class="hero-tags">
+    <span class="hero-tag tag-theory">Theory</span>
+    <span class="hero-tag tag-technical">Technical</span>
+    <span class="hero-tag tag-premium">Premium fibers</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <a href="#big-picture" class="toc-item">01 · Why it matters</a>
+  <a href="#lesson" class="toc-item">02 · Overview</a>
+  <a href="#concepts" class="toc-item">03 · Key concepts</a>
+  <a href="#deep-dive" class="toc-item">04 · Deep dive</a>
+  <a href="#guide" class="toc-item">05 · Complete guide</a>
+  <a href="#practice" class="toc-item">06 · Practice</a>
+  <a href="#tips" class="toc-item">07 · Pro tips</a>
+  <a href="#synthesis" class="toc-item">08 · Module synthesis</a>
+  <a href="#resources" class="toc-item">09 · Resources</a>
+  <a href="#next" class="toc-item">10 · What's next</a>
+</div>
+
+<div class="content">
+
+<!-- ══════════ 01 WHY IT MATTERS ══════════ -->
+<section class="lesson-section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-label">The Big Picture</div>
+      <h2 class="section-title">Why does this matter, and where does it fit?</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Animal-based fibers occupy a unique position in the textile world: they are simultaneously the oldest luxury materials in human history and, pound for pound, the most technically sophisticated natural fibers available today. A fine merino wool has thermal regulation properties that no synthetic has fully replicated. A strand of mulberry silk has a tensile strength comparable to steel at the same diameter. Cashmere from Inner Mongolia delivers warmth-to-weight ratios that modern chemistry has spent decades trying to match. These are not marketing claims — they are measurable physical properties rooted in the molecular structure of protein.</p>
+    <p>In the context of your curriculum, C1.L3 completes the natural fiber picture that C1.L2 began. Having studied cellulosic plant fibers, you now encounter their structural opposite: <strong>protein fibers</strong>. The contrast is deliberate and instructive. Where cellulose is a long-chain sugar polymer, keratin (the protein in wool and hair fibers) is a coiled, spring-like molecular structure. Where silk's protein (fibroin) is a flat, pleated chain that produces luster and smoothness. These structural differences explain everything — why wool stretches and recovers while linen does not, why silk shines while cotton absorbs light, why animal fibers felt under heat and moisture while plant fibers do not.</p>
+    <div class="callout callout-why">
+      <div class="callout-label">⬡ Why this lesson changes how you shop, design, and source</div>
+      <p>Most people in fashion know that cashmere is expensive and wool is warm. Very few can explain <em>why</em> — in terms of micron count, fiber structure, grading standards, and supply chain. A designer who can walk into a fabric showroom and articulate the difference between 18.5-micron merino and 22-micron merino, or explain why Mongolian cashmere commands more than Indian cashmere, is operating at a fundamentally different level than one who cannot. This lesson builds that competency.</p>
+    </div>
+    <p>Commercially, animal fibers dominate the premium and luxury end of the apparel market. Every major luxury house — from Loro Piana to Hermès to Brunello Cucinelli — builds its identity substantially around animal fibers. Understanding these materials is not optional for anyone who intends to work at or near the quality end of the industry. Even designers and producers working in the mid-market need this knowledge to understand what premium alternatives look like, why they cost what they cost, and how to communicate their value to customers.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 OVERVIEW ══════════ -->
+<section class="lesson-section" id="lesson">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-label">Lesson Overview</div>
+      <h2 class="section-title">What this lesson covers</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>This lesson examines five animal-based fibers — wool, silk, cashmere, alpaca, and mohair — with the depth required to make professional sourcing, design, and production decisions. We begin with the molecular structure they share (protein), then examine each fiber individually: its animal source, how it is harvested, how quality is measured, and how it performs in fabric and garment applications.</p>
+  </div>
+  <ul class="styled-list">
+    <li><span class="list-marker">01</span> Understand what "protein fiber" means at a molecular level and how the keratin and fibroin structures differ from cellulose</li>
+    <li><span class="list-marker">02</span> Know the source animal, harvesting method, and key quality grades for wool, silk, cashmere, alpaca, and mohair</li>
+    <li><span class="list-marker">03</span> Read the micron scale and explain why fiber diameter is the single most important quality indicator for wool-family fibers</li>
+    <li><span class="list-marker">04</span> Explain why silk is uniquely lustrous and why it dyes with a brilliance no other natural fiber matches</li>
+    <li><span class="list-marker">05</span> Distinguish the burn test behavior of protein fibers from plant fibers — and explain the structural reason for the difference</li>
+    <li><span class="list-marker">06</span> Connect animal fiber properties to specific end-uses: which fiber belongs in a suit, a base layer, a luxury scarf, a performance knitwear garment</li>
+    <li><span class="list-marker">07</span> Navigate the ethical and sustainability questions around animal fibers — mulesing, responsible sourcing, and certification frameworks</li>
+  </ul>
+</section>
+
+<!-- ══════════ 03 KEY CONCEPTS ══════════ -->
+<section class="lesson-section" id="concepts">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-label">Core Vocabulary</div>
+      <h2 class="section-title">Key concepts & terms</h2>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-term">Keratin</div>
+      <div class="concept-sub">the structural protein of hair fibers</div>
+      <div class="concept-def">The protein polymer that makes up wool, cashmere, alpaca, mohair, and all hair-based fibers. Its coiled, spring-like alpha-helix molecular structure gives these fibers their natural crimp, elasticity, and resilience — the ability to return to shape after stretching.</div>
+      <div class="concept-example">Ex: The reason a wool garment bounces back from compression while a linen one stays wrinkled.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Fibroin</div>
+      <div class="concept-sub">the structural protein of silk</div>
+      <div class="concept-def">The protein that forms the actual silk thread produced by the silkworm. Unlike keratin's coiled structure, fibroin is a flat, pleated "beta-sheet" structure — which is why silk is smooth, lustrous, and strong but lacks elasticity. It reflects light rather than diffusing it.</div>
+      <div class="concept-example">Ex: The reason silk gleams while wool has a softer, more diffused sheen.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Micron / µm</div>
+      <div class="concept-sub">fiber diameter measurement</div>
+      <div class="concept-def">One micron = one millionth of a meter. Fiber diameter measured in microns is the primary quality indicator for wool-family fibers. Finer (lower micron) = softer, more luxurious, more expensive. The human skin begins to feel prickling at roughly 22–25 microns — the key comfort threshold.</div>
+      <div class="concept-example">Ex: Ultrafine merino at 15µm feels like cashmere; standard wool at 28µm feels scratchy to sensitive skin.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Crimp</div>
+      <div class="concept-sub">natural waviness of wool fiber</div>
+      <div class="concept-def">The natural wave or curl in a wool fiber along its length. More crimp = finer fiber, better insulation (air trapped in the waves), and better spinning properties. Crimp frequency (waves per inch) is directly related to fiber fineness. Merino has very high crimp; coarse carpet wool has almost none.</div>
+      <div class="concept-example">Ex: Merino shows 30+ waves per inch; Rambouillet 20+; Lincoln longwool just 1–2.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Scales (cuticular)</div>
+      <div class="concept-sub">surface structure of wool fiber</div>
+      <div class="concept-def">Microscopic overlapping scales on the surface of wool and hair fibers, similar to roof shingles pointing toward the fiber tip. These scales are responsible for three important behaviors: felting (scales interlock under heat/moisture/agitation), the soft "grip" of wool in yarn, and the fiber's directional friction (smooth toward tip, rough toward root).</div>
+      <div class="concept-example">Ex: Machine-washing a wool sweater causes the scales to interlock irreversibly — felting and shrinking it.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Sericin</div>
+      <div class="concept-sub">the gum that binds the silk filament</div>
+      <div class="concept-def">A second protein produced by the silkworm that coats the fibroin filament and holds the cocoon together. Raw silk ("raw silk" or "grège") retains sericin and is stiff and dull. Degumming — boiling in soap solution — removes sericin, revealing the lustrous, supple fibroin beneath. Weight can drop 20–25% after degumming.</div>
+      <div class="concept-example">Ex: Raw silk before degumming vs. the smooth, lustrous silk you buy at a fabric store.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Denier</div>
+      <div class="concept-sub">weight-based fineness measure for filaments</div>
+      <div class="concept-def">The standard fineness measure for silk and synthetic filament yarns. Defined as the weight in grams of 9,000 meters of yarn. Lower denier = finer, more transparent. Higher denier = heavier, more opaque. Chiffon is typically 10–20 denier; satin charmeuse 16–30 denier; habotai 5–8mm weight (momme, a parallel silk measure).</div>
+      <div class="concept-example">Ex: A 10-denier silk thread is barely visible to the naked eye; a 40-denier thread makes a dense satin.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Momme (mm)</div>
+      <div class="concept-sub">silk fabric weight measure</div>
+      <div class="concept-def">The standard weight measure for silk fabric specifically. Originally defined as the weight in pounds of a piece of silk 45" wide by 100 yards long. Higher momme = heavier, more opaque, more durable silk. Lighter-weight silks (6–8mm) are used for scarves and lingerie; medium-weight (12–19mm) for blouses and dresses; heavier (19–30mm+) for upholstery and structured garments.</div>
+      <div class="concept-example">Ex: A 6mm habotai is sheer and fragile; a 30mm duchess satin is substantial and structured.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Mulesing</div>
+      <div class="concept-sub">controversial animal welfare practice</div>
+      <div class="concept-def">A surgical procedure performed on Merino sheep in Australia to prevent flystrike (blowfly larva infestation in skin folds). Involves removing strips of skin around the breech area. Controversial because it is performed without anesthesia. Major brands have committed to sourcing mulesing-free wool; certifications like ZQ and RWS (Responsible Wool Standard) verify this.</div>
+      <div class="concept-example">Ex: A brand using ZQ-certified merino can verify mulesing-free sourcing to its customers.</div>
+    </div>
+  </div>
+
+  <div class="prose"><h4>Quick-reference comparison across animal fibers</h4></div>
+  <table class="ref-table">
+    <thead>
+      <tr><th>Fiber</th><th>Source</th><th>Typical micron</th><th>Key quality</th><th>Price tier</th><th>Primary end-use</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Merino wool</td><td>Merino sheep</td><td>15–24 µm</td><td>Softness, moisture mgmt</td><td>Mid–premium</td><td>Base layers, knitwear, suiting</td></tr>
+      <tr><td>Standard wool</td><td>Various sheep</td><td>25–40+ µm</td><td>Durability, structure</td><td>Commodity</td><td>Outerwear, carpets, blankets</td></tr>
+      <tr><td>Cashmere</td><td>Cashmere goat undercoat</td><td>14–19 µm</td><td>Softness, warmth-to-weight</td><td>Luxury</td><td>Knitwear, scarves, suiting</td></tr>
+      <tr><td>Alpaca</td><td>Alpaca fleece</td><td>18–30 µm</td><td>Warmth, hypoallergenic</td><td>Premium</td><td>Knitwear, outerwear</td></tr>
+      <tr><td>Mohair</td><td>Angora goat</td><td>24–40 µm (age-dep.)</td><td>Luster, durability</td><td>Premium</td><td>Boucle, luxury knitwear</td></tr>
+      <tr><td>Mulberry silk</td><td>Bombyx mori silkworm</td><td>~11 µm filament</td><td>Luster, strength, drape</td><td>Premium–luxury</td><td>Blouses, linings, lingerie, scarves</td></tr>
+    </tbody>
+  </table>
+
+  <div class="prose" style="margin-top:1.5rem;"><h4>The micron scale — visualizing fineness</h4></div>
+  <div class="micron-scale">
+    <div class="ms-title">// Fiber diameter in microns — finer ← → coarser</div>
+    <div class="ms-row"><span class="ms-label">Mulberry silk</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:12%; background:#c8a050;"></div></div><span class="ms-val">~11 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Ultrafine merino</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:17%; background:#b8943a;"></div></div><span class="ms-val">15–17 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Cashmere (fine)</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:18%; background:#8a5a3a;"></div></div><span class="ms-val">14–16 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Fine merino</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:22%; background:#b8943a;"></div></div><span class="ms-val">18–20 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Alpaca (Royal)</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:22%; background:#7a6a5a;"></div></div><span class="ms-val">~19 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Comfort threshold ←</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:25%; background:#5a5040; opacity:0.5;"></div></div><span class="ms-val" style="color:#c43a3a;">~22 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Merino (standard)</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:28%; background:#b8943a;"></div></div><span class="ms-val">23–24 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Kid mohair</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:30%; background:#7a5a8a;"></div></div><span class="ms-val">25–27 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Crossbred wool</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:50%; background:#5a4a3a;"></div></div><span class="ms-val">30–35 µm</span></div>
+    <div class="ms-row"><span class="ms-label">Carpet wool</span><div class="ms-bar-wrap"><div class="ms-bar" style="width:80%; background:#3a3028;"></div></div><span class="ms-val">35–45+ µm</span></div>
+  </div>
+</section>
+
+<!-- ══════════ 04 DEEP DIVE ══════════ -->
+<section class="lesson-section" id="deep-dive">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-label">Technical Deep Dive</div>
+      <h2 class="section-title">The five fibers — from animal to fabric</h2>
+    </div>
+  </div>
+
+  <!-- WOOL -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Wool</div>
+        <div class="fp-latin">Ovis aries — shorn annually from domestic sheep breeds</div>
+      </div>
+      <span class="fp-badge badge-wool">Keratin protein fiber</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Harvesting</div>
+        <p class="fp-desc">Wool is harvested by shearing sheep once or twice a year. The fleece comes off as a single sheet (the "clip"), which is then skirted (removing stained or low-quality edges), graded, and baled. Major producing countries are Australia (ultrafine merino), New Zealand (crossbred wools), South Africa, Argentina, and China. The finest merino comes from Australian and New Zealand flocks managed specifically for fiber quality.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Performance</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Structure:</span> Cortex of coiled keratin helices surrounded by overlapping cuticular scales</li>
+          <li class="fp-spec"><span class="spec-k">Crimp:</span> Natural waves create air pockets → exceptional insulation relative to weight</li>
+          <li class="fp-spec"><span class="spec-k">Moisture:</span> Absorbs up to 30% of its weight in water vapor without feeling wet — active moisture management</li>
+          <li class="fp-spec"><span class="spec-k">Elasticity:</span> Can stretch up to 30% and return to original length — the best recovery of any natural fiber</li>
+          <li class="fp-spec"><span class="spec-k">Fire:</span> Naturally flame-resistant — self-extinguishing, high ignition temperature</li>
+          <li class="fp-spec"><span class="spec-k">Weakness:</span> Felts irreversibly under heat/moisture/agitation; damaged by alkaline detergents; moths target protein fibers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-footer">Grading note: IWTO (International Wool Textile Organisation) sets global measurement standards. Wool is graded by mean fiber diameter (µm), staple length (mm), staple strength (N/ktex), and vegetable matter content.</div>
+  </div>
+
+  <!-- SILK -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Silk</div>
+        <div class="fp-latin">Bombyx mori — the mulberry silkworm (primary commercial source)</div>
+      </div>
+      <span class="fp-badge badge-silk">Fibroin protein · only natural filament</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Reeling</div>
+        <p class="fp-desc">Silk is produced by silkworm larvae as they spin their protective cocoon before metamorphosis. The larva extrudes two parallel fibroin filaments (each ~11 microns) bonded by sericin gum. A single cocoon contains 300–1,600 meters of continuous filament. Sericulture (silk farming) involves cultivating mulberry leaves to feed the larvae. After the cocoon is complete, it is heat-treated to kill the pupae (preventing the filament from breaking), then reeled — the filament end is found and unwound by softening in hot water. Multiple filaments are reeled together to create raw silk thread.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Performance</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Structure:</span> Flat beta-sheet fibroin filaments — triangular cross-section that refracts light like a prism</li>
+          <li class="fp-spec"><span class="spec-k">Luster:</span> Unmatched natural luster from light refraction off the triangular filament surface</li>
+          <li class="fp-spec"><span class="spec-k">Strength:</span> Tensile strength comparable to steel at same diameter — the strongest natural fiber</li>
+          <li class="fp-spec"><span class="spec-k">Dyeing:</span> Accepts both acid dyes (like wool) and reactive dyes (like cotton) — widest dye range of any natural fiber</li>
+          <li class="fp-spec"><span class="spec-k">Thermal:</span> Cool in summer, surprisingly warm in winter — natural temperature regulation</li>
+          <li class="fp-spec"><span class="spec-k">Weakness:</span> Weakened by sunlight (UV degradation); loses strength when wet; damaged by alkaline detergents; expensive</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-footer">Silk grades: Mulberry silk (tightest, most uniform filament — the gold standard). Tussah/wild silk (coarser, naturally tan, from uncultivated silkworms). Dupioni (two cocoons reeled together — irregular, textured). Noil (short fiber waste from combing — matte, rougher, much cheaper).</div>
+  </div>
+
+  <!-- CASHMERE -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Cashmere</div>
+        <div class="fp-latin">Capra hircus — undercoat of the Cashmere (Kashmir) goat</div>
+      </div>
+      <span class="fp-badge badge-luxury">Luxury protein fiber</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Harvesting</div>
+        <p class="fp-desc">Cashmere comes from the fine, downy undercoat that Cashmere goats develop as insulation against the extreme cold of their high-altitude habitats in Mongolia, China, Iran, and Afghanistan. In spring, the goat naturally sheds this undercoat. It is harvested by combing (preferred — preserves fiber length) or shearing (faster but mixes coarse outer guard hair with fine fiber). The raw cashmere must be dehaired — the coarse guard hair (25+ µm) mechanically separated from the fine fiber (14–19 µm). Only the fine fiber is "cashmere." A single goat produces only 150–200 grams of usable cashmere per year, which explains the price.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Performance</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Fineness:</span> 14–19 µm (finest grades 14–15.5 µm) — softer than standard merino</li>
+          <li class="fp-spec"><span class="spec-k">Warmth:</span> ~8x warmer than sheep wool at equivalent weight — exceptional warmth-to-weight ratio</li>
+          <li class="fp-spec"><span class="spec-k">Scales:</span> Fewer and smaller scales than sheep wool → less felting risk but also less grip in yarn → pilling tendency</li>
+          <li class="fp-spec"><span class="spec-k">Origin:</span> Mongolian cashmere (longer fiber, cooler climate → better quality) vs. Chinese cashmere (higher volume, more variable)</li>
+          <li class="fp-spec"><span class="spec-k">Weakness:</span> Pills with wear (especially lower-ply yarns); weakens with repeated washing; genuine cashmere is increasingly adulterated with finer wool</li>
+          <li class="fp-spec"><span class="spec-k">Sustainability:</span> Overgrazing by cashmere goats is a significant factor in Mongolian grassland desertification</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-footer">Grading: Cashmere is graded by mean fiber diameter, fiber length (min. 34mm for spinning), and purity (% of coarse guard hair). The CCMI (Cashmere & Camel Hair Manufacturers Institute) maintains international standards.</div>
+  </div>
+
+  <!-- ALPACA -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Alpaca</div>
+        <div class="fp-latin">Vicugna pacos — two breeds: Huacaya (fluffy) and Suri (silky)</div>
+      </div>
+      <span class="fp-badge badge-luxury">Premium protein fiber</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Harvesting</div>
+        <p class="fp-desc">Alpacas are native to the Andes of Peru, Bolivia, and Chile, where they live at 3,500–5,000 meters altitude. They are shorn annually in spring. Peru produces approximately 80% of the world's alpaca fiber. Two breeds produce distinctly different fiber: Huacaya (most common — fluffy, crimped fiber, looks like a stuffed animal) and Suri (rarer — long, silky, lustrous fiber that hangs in dreadlock-like locks, no crimp). Huacaya is used for general knitwear; Suri for luxury wovens and lustrous knits. Alpaca fiber is naturally hypoallergenic because it lacks lanolin, the wool wax that irritates some sensitive skin.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Performance</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Grades:</span> Royal Baby (under 19µm), Baby (20–22µm), Superfine (23–25µm), Fine (26–28µm), Medium (29–31µm)</li>
+          <li class="fp-spec"><span class="spec-k">Hypoallergenic:</span> No lanolin → suitable for wool-sensitive people; microscopically smooth surface scales</li>
+          <li class="fp-spec"><span class="spec-k">Warmth:</span> Hollow medulla in the fiber shaft traps air → warmer than wool at comparable diameter</li>
+          <li class="fp-spec"><span class="spec-k">Luster:</span> Suri alpaca has natural luster approaching silk; Huacaya is matte</li>
+          <li class="fp-spec"><span class="spec-k">Weakness:</span> Less crimp than wool → less elasticity; can feel heavy; pilling occurs in lower grades</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-footer">Colour note: Alpaca comes in 22 natural colors — from white through fawn, brown, grey to black — reducing the need for dyeing and making it a naturally lower-impact luxury fiber option.</div>
+  </div>
+
+  <!-- MOHAIR -->
+  <div class="fiber-profile">
+    <div class="fp-header">
+      <div>
+        <div class="fp-name">Mohair</div>
+        <div class="fp-latin">Capra hircus aegagrus — Angora goat (not to be confused with Angora rabbit)</div>
+      </div>
+      <span class="fp-badge badge-luxury">Premium protein fiber</span>
+    </div>
+    <div class="fp-body">
+      <div>
+        <div class="fp-section-title">Origin & Harvesting</div>
+        <p class="fp-desc">Mohair comes from the Angora goat, originally from the Ankara region of Turkey. Today the major producers are South Africa (world's largest producer, ~50%), the United States (Texas), and Turkey. Angora goats are shorn twice a year (unlike most sheep). The youngest clip — <em>kid mohair</em> — is the finest and most valuable, ranging from 25–27 µm. As the goat ages, fiber coarsens: yearling mohair is 27–30 µm, adult 30–40 µm. Unlike cashmere, which is an undercoat, mohair is the main fleece of the Angora goat and requires no dehairing step.</p>
+      </div>
+      <div>
+        <div class="fp-section-title">Key Properties & Performance</div>
+        <ul class="fp-specs">
+          <li class="fp-spec"><span class="spec-k">Luster:</span> Highest natural luster of all wool-family fibers — smooth scales reflect light brilliantly</li>
+          <li class="fp-spec"><span class="spec-k">Durability:</span> More abrasion-resistant than sheep wool or cashmere — significant advantage in tailoring</li>
+          <li class="fp-spec"><span class="spec-k">Dye uptake:</span> Accepts dye brilliantly — colors are vivid and fade-resistant</li>
+          <li class="fp-spec"><span class="spec-k">Handle:</span> Kid mohair is soft enough for knitwear; adult mohair is used for the characteristic fuzzy/halo effect in boucle and loop yarns</li>
+          <li class="fp-spec"><span class="spec-k">Weakness:</span> Less crimp than merino → less inherent insulation; higher micron adult grades feel scratchy against sensitive skin</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fp-footer">The "halo" effect: Mohair's smooth, long fibers are commonly brushed after weaving or knitting to create the signature fuzzy surface seen in luxury knitwear. This halo is one of the most recognizable luxury fabric signatures in fashion.</div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>The burn test for animal fibers</h3>
+    <p>Protein fibers burn completely differently from plant fibers — and this difference is diagnostic and memorable. Because keratin and fibroin are protein polymers, they behave more like hair (because they are hair): they smolder rather than burn freely, they self-extinguish when the flame source is removed, they smell unmistakably like burning hair, and they leave a brittle, crushable black ash. There is no melting, no beading, and no plastic smell. This is the opposite of synthetics in every way, and clearly distinct from the clean paper-burn of plant fibers.</p>
+  </div>
+
+  <div class="burn-grid">
+    <div class="burn-card">
+      <div class="burn-fiber">Wool</div>
+      <div class="burn-row"><strong>Burns:</strong> Slowly, smolders</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning hair / sulfur</div>
+      <div class="burn-row"><strong>Ash:</strong> Brittle, black, crushable</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Silk</div>
+      <div class="burn-row"><strong>Burns:</strong> Slowly, curls from flame</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning hair / sweet</div>
+      <div class="burn-row"><strong>Ash:</strong> Brittle black bead or ash</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Cashmere</div>
+      <div class="burn-row"><strong>Burns:</strong> Like wool, slowly</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning hair</div>
+      <div class="burn-row"><strong>Ash:</strong> Brittle black ash</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Alpaca</div>
+      <div class="burn-row"><strong>Burns:</strong> Like wool</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning hair</div>
+      <div class="burn-row"><strong>Ash:</strong> Brittle black ash</div>
+    </div>
+    <div class="burn-card">
+      <div class="burn-fiber">Mohair</div>
+      <div class="burn-row"><strong>Burns:</strong> Slowly, curls</div>
+      <div class="burn-row"><strong>Self-extinguish:</strong> Yes</div>
+      <div class="burn-row"><strong>Smell:</strong> Burning hair</div>
+      <div class="burn-row"><strong>Ash:</strong> Brittle black ash</div>
+    </div>
+  </div>
+
+  <div class="callout callout-note">
+    <div class="callout-label">↳ Plant vs. animal vs. synthetic burn test — the three-way rule</div>
+    <p><strong>Plant (cellulosic):</strong> Burns freely, continues after flame removed, smells like paper/grass, soft gray ash. <strong>Animal (protein):</strong> Smolders, self-extinguishes, smells like burning hair, brittle black ash. <strong>Synthetic:</strong> Melts and/or burns, may self-extinguish, smells chemical/plastic, hard bead or no ash. These three categories cover the vast majority of what you will encounter in professional life.</p>
+  </div>
+</section>
+
+<!-- ══════════ 05 COMPLETE GUIDE ══════════ -->
+<section class="lesson-section" id="guide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div>
+      <div class="section-label">Complete Written Guide</div>
+      <h2 class="section-title">Natural Fibers: Animal-Based — A complete guide</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <h3>Introduction: The Luxury of Protein</h3>
+    <p>If plant fibers are the workhorses of the textile world — reliable, democratic, globally abundant — then animal fibers are its thoroughbreds: rarer, more demanding, more expensive, and in their finest forms, capable of performance and sensory qualities that no other material has matched. A cashmere sweater from a top Mongolian mill is not simply warm clothing. It is the product of a goat's winter survival instinct, refined over centuries of selective breeding, harvested by nomadic herders using the same combs their ancestors used, graded by diameter measurements precise to a fraction of a micron, and spun into a yarn that will outlast many of the synthetic alternatives that have tried to replace it.</p>
+    <p>Understanding animal fibers means understanding protein — the molecular class that underlies all of them. Where plant fibers are built from cellulose (a sugar polymer), animal fibers are built from proteins: keratin in wool, cashmere, alpaca, and mohair; fibroin in silk. These protein structures give animal fibers their defining characteristics, and understanding those structures explains behaviors that otherwise seem inexplicable — why wool felts, why silk shines, why cashmere pills, why a wool sweater can absorb sweat without smelling, and why silk feels cool in summer despite being a warm-weather fabric.</p>
+
+    <h3>I. The Protein Foundation — Keratin and Fibroin</h3>
+    <p>Keratin is the structural protein of all mammalian hair, including human hair and fingernails. In wool fibers, keratin molecules are organized in a coiled, spring-like structure called an alpha-helix. These helices bundle together, twist around each other, and are stabilized by disulfide bonds between sulfur-containing amino acids. The result is a fiber with extraordinary elasticity and resilience: it can be stretched, compressed, bent, and twisted, and it returns to its original configuration because of the spring-like molecular architecture underneath.</p>
+    <p>The outer surface of the wool fiber is covered with overlapping cuticular scales — microscopic structures that point toward the fiber tip, like the scales of a fish pointing toward its tail. These scales are responsible for wool's most notorious property: felting. When wool is exposed to heat, moisture, and mechanical agitation simultaneously (as in a hot washing machine), the scales open and interlock with neighboring fibers. This ratcheting motion, which is directional and irreversible, causes the fibers to migrate toward each other, entangling permanently into the dense, matted structure called felt. This is why wool must be washed gently in cool water — preventing scale engagement is the entire logic of wool care.</p>
+    <p>Silk's protein, fibroin, has a completely different molecular organization: a flat, pleated beta-sheet structure where the protein chains lie parallel in a regular, tight arrangement. This flat structure is why silk has no crimp, no elasticity, and no scales — it is smooth, continuous, and uniform. The cross-section of a silk filament is not round but triangular, and this triangular shape acts like a prism: when light hits the fiber, it refracts at multiple angles, producing the characteristic shimmering luster that no other natural fiber replicates. The second protein in silk — sericin — is the gum that bonds the two fibroin filaments together in the cocoon and must be removed (degummed) before the silk can be used. After degumming, silk loses roughly 20-25% of its weight, becoming visibly more lustrous, supple, and light.</p>
+
+    <h3>II. Wool — The Complete Fiber</h3>
+    <p>Of all the animal fibers, wool is simultaneously the most commercially significant, the most technically complex, and the most widely misunderstood. The word "wool" covers an enormous range of materials — from the ultrafine 14-micron merino used in performance base layers to the coarse 45-micron carpet wools used in industrial floor covering — and these extremes are as different as silk and burlap in terms of how they feel and perform. The unifying mistake is treating "wool" as a single material rather than a category.</p>
+    <p>The most important variable in wool is fiber diameter, measured in microns. The human skin contains mechanoreceptors that detect fiber ends pressing against it; when a fiber is fine enough (roughly below 22 microns), these ends bend before triggering the prickling sensation. Above 22–25 microns, the fibers are stiff enough to poke the skin, causing the irritation that many people associate with "wool" generally. This means that a person who considers themselves allergic to wool is almost always simply sensitive to coarser grades — and will typically find fine merino (18–20 µm) completely comfortable against their skin.</p>
+    <p>Beyond softness, wool's performance portfolio is genuinely exceptional. It absorbs up to 30% of its own weight in water vapor before feeling wet to the touch — a property called hygroscopic absorption — which makes it the most effective natural fiber for managing perspiration. It is naturally flame-resistant: its high ignition temperature and self-extinguishing behavior made it the historical material of choice for military uniforms, children's sleepwear, and aircraft interiors before synthetic alternatives were developed. It is the only natural fiber that improves in performance with light washing over time, as the scales partially align and the fabric softens. And in its finest grades — particularly the ultrafine merino below 17 microns produced in Australia and New Zealand — it competes directly with synthetic performance fabrics for athletic and outdoor use, with the additional advantage of odor resistance through the antimicrobial properties of the protein structure.</p>
+
+    <h3>III. Silk — The Engineering Marvel</h3>
+    <p>Silk is unique among natural fibers in three ways that no other material in this lesson replicates. First, it is the only natural filament fiber — continuous rather than staple, with no defined length limit. Second, its strength-to-weight ratio is extraordinary: a silk filament of the same diameter as a steel wire has comparable tensile strength, which is why silk was used for parachutes and surgical sutures before synthetics were developed. Third, its combination of luster, drape, and dye uptake is unmatched — silk accepts both acid dyes (normally used for protein fibers) and reactive dyes (normally used for cellulosic fibers), giving it the widest color range and deepest dye brilliance of any natural fiber.</p>
+    <p>Mulberry silk — produced by the domesticated Bombyx mori silkworm fed exclusively on mulberry leaves — is the gold standard. Its filaments are uniform, fine, and bright. Tussah silk, produced by wild silkworms feeding on oak and other leaves, is coarser, naturally tan or brown, and has a more irregular texture — valued for its rustic appearance and used in slubbed fabrics and ethnic weaves. Dupioni silk (also spelled dupion) is produced by two worms spinning a single cocoon together; the resulting thread is irregular and thick-and-thin, producing the distinctive crisp, textured fabric used in structured evening wear and bridal gowns. Silk noil — the short fiber waste from combing — produces a matte, slightly nubby fabric that is far more affordable and used in casual shirts and accessories.</p>
+
+    <h3>IV. The Luxury Trio — Cashmere, Alpaca, Mohair</h3>
+    <p>Cashmere, alpaca, and mohair occupy the upper tier of the commercial animal fiber market, each commanding premiums for different reasons and serving different aesthetic and performance purposes. Understanding them together, in contrast to each other, is more useful than studying them in isolation.</p>
+    <p><strong>Cashmere</strong> is defined by scarcity and softness. The cashmere goat produces a double coat: a coarse outer guard hair and a fine downy undercoat. Only the undercoat — averaging 14–19 microns — is cashmere. A single goat produces perhaps 150–200 grams of usable fiber per year, meaning a single sweater requires the annual yield of approximately three to four goats. This scarcity, combined with the required dehairing process and the high-altitude sourcing conditions, explains why genuine cashmere is expensive and why adulteration (mixing finer wool with cashmere) is a persistent industry problem. The cashmere pilling problem is real and structural: cashmere fibers have fewer and smaller scales than wool, meaning they grip neighboring fibers less — which produces softness but also means surface fibers migrate and form pills more readily, particularly in lower-ply yarns and lower-grade fiber.</p>
+    <p><strong>Alpaca</strong> is cashmere's closest competitor and in several respects its superior. It is naturally hypoallergenic — the absence of lanolin (the waxy secretion common to sheep wool) means it does not trigger the skin irritation that affects some wool-sensitive individuals. It has a hollow medulla — a hollow channel running through the center of the fiber shaft — that traps air and makes it warmer than wool at equivalent diameter. It comes in 22 natural colors, reducing the dyeing requirement and making it a lower-impact luxury option. And Suri alpaca, with its long, silky, lustrous fibers, produces woven fabrics of extraordinary drape and sheen. The Peruvian alpaca industry has invested significantly in fiber quality improvement over the past two decades, and the finest Royal Baby alpaca (under 19 microns) now competes directly with the finest cashmere on the global market.</p>
+    <p><strong>Mohair</strong> fills a different niche: luster and durability rather than softness. The Angora goat's fleece has smooth, long, lustrous fibers that accept dye brilliantly and resist abrasion better than any other wool-family fiber. Kid mohair (from the first or second shearing) is fine enough for knitwear and direct skin contact. Adult mohair is coarser and used primarily for the signature brushed "halo" effect in boucle, loop yarns, and luxury knitwear — the fuzzy, cloud-like surface that has been a recurring luxury fashion signature from 1960s Paris couture to contemporary streetwear. The combination of luster and structure makes mohair a fabric designer's fiber as much as a performance fiber.</p>
+
+    <h3>V. Ethics, Welfare, and Certification</h3>
+    <p>Animal fiber production involves animals, and any serious professional in the textile industry must be able to navigate the ethical dimension of this without either dismissing it or oversimplifying it. The major welfare concerns center on mulesing in Australian merino production, shearing practices for angora rabbits (distinct from mohair Angora goats), and the environmental impact of cashmere goat grazing on Mongolian grasslands.</p>
+    <p>The industry response has been the development of several certification frameworks. The <strong>Responsible Wool Standard (RWS)</strong>, administered by Textile Exchange, certifies that wool has been sourced from farms with progressive practices covering animal welfare (including mulesing-free requirements) and land management. The <strong>ZQ Merino</strong> program is a premium certification specifically for New Zealand and Australian merino producers, with rigorous welfare standards. The <strong>Responsible Alpaca Standard (RAS)</strong> covers alpaca sourcing. These certifications are increasingly demanded by major brands and are becoming table-stakes for premium market positioning.</p>
+
+    <h3>Summary</h3>
+    <div class="summary-box">
+      <h3>Key takeaways from C1.L3</h3>
+      <p>Animal fibers are <strong>protein-based</strong> — built from keratin (wool-family fibers) or fibroin (silk). This protein structure gives them fundamentally different properties from cellulosic plant fibers: natural elasticity and crimp (wool), extraordinary luster and strength (silk), warmth-to-weight superiority (cashmere), hypoallergenic properties (alpaca), and brilliant dye uptake (mohair).</p>
+      <p>Fiber <strong>diameter in microns</strong> is the master quality metric for wool-family fibers. Below ~22 microns, fibers are generally comfortable against skin; above this threshold, prickling occurs. The finest grades — ultrafine merino (15–17µm), cashmere (14–16µm), baby alpaca (19–22µm) — sit well below this threshold and command luxury prices accordingly.</p>
+      <p>The <strong>burn test</strong> for protein fibers is distinctly different from plant fibers: smolders rather than burns freely, self-extinguishes, smells like burning hair, leaves brittle black ash. This three-way distinction (plant vs. protein vs. synthetic) is one of the most practically useful tools in the industry. The <strong>ethical dimension</strong> of animal fiber sourcing — mulesing, responsible farming, environmental impact — is increasingly a professional competency, not a peripheral concern.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 06 PRACTICE ══════════ -->
+<section class="lesson-section" id="practice">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div>
+      <div class="section-label">Hands-On Exercise</div>
+      <h2 class="section-title">The protein fiber sensory audit</h2>
+    </div>
+  </div>
+  <div class="practice-box">
+    <div class="practice-eyebrow">// Practical Exercise · C1.L3</div>
+    <h3>Touch, Compare, Test & Decode Labels</h3>
+    <p>This exercise builds the sensory vocabulary to identify and evaluate animal fibers — critical for anyone working in design, sourcing, or production. You need access to at least two animal fiber garments or fabric samples. A wool sweater and a silk item are the easiest starting point; cashmere or alpaca if you can find them.</p>
+    <ol class="practice-steps">
+      <li><span class="step-num">01</span><strong> Label check.</strong> Find every animal fiber item in your wardrobe. Read the label. Note the fiber content percentage and the country of origin. Look specifically for: "merino" (does it state the micron count?), "cashmere" (what country?), "silk" (does it specify mulberry vs. tussah?). The absence of this detail on luxury items is itself informative.</li>
+      <li><span class="step-num">02</span><strong> The elasticity test.</strong> Take a wool knit item. Stretch it gently and release. Now do the same with a cotton knit. Feel the difference in recovery. The wool will spring back faster and more completely — this is the alpha-helix keratin structure in action. Do the same with a silk item: it stretches and returns, but with less spring and more tendency to stay stretched.</li>
+      <li><span class="step-num">03</span><strong> The warmth paradox test.</strong> Hold a piece of silk against your cheek. It will feel cool despite being a warm material — this is its high thermal conductivity removing heat from your skin surface rapidly. Now hold a piece of wool against the same spot. It will feel immediately warmer. This is the thermal trapping difference between a smooth filament and a crimped, scaled fiber with air-trapping structure.</li>
+      <li><span class="step-num">04</span><strong> The wrinkle comparison.</strong> Crumple a wool knit and a silk woven item each for 10 seconds. Release. Wool will recover almost immediately — the crimp and elasticity spring the structure back. Silk will show wrinkles that recover more slowly. This behavioral difference maps directly to fabric selection in garment design.</li>
+      <li><span class="step-num">05</span><strong> Burn test (safely — outdoors or near a sink).</strong> Pull a few threads from an inconspicuous seam of a wool item and a silk item. Burn each briefly. Both should: smolder slowly, self-extinguish when the flame is removed, smell unmistakably like burning hair, and leave a brittle black ash. If anything melts or smells synthetic, the garment contains synthetic fiber regardless of what the label claims.</li>
+      <li><span class="step-num">06</span><strong> The pilling prediction.</strong> Examine the surface of any cashmere or alpaca item you own under a bright light, close up. Do you see small fiber balls beginning to form? These are pills — the result of low-scale-count fibers migrating to the surface. A cashmere item that pills heavily within the first few wearings suggests lower-quality fiber or a low-ply yarn. Write a note describing what you observe and what it tells you about the item's quality.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════ 07 PRO TIPS ══════════ -->
+<section class="lesson-section" id="tips">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div>
+      <div class="section-label">From the Industry</div>
+      <h2 class="section-title">Pro tips & common mistakes</h2>
+    </div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">💧</div>
+      <div class="tip-title">Never use alkaline detergent on protein fibers</div>
+      <div class="tip-text">The disulfide bonds in keratin (and the peptide bonds in fibroin) are broken by high pH. Using regular laundry detergent (typically alkaline) on wool or silk will damage the fiber structure irreversibly, causing felting, weakening, and dullness. Always specify pH-neutral or protein-safe detergent in care instructions — this detail saves customer relationships.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔍</div>
+      <div class="tip-title">Cashmere adulteration is widespread</div>
+      <div class="tip-text">Mixing fine merino wool with cashmere (or labeling merino as cashmere) is common in mass-market retail. The burn test cannot distinguish them — both are keratin. The only definitive test is fiber diameter analysis under a microscope. If cashmere is priced comparably to standard knitwear, it is almost certainly adulterated. Genuine high-grade cashmere has a cost floor that is very difficult to beat legitimately.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🐛</div>
+      <div class="tip-title">Moths target protein, not plant fibers</div>
+      <div class="tip-text">Clothes moth larvae (Tineola bisselliella) specifically target keratin — they eat wool, cashmere, silk, alpaca, and mohair. They do not touch cotton, linen, or synthetic fibers. This is relevant for storage advice (cedar, lavender, or sealed bags for protein-fiber garments) and for understanding why a customer's cotton wardrobe survives while their wool blazer does not.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">☀️</div>
+      <div class="tip-title">Silk is damaged by sunlight and sweat</div>
+      <div class="tip-text">UV radiation breaks the peptide bonds in fibroin, weakening and yellowing the fiber progressively. Prolonged exposure to perspiration (which is acidic) has a similar degrading effect. These are care warnings that should accompany every silk garment — and they explain why vintage silk items often show localized damage around armhole seams and collar areas first.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🧵</div>
+      <div class="tip-title">Ply count matters in cashmere and wool knitwear</div>
+      <div class="tip-text">A 2-ply cashmere yarn uses two single strands twisted together. A 4-ply uses four. Higher ply count generally means greater durability, less pilling, and better stitch definition — and higher cost. A 1-ply cashmere jumper will pill significantly faster than a 2-ply equivalent from the same fiber quality. This is a key detail to communicate when selling or specifying knitwear.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌍</div>
+      <div class="tip-title">Origin and breed specificity signal quality</div>
+      <div class="tip-text">Generic "merino" on a label is less informative than "Superfine Merino, 18.5 µm, ZQ Certified, New Zealand." Generic "cashmere" tells you far less than "Grade A Mongolian cashmere, 15.5 µm." The precision of the specification signals the supplier's confidence in their product. When sourcing, always push for micron count, origin country, and any relevant certifications — vague answers are a reliable signal of lower quality.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 MODULE SYNTHESIS ══════════ -->
+<section class="lesson-section" id="synthesis">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div>
+      <div class="section-label">Module C1 — Synthesis</div>
+      <h2 class="section-title">Top takeaways, how lessons connect & what this unlocks</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>You are now three lessons into Module C1. With plant fibers (C1.L2) and animal fibers (C1.L3) both complete, you have covered the entire natural fiber landscape. The synthesis below reflects the module arc from C1.L1 through C1.L6 — return after completing all six lessons to use this as a full consolidation reference.</p>
+  </div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="takeaway-num">01</div>
+      <div class="takeaway-title">Molecule determines behavior — always</div>
+      <div class="takeaway-text">Cellulose (plant) vs. keratin (wool family) vs. fibroin (silk) vs. synthetic polymer — the molecular class of a fiber determines its burn behavior, its response to dye, its care requirements, its feel, and its end-use ceiling. This is the master framework that organizes everything else in fiber science. Commit it deeply.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">02</div>
+      <div class="takeaway-title">Micron count is the luxury language of protein fibers</div>
+      <div class="takeaway-text">Whether you are sourcing merino, cashmere, or alpaca, the micron count is the non-negotiable specification. Without it, you cannot compare materials fairly, cannot justify a price difference, and cannot make a defensible quality claim. Always ask; suppliers who cannot answer are signaling something.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">03</div>
+      <div class="takeaway-title">The burn test is now complete — three families, three behaviors</div>
+      <div class="takeaway-text">Plant: burns freely, gray ash, paper smell. Animal: smolders, self-extinguishes, black ash, hair smell. Synthetic: melts, plastic smell, hard bead. This three-way test is the fastest quality and identification tool available without lab equipment and you now have the full picture.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">04</div>
+      <div class="takeaway-title">Every premium fiber has a structural reason for its premium</div>
+      <div class="takeaway-text">Cashmere costs what it does because of fiber scarcity (150g/goat/year), the dehairing process, and genuine physical properties (14–19µm softness, warmth-to-weight). Silk costs what it does because of sericulture labor, filament continuity, and unique optical properties. Understanding the structural basis of price makes you a credible professional — and a harder target for misrepresentation.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">05</div>
+      <div class="takeaway-title">Ethics is now a fiber specification, not an add-on</div>
+      <div class="takeaway-text">RWS, ZQ, RAS certification — these are increasingly required specifications in procurement, not voluntary differentiators. The professional who can speak to mulesing, overgrazing, and responsible sourcing frameworks is operating in the present-day industry. The one who cannot is increasingly out of step with major brand requirements.</div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>How C1.L3 connects to the rest of Module C1</h3>
+    <p>With <strong>C1.L1</strong> (the map), <strong>C1.L2</strong> (plant fibers), and <strong>C1.L3</strong> (animal fibers) complete, you have a fully populated natural fiber vocabulary. The contrast between cellulosic and protein fibers — burn behavior, elasticity, care requirements, dyeing chemistry — is one of the most productive comparisons in all of textile education. <strong>C1.L4</strong> (man-made fibers) will show you what happens when chemists set out to replicate and improve on the properties you've just studied: polyester attempts to replicate silk's drape without the cost; nylon tries to match wool's durability; lyocell tries to achieve the environmental profile that neither cotton nor linen fully delivers. <strong>C1.L5</strong> (fiber blends) then shows how these fiber families are combined — cotton/polyester to get washability with structure, wool/nylon for durability in socks, silk/cashmere for softness with luster. By <strong>C1.L6</strong> (yarn construction), everything you've learned about fibers feeds directly into understanding why different fibers must be spun differently and how yarn structure amplifies or suppresses the fiber's native properties.</p>
+  </div>
+
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ What completing C1.L2 + C1.L3 together unlocks</div>
+    <p>You now have the full natural fiber spectrum — plant and animal. This means Module C2 (Fabric Construction) becomes three-dimensional for you: when you study twill weaves, you will naturally ask "twill in cotton or twill in wool?" and know that the answer produces completely different fabrics with completely different end-uses. When you study jersey knit, you will know that a cotton jersey and a merino jersey are structurally similar but perform at entirely different levels. The fiber knowledge you have now is what transforms abstract fabric construction theory into actionable material knowledge.</p>
+  </div>
+</section>
+
+<!-- ══════════ 09 RESOURCES ══════════ -->
+<section class="lesson-section" id="resources">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div>
+      <div class="section-label">Go Deeper</div>
+      <h2 class="section-title">Books, videos & resources</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>These resources are curated specifically for C1.L3. The video searches in particular are essential — seeing the silkworm reeling process or a fiber diameter test performed on a microscope makes abstract concepts concrete in a way that reading alone cannot.</p>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-group">
+      <div class="rg-head">📚 Essential Books</div>
+      <div class="resource-item">
+        <div class="ri-title">The Golden Thread: How Fabric Changed History</div>
+        <div class="ri-author">Kassia St Clair (2018)</div>
+        <div class="ri-desc">A beautifully written cultural history of textiles, with particularly strong chapters on silk (the Silk Road, Chinese sericulture, Byzantine imperial silk) and wool (the English wool trade, Flemish weavers). Makes the history of these fibers as compelling as their science.</div>
+        <span class="ri-why">Best for: Historical and cultural depth on silk and wool</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Cashmere: The Origins of a Luxury Fibre</div>
+        <div class="ri-author">Roberta Trapani (2019)</div>
+        <div class="ri-desc">A detailed examination of the cashmere industry — sourcing, processing, grading, and the global supply chain from Mongolian herder to Italian mill. Rare in its technical specificity at the fiber level.</div>
+        <span class="ri-why">Best for: Cashmere quality, grading, and supply chain depth</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Textiles (12th Edition)</div>
+        <div class="ri-author">Sara Kadolph & Sara Marcketti</div>
+        <div class="ri-desc">Chapters 6–8 cover protein fibers with academic thoroughness — fiber morphology, molecular structure, microscopic identification, and quality measurement. The most technically rigorous reference for this lesson.</div>
+        <span class="ri-why">Best for: Technical depth on all protein fiber categories</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Fabric of Civilization</div>
+        <div class="ri-author">Virginia Postrel (2020)</div>
+        <div class="ri-desc">Chapters on silk and wool trace these fibers through economic history with narrative intelligence. Particularly valuable on silk's role in global trade and the economic logic of wool production across different eras.</div>
+        <span class="ri-why">Best for: Economic and historical context for silk and wool</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎥 YouTube — Search These Terms</div>
+      <div class="resource-item">
+        <div class="ri-title">Silk reeling — traditional Chinese sericulture</div>
+        <div class="ri-desc">Watching a silk filament being unreeled from a cocoon in hot water is one of the most clarifying demonstrations in textile education. The continuity of the filament, the thinness at 11 microns, and the reeling process all become viscerally real.</div>
+        <span class="ri-why">Search: "silk cocoon reeling traditional process China"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Merino wool shearing and grading — Australia</div>
+        <div class="ri-desc">The world's finest merino comes from Australian farms, and several producers have excellent video documentation of their shearing, skirting, and grading process. Look specifically for videos that show the fiber being tested for micron count.</div>
+        <span class="ri-why">Search: "merino wool shearing grading Australia ZQ"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Cashmere combing — Mongolia</div>
+        <div class="ri-desc">The traditional combing of cashmere goats in Mongolia — often done by nomadic herders in spring — is well documented. Seeing the fine white undercoat separated from the coarse outer guard hair by hand makes the dehairing concept concrete.</div>
+        <span class="ri-why">Search: "cashmere goat combing Mongolia traditional"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Wool felting demonstration</div>
+        <div class="ri-desc">A side-by-side demonstration of a wool sample felted in hot water vs. the same wool treated gently makes the scale mechanism unmistakable. Many textile educators post these demonstrations — search for microscope footage of wool scales if available.</div>
+        <span class="ri-why">Search: "wool felting process why wool shrinks scales microscope"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Loro Piana — luxury fiber sourcing documentaries</div>
+        <div class="ri-desc">Loro Piana (the Italian luxury house) produces excellent short films about their sourcing of vicuña, baby cashmere, and lotus silk. These are both technically informative and beautiful illustrations of what fiber quality looks like at the absolute luxury tier.</div>
+        <span class="ri-why">Search: "Loro Piana fiber sourcing documentary vicuña cashmere"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🌐 Free Online Resources</div>
+      <div class="resource-item">
+        <div class="ri-title">IWTO — International Wool Textile Organisation</div>
+        <div class="ri-author">iwto.org</div>
+        <div class="ri-desc">The authoritative source for wool fiber standards, grading specifications, and industry statistics. Free publications include technical guides on wool measurement (IWTO test methods) and sustainability reports.</div>
+        <span class="ri-why">Free · iwto.org/facts-figures</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Textile Exchange — Responsible Fiber Standards</div>
+        <div class="ri-author">textileexchange.org</div>
+        <div class="ri-desc">Full documentation for the Responsible Wool Standard (RWS) and Responsible Alpaca Standard (RAS) — including the standards documents themselves, certification requirements, and market data on adoption rates.</div>
+        <span class="ri-why">Free · textileexchange.org/standards</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Woolmark Company — Technical Resources</div>
+        <div class="ri-author">woolmark.com</div>
+        <div class="ri-desc">Extensive technical library on wool fiber properties, care, processing, and performance testing. Also includes an excellent interactive fiber diameter visualization tool and fabric performance guides.</div>
+        <span class="ri-why">Free · woolmark.com/trade-resources</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">CCMI — Cashmere & Camel Hair Manufacturers Institute</div>
+        <div class="ri-author">cashmere.org</div>
+        <div class="ri-desc">Industry standards and specifications for cashmere grading, testing methods, and quality certification. Useful for understanding how legitimate cashmere quality is measured and what the standards actually require.</div>
+        <span class="ri-why">Free · cashmere.org</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎙️ Documentaries & Film</div>
+      <div class="resource-item">
+        <div class="ri-title">Unravel (2012)</div>
+        <div class="ri-desc">A short documentary following Western used clothing to India, where women in Kutch unravel the garments for re-spinning. Beautiful and unexpected — shows the end-of-life reality of the textile supply chain and the value still held in protein and cellulosic fibers even after their first use.</div>
+        <span class="ri-why">Available on Vimeo</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Silk Road Ensemble — various documentaries</div>
+        <div class="ri-desc">Multiple BBC and NHK documentary segments on the historical Silk Road specifically examine Chinese sericulture, the jealously guarded secrets of silk production, and how the technology eventually spread west. Rich historical context for understanding silk's commercial importance.</div>
+        <span class="ri-why">Search: "Silk Road silk production history documentary"</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 10 WHAT'S NEXT ══════════ -->
+<section class="lesson-section" id="next" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div>
+      <div class="section-label">Before You Move On</div>
+      <h2 class="section-title">What to understand before C1.L4</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Lesson C1.L4 covers <strong>synthetic and man-made fibers</strong> — polyester, nylon, acrylic, viscose/rayon, and lyocell. These were invented specifically to replicate or improve upon the natural fibers you have now studied in depth. The lesson will make far more sense — and be far more memorable — if you approach it as an answer to the question: <em>"What would a chemist design if they were trying to replicate merino wool, or silk, or cotton, without the animal or the plant?"</em></p>
+  </div>
+  <div class="next-card">
+    <div>
+      <div class="next-eyebrow">// Prerequisites for</div>
+      <div class="next-title">C1.L4 — Synthetic & Man-Made Fibers</div>
+      <ul class="next-prereqs">
+        <li><span class="prereq-check">✓</span> You can explain what "protein fiber" means and how keratin (wool) differs structurally from fibroin (silk)</li>
+        <li><span class="prereq-check">✓</span> You understand the micron scale and can explain why fiber diameter is the primary quality measure for wool-family fibers</li>
+        <li><span class="prereq-check">✓</span> You can perform the burn test and correctly distinguish plant fiber results from protein fiber results from synthetic results</li>
+        <li><span class="prereq-check">✓</span> You know the source animal, harvesting method, and key performance properties of all five fibers in this lesson</li>
+        <li><span class="prereq-check">✓</span> You can explain why wool felts (the scale mechanism) and why cashmere pills (fewer, smaller scales)</li>
+        <li><span class="prereq-check">✓</span> You have completed the sensory audit exercise — particularly the elasticity comparison and burn test</li>
+      </ul>
+    </div>
+    <div class="next-badge">
+      <span class="nb-code">C1.L4</span>
+      <span class="nb-label">Next lesson</span>
+    </div>
+  </div>
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ The framing that will make C1.L4 click</div>
+    <p>Enter C1.L4 asking: "Which natural fiber is each synthetic trying to replace, and where does it succeed and where does it fail?" Polyester → silk (drape, quick-dry, cost) but lacks breathability and luster. Nylon → silk and wool (strength, abrasion resistance) but different thermal behavior. Acrylic → wool (warmth, softness, low cost) but no moisture management. This comparison framing turns C1.L4 from a list of chemicals into a story of competing material solutions — far more memorable and more useful.</p>
+  </div>
+</section>
+
+</div><!-- end .content -->
+
+<footer style="background:var(--ink); color:#5a5040; padding:2rem 3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-align:center; text-transform:uppercase;">
+  Textile Mastery · C1.L3 · Natural Fibers: Animal-Based · Track I — Craft
+</footer>
+
+</body>
+</html>

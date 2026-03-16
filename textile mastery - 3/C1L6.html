@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C1.L6 — Yarn Construction</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f6f1;
+    --bg2: #f1ebe1;
+    --ink: #1a1510;
+    --ink-mid: #433d30;
+    --ink-soft: #8a8070;
+    --yarn: #9a5a1a;
+    --yarn-light: #f5e8d5;
+    --twist: #2a5a9a;
+    --twist-light: #ddeef5;
+    --accent2: #4a8a5a;
+    --accent2-light: #e0f5e5;
+    --warn: #c43a3a;
+    --border: #e0d8c8;
+    --border-dark: #c8bc9a;
+    --gold: #9a8a3a;
+    --gold-light: #f5edd5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  .top-nav { background: var(--ink); padding: 0.7rem 2rem; display: flex; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
+  .nav-course { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #5a4a38; }
+  .nav-sep { color: #3a2a20; font-size: 0.6rem; }
+  .nav-lesson { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #d4924a; }
+  .nav-links { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-link { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5a4a38; text-decoration: none; padding: 0.25rem 0.6rem; border: 1px solid #2a2018; border-radius: 3px; transition: all 0.15s; }
+  .nav-link:hover { color: var(--bg); background: #2a2018; }
+
+  /* ── HERO ── */
+  .hero { background: var(--ink); color: var(--bg); padding: 5rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 30%, rgba(154,90,26,0.18) 0%, transparent 60%); pointer-events: none; }
+  .hero::after { content: 'SPIN · PLY · TWIST · COUNT'; position: absolute; right: -1rem; bottom: -1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 900; opacity: 0.04; white-space: nowrap; pointer-events: none; letter-spacing: 0.05em; }
+  .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .lesson-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; background: rgba(154,90,26,0.2); color: #d4924a; border: 1px solid rgba(154,90,26,0.35); padding: 0.3rem 0.8rem; border-radius: 3px; }
+  .module-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #5a4a38; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 1rem; }
+  .hero h1 em { font-style: italic; color: #d4924a; }
+  .hero-subtitle { font-size: 1rem; color: #7a6a58; font-weight: 300; max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .hero-tag { font-size: 0.68rem; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; border: 1px solid; }
+  .tag-yarn { background: rgba(154,90,26,0.12); color: #d4924a; border-color: rgba(154,90,26,0.3); }
+  .tag-tech { background: rgba(42,90,154,0.12); color: #6a9ad4; border-color: rgba(42,90,154,0.3); }
+  .tag-bridge { background: rgba(74,138,90,0.12); color: #6abf80; border-color: rgba(74,138,90,0.3); }
+
+  /* ── TOC BAR ── */
+  .toc-bar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1.2rem 3rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc-item { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 3px; background: white; transition: all 0.15s; }
+  .toc-item:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── CONTENT ── */
+  .content { max-width: 820px; margin: 0 auto; padding: 0 2rem 6rem; }
+  .lesson-section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); background: var(--bg2); border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 3px; flex-shrink: 0; margin-top: 0.5rem; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--yarn); margin-bottom: 0.3rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; line-height: 1.05; color: var(--ink); }
+
+  /* ── PROSE ── */
+  .prose p { font-size: 1rem; line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin-bottom: 1.3rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+  .prose em { font-style: italic; color: var(--yarn); }
+  .prose h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ink); margin: 2rem 0 0.8rem; }
+  .prose h4 { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--yarn); margin: 1.5rem 0 0.5rem; }
+
+  /* ── CALLOUTS ── */
+  .callout { border-radius: 6px; padding: 1.4rem 1.6rem; margin: 1.8rem 0; border-left: 4px solid; }
+  .callout-why { background: var(--yarn-light); border-color: var(--yarn); }
+  .callout-tip { background: var(--twist-light); border-color: var(--twist); }
+  .callout-note { background: var(--bg2); border-color: var(--border-dark); }
+  .callout-gold { background: var(--gold-light); border-color: var(--gold); }
+  .callout-green { background: var(--accent2-light); border-color: var(--accent2); }
+  .callout-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.5rem; }
+  .callout-why .callout-label { color: var(--yarn); }
+  .callout-tip .callout-label { color: var(--twist); }
+  .callout-note .callout-label { color: var(--ink-soft); }
+  .callout-gold .callout-label { color: var(--gold); }
+  .callout-green .callout-label { color: var(--accent2); }
+  .callout p { font-size: 0.92rem; line-height: 1.7; margin: 0; }
+  .callout-why p { color: #3a1a08; }
+  .callout-tip p { color: #0a1a3a; }
+  .callout-note p { color: var(--ink-mid); }
+  .callout-gold p { color: #2a2008; }
+  .callout-green p { color: #0a2a12; }
+
+  /* ── SPINNING DIAGRAM ── */
+  .spinning-chain { background: var(--ink); border-radius: 8px; padding: 2rem; margin: 1.8rem 0; }
+  .sc-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #5a4a38; margin-bottom: 1.5rem; }
+  .sc-step { display: flex; align-items: flex-start; gap: 1rem; padding: 0.9rem 1rem; border-radius: 4px; margin-bottom: 4px; }
+  .sc-fiber { background: rgba(154,90,26,0.2); }
+  .sc-yarn { background: rgba(42,90,154,0.2); }
+  .sc-plied { background: rgba(74,138,90,0.15); }
+  .sc-num { font-family: 'DM Mono', monospace; font-size: 0.65rem; min-width: 24px; flex-shrink: 0; padding-top: 0.1rem; }
+  .sc-fiber .sc-num { color: #d4924a; }
+  .sc-yarn .sc-num { color: #6a9ad4; }
+  .sc-plied .sc-num { color: #6abf80; }
+  .sc-name { font-family: 'DM Mono', monospace; font-size: 0.78rem; font-weight: 500; min-width: 140px; flex-shrink: 0; }
+  .sc-fiber .sc-name { color: #d4924a; }
+  .sc-yarn .sc-name { color: #6a9ad4; }
+  .sc-plied .sc-name { color: #6abf80; }
+  .sc-desc { font-size: 0.78rem; color: #8a7a68; font-weight: 300; line-height: 1.55; }
+  .sc-arrow { color: #2a2018; font-size: 0.7rem; padding-left: 1rem; margin-bottom: 2px; }
+
+  /* ── CONCEPT GRID ── */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.8rem 0; }
+  .concept-card { background: white; padding: 1.3rem; transition: background 0.15s; }
+  .concept-card:hover { background: var(--yarn-light); }
+  .concept-term { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--yarn); margin-bottom: 0.15rem; }
+  .concept-sub { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .concept-def { font-size: 0.83rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+  .concept-ex { margin-top: 0.5rem; font-size: 0.75rem; font-style: italic; color: var(--ink-soft); border-top: 1px solid var(--border); padding-top: 0.4rem; }
+
+  /* ── YARN TYPE CARDS ── */
+  .yarn-profile { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1.2rem 0; transition: box-shadow 0.2s; }
+  .yarn-profile:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+  .yp-header { padding: 1.2rem 1.8rem 0.8rem; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+  .yp-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--ink); }
+  .yp-badge { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; }
+  .badge-staple { background: rgba(154,90,26,0.1); color: var(--yarn); border: 1px solid rgba(154,90,26,0.2); }
+  .badge-filament { background: rgba(42,90,154,0.1); color: var(--twist); border: 1px solid rgba(42,90,154,0.2); }
+  .badge-specialty { background: rgba(74,138,90,0.1); color: var(--accent2); border: 1px solid rgba(74,138,90,0.2); }
+  .yp-body { padding: 1.2rem 1.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .yp-section-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 0.5rem; }
+  .yp-text { font-size: 0.88rem; color: var(--ink-mid); font-weight: 300; line-height: 1.65; }
+  .yp-specs { list-style: none; padding: 0; }
+  .yp-spec { font-size: 0.82rem; color: var(--ink-mid); padding: 0.25rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; line-height: 1.5; }
+  .yp-spec:last-child { border-bottom: none; }
+  .spec-k { font-weight: 600; color: var(--ink); min-width: 80px; flex-shrink: 0; font-size: 0.78rem; }
+  .yp-footer { padding: 0.7rem 1.8rem; background: var(--bg2); border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--ink-soft); font-family: 'DM Mono', monospace; font-style: italic; }
+
+  /* ── COUNT SYSTEM CARDS ── */
+  .count-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .count-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-left: 4px solid var(--yarn); }
+  .count-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--yarn); margin-bottom: 0.2rem; }
+  .count-abbr { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
+  .count-def { font-size: 0.82rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; margin-bottom: 0.5rem; }
+  .count-rule { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: white; background: var(--yarn); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; margin-bottom: 0.4rem; }
+  .count-ex { font-size: 0.75rem; color: var(--ink-soft); font-style: italic; }
+
+  /* ── PLY VISUAL ── */
+  .ply-visual { background: var(--ink); border-radius: 8px; padding: 2rem; margin: 1.8rem 0; }
+  .pv-title { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #5a4a38; margin-bottom: 1.5rem; }
+  .pv-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid #2a2018; }
+  .pv-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .pv-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #d4924a; min-width: 80px; flex-shrink: 0; }
+  .pv-strands { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .pv-strand { border-radius: 2px; }
+  .pv-text { font-size: 0.82rem; color: #8a7a68; font-weight: 300; line-height: 1.55; }
+
+  /* ── COMPARISON TABLE ── */
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 1.5rem 0; }
+  .ref-table th { text-align: left; padding: 0.65rem 1rem; background: var(--bg2); font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--border-dark); }
+  .ref-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-mid); vertical-align: top; font-weight: 300; line-height: 1.55; }
+  .ref-table tr:hover td { background: var(--yarn-light); }
+  .ref-table td:first-child { font-weight: 600; color: var(--yarn); font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+
+  /* ── STYLED LIST ── */
+  .styled-list { list-style: none; margin: 1rem 0 1.3rem; padding: 0; }
+  .styled-list li { display: flex; gap: 0.7rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .styled-list li:last-child { border-bottom: none; }
+  .list-marker { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--yarn); background: var(--yarn-light); padding: 0.1rem 0.35rem; border-radius: 2px; flex-shrink: 0; margin-top: 0.15rem; font-weight: 500; }
+
+  /* ── PRACTICE BOX ── */
+  .practice-box { background: var(--ink); color: var(--bg); border-radius: 8px; padding: 2rem 2.5rem; margin: 1.8rem 0; }
+  .practice-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #d4924a; margin-bottom: 0.6rem; }
+  .practice-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 1rem; line-height: 1.1; }
+  .practice-box p { color: #7a6a58; font-weight: 300; font-size: 0.92rem; line-height: 1.75; margin-bottom: 0.8rem; }
+  .practice-steps { list-style: none; padding: 0; margin: 1.2rem 0; }
+  .practice-steps li { display: flex; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #2a2018; font-size: 0.88rem; color: #9a8a78; font-weight: 300; line-height: 1.6; align-items: flex-start; }
+  .practice-steps li:last-child { border-bottom: none; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #d4924a; flex-shrink: 0; padding-top: 0.1rem; min-width: 24px; }
+
+  /* ── PRO TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .tip-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-top: 3px solid var(--yarn); transition: all 0.2s; }
+  .tip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .tip-card.twist-tip { border-top-color: var(--twist); }
+  .tip-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .tip-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .tip-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── MODULE COMPLETE BADGE ── */
+  .module-complete { background: var(--ink); border-radius: 8px; padding: 2rem; margin: 1.8rem 0; text-align: center; border: 1px solid #3a2a20; }
+  .mc-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .mc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: #d4924a; margin-bottom: 0.5rem; }
+  .mc-text { font-size: 0.88rem; color: #7a6a58; font-weight: 300; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+  /* ── TAKEAWAYS ── */
+  .takeaway-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .takeaway-card { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 1.2rem; border-left: 4px solid var(--yarn); }
+  .takeaway-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--border-dark); line-height: 1; margin-bottom: 0.3rem; }
+  .takeaway-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .takeaway-text { font-size: 0.81rem; color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+
+  /* ── RESOURCES ── */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.8rem; }
+  .resource-group { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .rg-head { background: var(--bg2); padding: 0.8rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .resource-item { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item:hover { background: var(--bg); }
+  .ri-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.12rem; color: var(--ink); }
+  .ri-author { font-size: 0.73rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.25rem; }
+  .ri-desc { font-size: 0.78rem; color: var(--ink-mid); font-weight: 300; line-height: 1.55; }
+  .ri-why { margin-top: 0.4rem; font-size: 0.73rem; font-family: 'DM Mono', monospace; color: var(--yarn); background: var(--yarn-light); padding: 0.2rem 0.5rem; border-radius: 3px; display: inline-block; }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: var(--yarn-light); border: 1px solid rgba(154,90,26,0.2); border-radius: 8px; padding: 2rem 2.5rem; margin: 2rem 0; }
+  .summary-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--yarn); margin-bottom: 1rem; }
+  .summary-box p { font-size: 0.93rem; color: #3a1a08; font-weight: 300; line-height: 1.75; margin-bottom: 0.7rem; }
+  .summary-box p:last-child { margin-bottom: 0; }
+
+  /* ── NEXT CARD ── */
+  .next-card { background: var(--ink); border-radius: 8px; padding: 2.5rem; margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+  .next-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #3a2a20; margin-bottom: 0.5rem; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--bg); margin-bottom: 0.8rem; line-height: 1.1; }
+  .next-prereqs { list-style: none; padding: 0; }
+  .next-prereqs li { font-size: 0.85rem; color: #7a6a58; font-weight: 300; padding: 0.3rem 0; display: flex; gap: 0.5rem; border-bottom: 1px solid #1a1510; }
+  .next-prereqs li:last-child { border-bottom: none; }
+  .prereq-check { color: #d4924a; }
+  .next-badge { background: rgba(154,90,26,0.15); border: 1px solid rgba(154,90,26,0.25); border-radius: 6px; padding: 1rem 1.5rem; text-align: center; flex-shrink: 0; }
+  .nb-code { font-family: 'DM Mono', monospace; font-size: 1.4rem; color: #d4924a; font-weight: 500; display: block; margin-bottom: 0.3rem; }
+  .nb-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #3a2a20; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .toc-bar, .content { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .yp-body { grid-template-columns: 1fr; }
+    .next-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <span class="nav-course">Textile Mastery</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Track I — Craft</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-course">Module C1</span>
+  <span class="nav-sep">›</span>
+  <span class="nav-lesson">C1.L6</span>
+  <nav class="nav-links">
+    <a href="#big-picture" class="nav-link">Why it matters</a>
+    <a href="#concepts" class="nav-link">Concepts</a>
+    <a href="#deep-dive" class="nav-link">Deep dive</a>
+    <a href="#guide" class="nav-link">Full guide</a>
+    <a href="#synthesis" class="nav-link">Synthesis</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-meta">
+    <span class="lesson-badge">C1.L6</span>
+    <span class="module-badge">Module C1 — Foundations of Textile Science · Lesson 6 of 6 · Final Lesson</span>
+  </div>
+  <h1>Yarn<br><em>Construction</em></h1>
+  <p class="hero-subtitle">Spinning methods, yarn counts, ply, twist direction — the bridge between fiber and fabric. How yarn structure determines handle, strength, appearance, and every behavior the fabric will have before a single thread is woven or knitted.</p>
+  <div class="hero-tags">
+    <span class="hero-tag tag-yarn">Yarn science</span>
+    <span class="hero-tag tag-tech">Technical</span>
+    <span class="hero-tag tag-bridge">Bridge to C2</span>
+  </div>
+</header>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <a href="#big-picture" class="toc-item">01 · Why it matters</a>
+  <a href="#lesson" class="toc-item">02 · Overview</a>
+  <a href="#concepts" class="toc-item">03 · Key concepts</a>
+  <a href="#deep-dive" class="toc-item">04 · Deep dive</a>
+  <a href="#guide" class="toc-item">05 · Complete guide</a>
+  <a href="#practice" class="toc-item">06 · Practice</a>
+  <a href="#tips" class="toc-item">07 · Pro tips</a>
+  <a href="#synthesis" class="toc-item">08 · Module synthesis</a>
+  <a href="#resources" class="toc-item">09 · Resources</a>
+  <a href="#next" class="toc-item">10 · What's next</a>
+</div>
+
+<div class="content">
+
+<!-- ══════════ 01 WHY IT MATTERS ══════════ -->
+<section class="lesson-section" id="big-picture">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-label">The Big Picture</div>
+      <h2 class="section-title">Why does this matter, and where does it fit?</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>You have spent five lessons learning about fibers. You know what they are made of, how they are grown or manufactured, what their properties are, and how they can be combined. But a fiber is not a fabric. Between the raw fiber and the finished textile sits a step that most people in fashion never think about — and it shapes everything that happens afterward. That step is <strong>yarn construction</strong>.</p>
+    <p>The same cotton fiber can be spun into a fine, smooth yarn for a luxury poplin shirt or a thick, irregular yarn for a rustic slub-textured fabric. The same merino wool can become a tightly twisted crepe yarn that makes a structured, drapey suiting fabric, or a loosely spun woolen yarn that becomes a soft, airy brushed flannel. The fiber determines the potential range. The yarn construction chooses where within that range the fabric will land.</p>
+    <div class="callout callout-why">
+      <div class="callout-label">⬡ The bridge lesson</div>
+      <p>C1.L6 is the bridge between the fiber world (C1.L1–C1.L5) and the fabric construction world (Module C2). Every fabric structure you will study in C2 — plain weave, twill, jersey knit — is built from yarn. The properties of that yarn determine the weight, hand, strength, pilling behavior, dyeing character, and aesthetic of the finished fabric. You cannot fully understand fabric construction without understanding the intermediate layer of yarn construction that makes it possible.</p>
+    </div>
+    <p>Commercially, yarn specifications appear in every mill order, every spec sheet, and every technical document your production team will handle. Yarn count, ply, twist direction, and spinning method are not abstract concepts — they are the numbered specifications that determine what arrives in your cutting room and what price you pay for it. A designer who can read and write yarn specifications fluently has a direct channel of communication with mills and suppliers that most designers in the industry cannot access. That fluency begins here.</p>
+  </div>
+</section>
+
+<!-- ══════════ 02 OVERVIEW ══════════ -->
+<section class="lesson-section" id="lesson">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-label">Lesson Overview</div>
+      <h2 class="section-title">What this lesson covers</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>This lesson moves through the yarn construction system from the ground up: how fiber becomes yarn (spinning methods), how much yarn is twisted (twist level and direction), how yarns are combined (ply), how yarn thickness is measured and communicated (yarn count systems), and how all of these variables combine to determine the properties of the finished fabric.</p>
+  </div>
+  <ul class="styled-list">
+    <li><span class="list-marker">01</span> Understand the full fiber-to-yarn journey: opening, carding, drawing, roving, spinning</li>
+    <li><span class="list-marker">02</span> Distinguish the four major spinning systems (ring, open-end, air-jet, worsted/woolen) and explain why different fibers require different spinning approaches</li>
+    <li><span class="list-marker">03</span> Explain twist direction (S and Z), twist level, and how each affects yarn character and fabric behavior</li>
+    <li><span class="list-marker">04</span> Define ply, understand single vs. plied yarn, and explain why higher ply counts improve quality in luxury knitwear</li>
+    <li><span class="list-marker">05</span> Read the three major yarn count systems — Ne (cotton count), Nm (metric count), and Tex/Denier — and convert between them</li>
+    <li><span class="list-marker">06</span> Identify specialty yarns (slub, boucle, chenille, textured filament) by their production method and visual character</li>
+    <li><span class="list-marker">07</span> Connect yarn structure decisions directly to fabric outcomes: how twist level affects drape, how ply affects pilling, how count affects weight and handle</li>
+  </ul>
+</section>
+
+<!-- ══════════ 03 KEY CONCEPTS ══════════ -->
+<section class="lesson-section" id="concepts">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-label">Core Vocabulary</div>
+      <h2 class="section-title">Key concepts & terms</h2>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-term">Spinning</div>
+      <div class="concept-sub">drafting + twisting fibers into continuous yarn</div>
+      <div class="concept-def">The process of transforming loose, short fibers into a continuous strand strong enough to weave or knit. Involves two simultaneous actions: drafting (drawing the fiber bundle thinner) and twisting (inserting rotation that interlocks fiber surfaces and creates tensile strength). Without twist, drafted fibers fall apart; with twist, the inter-fiber friction holds the strand together.</div>
+      <div class="concept-ex">Ex: Pull a tuft of cotton apart and twist it between your fingers — it becomes a thread. That is hand spinning.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Twist direction</div>
+      <div class="concept-sub">S-twist and Z-twist</div>
+      <div class="concept-def">The direction of rotation during spinning. Z-twist rotates clockwise when viewed from above — the diagonal of the twist runs from lower-left to upper-right, like the middle stroke of the letter Z. S-twist rotates counter-clockwise — the diagonal runs from lower-right to upper-left, like the middle stroke of S. Most single yarns are Z-twisted; most plied yarns twist the component singles in the opposite direction (S-twist) to balance the structure.</div>
+      <div class="concept-ex">Ex: Look at a cotton thread end-on under bright light — you can see the helix direction of the twist.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Twist per inch (TPI)</div>
+      <div class="concept-sub">the measure of twist intensity</div>
+      <div class="concept-def">The number of complete twists per unit length (inch or meter) in a yarn. Low TPI = soft, fuzzy, bulky yarn with low strength and high loft. High TPI = hard, smooth, strong yarn with low loft. The optimal TPI for a yarn varies by fiber type, fiber length, and intended end-use. Crepe yarns for structured fabrics are very high twist; woolen yarns for blankets are very low twist.</div>
+      <div class="concept-ex">Ex: A crepe-weave dress fabric uses yarn with 40–60 TPI; a standard T-shirt yarn uses 15–20 TPI.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Ply</div>
+      <div class="concept-sub">number of single yarns twisted together</div>
+      <div class="concept-def">A single yarn (1-ply) is one strand straight from the spinning frame. Plied yarn combines two or more singles twisted together in the opposite direction from the original singles twist — balancing the torque and creating a more stable, stronger, rounder yarn. 2-ply = two singles twisted together; 4-ply = four singles. Higher ply improves strength, roundness, and wear resistance.</div>
+      <div class="concept-ex">Ex: The ply count in cashmere knitwear directly affects pilling tendency — 2-ply pills significantly less than 1-ply from the same fiber.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Yarn count</div>
+      <div class="concept-sub">the numerical expression of yarn thickness</div>
+      <div class="concept-def">A standardized system for expressing how thick or thin a yarn is. Critical for ordering fabric, specifying garment weight, and communicating between mills and brands. Multiple count systems exist globally — the direction (whether higher number = finer or coarser) and the unit basis vary by system. Understanding which system is being used — and the direction of its logic — is essential for avoiding specification errors.</div>
+      <div class="concept-ex">Ex: 40/1 Ne cotton = a fine single-ply cotton yarn; 20/2 Ne = a medium-weight two-ply cotton yarn.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Ne (English Cotton Count)</div>
+      <div class="concept-sub">indirect count system for cotton and spun yarns</div>
+      <div class="concept-def">The number of 840-yard lengths (hanks) in one pound of yarn. Higher number = finer yarn. Ne 40 cotton is twice as fine as Ne 20 cotton. This is an indirect system: as the number goes up, the yarn gets thinner. Used for cotton, cotton blends, wool, and most spun staple yarns in English-speaking markets. Written as 40/1 (40 count, single ply) or 20/2 (20 count, 2-ply).</div>
+      <div class="concept-ex">Ex: A fine shirting cotton might be 80/2 Ne; a heavy denim warp yarn might be 7 Ne.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Nm (Metric Count)</div>
+      <div class="concept-sub">indirect count system used in Europe</div>
+      <div class="concept-def">The number of 1,000-meter lengths (kilometres) in one kilogram of yarn. Higher number = finer yarn. Used extensively in European mills and for wool and specialty fiber yarns. Nm 60 = 60 kilometers per kilogram. Conversion: Nm ÷ 1.693 = Ne. Related to but distinct from the English system — knowing both is necessary for communicating across supply chains.</div>
+      <div class="concept-ex">Ex: A fine Italian merino suiting yarn might be specified as Nm 2/80 (80 Nm count, 2-ply).</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Tex / Denier</div>
+      <div class="concept-sub">direct count systems for filament yarns</div>
+      <div class="concept-def">Direct count systems: higher number = coarser yarn (opposite of Ne and Nm). Tex = weight in grams of 1,000 meters of yarn. Denier = weight in grams of 9,000 meters. Both are used for synthetic filament yarns (polyester, nylon) and silk. Denier is the more common unit in fashion. A 75 denier polyester yarn is finer than a 150 denier yarn — the number is the weight, not the fineness.</div>
+      <div class="concept-ex">Ex: A sheer nylon stocking uses 10–20 denier yarn; a heavy polyester lining uses 75–100 denier.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-term">Woolen vs. Worsted</div>
+      <div class="concept-sub">the two fundamental wool spinning systems</div>
+      <div class="concept-def">Two fundamentally different approaches to spinning wool (and other long-staple fibers). Worsted spinning combs fibers into perfect parallel alignment before spinning — producing smooth, strong, lustrous yarn used in suiting and fine knitwear. Woolen spinning cards fibers into a random, inter-tangled arrangement — producing a soft, bulky, fuzzy yarn used in blankets, tweeds, and rustic knitwear. The same fiber can produce completely different fabrics depending on which system is used.</div>
+      <div class="concept-ex">Ex: A Savile Row suit is worsted wool. A Harris Tweed is woolen-spun — same fiber, completely different character.</div>
+    </div>
+  </div>
+
+  <div class="prose"><h4>The three yarn count systems compared</h4></div>
+  <div class="count-grid">
+    <div class="count-card">
+      <div class="count-name">Ne — English Count</div>
+      <div class="count-abbr">Cotton Count · Indirect system</div>
+      <div class="count-def">Number of 840-yard hanks per pound. Used for cotton and most spun staple yarns. Standard in US, UK, and much of Asia.</div>
+      <div class="count-rule">Higher Ne = FINER yarn</div>
+      <div class="count-ex">Ne 8 = heavy denim · Ne 40 = fine shirting · Ne 100 = ultra-fine voile</div>
+    </div>
+    <div class="count-card">
+      <div class="count-name">Nm — Metric Count</div>
+      <div class="count-abbr">Metric Number · Indirect system</div>
+      <div class="count-def">Number of kilometres per kilogram. Used for wool and specialty fibers in European mills. Convert: Nm ÷ 1.693 = Ne.</div>
+      <div class="count-rule">Higher Nm = FINER yarn</div>
+      <div class="count-ex">Nm 30 = medium wool · Nm 80 = fine suiting · Nm 2/60 = 60 Nm, 2-ply</div>
+    </div>
+    <div class="count-card">
+      <div class="count-name">Denier</div>
+      <div class="count-abbr">Weight-based · Direct system</div>
+      <div class="count-def">Weight in grams of 9,000 meters. Used for silk and synthetic filament yarns. Higher denier = heavier, coarser yarn.</div>
+      <div class="count-rule">Higher denier = COARSER yarn</div>
+      <div class="count-ex">10D = sheer hosiery · 75D = athletic wear · 300D = luggage fabric</div>
+    </div>
+  </div>
+
+  <div class="callout callout-tip">
+    <div class="callout-label">↳ The most important rule to memorize</div>
+    <p>Ne and Nm are <strong>indirect systems</strong> — higher number means finer yarn. Tex and Denier are <strong>direct systems</strong> — higher number means coarser yarn. This opposite logic is the source of the most common yarn count mistakes in the industry. When in doubt: indirect (Ne, Nm) = like thread count in sheets — higher is finer. Direct (Tex, Denier) = like weight — heavier number means more material per length.</p>
+  </div>
+</section>
+
+<!-- ══════════ 04 DEEP DIVE ══════════ -->
+<section class="lesson-section" id="deep-dive">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-label">Technical Deep Dive</div>
+      <h2 class="section-title">Spinning systems, ply logic & specialty yarns</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>The fiber-to-yarn journey</h3>
+    <p>Before spinning can begin, fibers must be prepared — a sequence of steps that progressively opens, cleans, aligns, and drafts the fiber mass into a form ready for the final spinning operation. Understanding this preparation sequence explains why different fibers require different processes and why the preparation quality directly determines yarn quality.</p>
+  </div>
+
+  <div class="spinning-chain">
+    <div class="sc-title">// Fiber → Yarn production sequence (ring-spun cotton)</div>
+    <div class="sc-step sc-fiber">
+      <span class="sc-num">01</span>
+      <span class="sc-name">Opening & Cleaning</span>
+      <span class="sc-desc">Compressed fiber bales are opened and cleaned — removing seeds, leaf fragments, and trash. Multiple bales are blended for consistency. Cotton enters as a dense mass; exits as a loose, clean fiber cloud.</span>
+    </div>
+    <div class="sc-arrow">↓</div>
+    <div class="sc-step sc-fiber">
+      <span class="sc-num">02</span>
+      <span class="sc-name">Carding</span>
+      <span class="sc-desc">Fibers pass between surfaces covered with fine wire teeth (the card clothing). Short fibers and neps (knots) are removed; remaining fibers are partially aligned and formed into a continuous soft rope called a sliver (pronounced "sly-ver").</span>
+    </div>
+    <div class="sc-arrow">↓</div>
+    <div class="sc-step sc-fiber">
+      <span class="sc-num">03</span>
+      <span class="sc-name">Combing (optional)</span>
+      <span class="sc-desc">For fine, smooth yarns: combing removes short fibers below a threshold length and aligns remaining fibers into near-perfect parallelism. Combed cotton is significantly more uniform and produces smoother, stronger, more lustrous yarn. This is the difference between "combed cotton" and standard cotton on garment labels.</span>
+    </div>
+    <div class="sc-arrow">↓</div>
+    <div class="sc-step sc-yarn">
+      <span class="sc-num">04</span>
+      <span class="sc-name">Drawing</span>
+      <span class="sc-desc">Multiple slivers are combined and drawn (attenuated) through rollers to produce a single, more uniform sliver. This step corrects thickness variations — a thick section from one sliver is combined with a thin section from another, averaging out the irregularities.</span>
+    </div>
+    <div class="sc-arrow">↓</div>
+    <div class="sc-step sc-yarn">
+      <span class="sc-num">05</span>
+      <span class="sc-name">Roving</span>
+      <span class="sc-desc">The drawn sliver is further attenuated and given a slight twist to hold it together — producing a roving. The roving is too weak to use but thin enough to feed into the spinning frame. It is wound onto bobbins for transport to the ring frames.</span>
+    </div>
+    <div class="sc-arrow">↓</div>
+    <div class="sc-step sc-plied">
+      <span class="sc-num">06</span>
+      <span class="sc-name">Spinning (ring frame)</span>
+      <span class="sc-desc">The roving is drafted to final count and twisted simultaneously on the ring spinning frame. The traveler (a small metal clip) rotates around the ring at high speed, inserting twist as the yarn winds onto the bobbin. This is where the yarn gains its final character — count, twist level, and structural quality are all determined here.</span>
+    </div>
+    <div class="sc-arrow">↓</div>
+    <div class="sc-step sc-plied">
+      <span class="sc-num">07</span>
+      <span class="sc-name">Winding & plying (if required)</span>
+      <span class="sc-desc">Single yarns are wound onto cones for use, or sent to plying where two or more singles are twisted together in the opposite direction to produce a balanced, plied yarn. The plied yarn is then wound onto cones for shipment to the weaving or knitting mill.</span>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>The four spinning systems</h3>
+  </div>
+
+  <div class="yarn-profile">
+    <div class="yp-header">
+      <div>
+        <div class="yp-name">Ring Spinning</div>
+      </div>
+      <span class="yp-badge badge-staple">Staple fibers · Premium quality</span>
+    </div>
+    <div class="yp-body">
+      <div>
+        <div class="yp-section-title">Process & Character</div>
+        <p class="yp-text">The oldest and still most widely used fine-yarn production method. Twist is inserted mechanically via a ring-and-traveler system. All fibers wrap around the yarn axis continuously — producing maximum inter-fiber contact, maximum strength, and the most uniform structure possible from staple fibers. Ring-spun yarn is the quality benchmark for cotton and wool.</p>
+      </div>
+      <div>
+        <div class="yp-section-title">Properties & Applications</div>
+        <ul class="yp-specs">
+          <li class="yp-spec"><span class="spec-k">Strength:</span> Highest of all staple spinning systems</li>
+          <li class="yp-spec"><span class="spec-k">Uniformity:</span> Excellent — consistent count along the length</li>
+          <li class="yp-spec"><span class="spec-k">Hand:</span> Smooth, soft, pliable</li>
+          <li class="yp-spec"><span class="spec-k">Speed:</span> Slowest of the spinning systems — most expensive per kg</li>
+          <li class="yp-spec"><span class="spec-k">Applications:</span> Fine shirting, luxury T-shirts, premium denim, quality knitwear</li>
+        </ul>
+      </div>
+    </div>
+    <div class="yp-footer">The "ring-spun cotton" label on premium T-shirts is meaningful: it signals this process, which produces softer, stronger yarn than open-end spinning.</div>
+  </div>
+
+  <div class="yarn-profile">
+    <div class="yp-header">
+      <div>
+        <div class="yp-name">Open-End (OE) Spinning</div>
+      </div>
+      <span class="yp-badge badge-staple">Staple fibers · High volume</span>
+    </div>
+    <div class="yp-body">
+      <div>
+        <div class="yp-section-title">Process & Character</div>
+        <p class="yp-text">Fiber is fed into a rapidly rotating rotor that opens the fiber stream, then centrifugal force deposits individual fibers onto the rotor groove where they are twisted together and drawn off continuously. No roving is needed — sliver feeds directly. Produces yarn 3–4× faster than ring spinning and requires fewer preparation steps. The resulting yarn is slightly thicker, hairier, and weaker than ring-spun equivalents.</p>
+      </div>
+      <div>
+        <div class="yp-section-title">Properties & Applications</div>
+        <ul class="yp-specs">
+          <li class="yp-spec"><span class="spec-k">Strength:</span> Lower than ring-spun (15–20% weaker)</li>
+          <li class="yp-spec"><span class="spec-k">Uniformity:</span> Good but slightly more irregular</li>
+          <li class="yp-spec"><span class="spec-k">Hand:</span> Slightly rougher, more open structure</li>
+          <li class="yp-spec"><span class="spec-k">Speed:</span> 3–4× faster than ring spinning — significantly lower cost</li>
+          <li class="yp-spec"><span class="spec-k">Applications:</span> Denim, budget T-shirts, workwear, towels, sheeting</li>
+        </ul>
+      </div>
+    </div>
+    <div class="yp-footer">Most commodity denim is made from OE-spun yarn. The texture and slight irregularity of OE yarn contributes to denim's characteristic look.</div>
+  </div>
+
+  <div class="yarn-profile">
+    <div class="yp-header">
+      <div>
+        <div class="yp-name">Worsted Spinning</div>
+      </div>
+      <span class="yp-badge badge-staple">Long staple · Smooth character</span>
+    </div>
+    <div class="yp-body">
+      <div>
+        <div class="yp-section-title">Process & Character</div>
+        <p class="yp-text">A spinning system for long-staple fibers (wool, combed cotton, linen) that combs fibers into precise parallel alignment before spinning. The aligned fibers produce a smooth, strong, compact yarn with a clean surface and minimal protruding fibers. Worsted yarn is the foundation of suiting fabrics, fine knitwear, and any application where yarn smoothness and dimensional stability matter.</p>
+      </div>
+      <div>
+        <div class="yp-section-title">Properties & Applications</div>
+        <ul class="yp-specs">
+          <li class="yp-spec"><span class="spec-k">Surface:</span> Smooth, clean, minimal hairiness</li>
+          <li class="yp-spec"><span class="spec-k">Strength:</span> High — parallel fiber alignment maximizes tensile efficiency</li>
+          <li class="yp-spec"><span class="spec-k">Appearance:</span> Defined stitch in knitwear; crisp weave in suiting</li>
+          <li class="yp-spec"><span class="spec-k">Pilling:</span> Low tendency vs. woolen-spun</li>
+          <li class="yp-spec"><span class="spec-k">Applications:</span> Suiting, tailoring, fine knitwear, hosiery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="yp-footer">Worsted count (Nm) is the standard for wool suiting specifications. "Super 100s," "Super 120s," "Super 150s" on luxury suit labels refer to the mean fiber diameter used in the worsted-spun yarn — finer fiber, higher the Super number.</div>
+  </div>
+
+  <div class="yarn-profile">
+    <div class="yp-header">
+      <div>
+        <div class="yp-name">Woolen Spinning</div>
+      </div>
+      <span class="yp-badge badge-staple">Short staple · Bulky character</span>
+    </div>
+    <div class="yp-body">
+      <div>
+        <div class="yp-section-title">Process & Character</div>
+        <p class="yp-text">Uses shorter, less aligned fibers than worsted spinning. Carding (not combing) is the final preparation — fibers are tangled and randomly oriented rather than parallel. The result is a bulky, open, fuzzy yarn with a soft loft and excellent air-trapping insulation. The irregular fiber arrangement produces the characteristic texture of tweeds, blankets, and rustic woolen fabrics.</p>
+      </div>
+      <div>
+        <div class="yp-section-title">Properties & Applications</div>
+        <ul class="yp-specs">
+          <li class="yp-spec"><span class="spec-k">Surface:</span> Fuzzy, hairy, soft loft</li>
+          <li class="yp-spec"><span class="spec-k">Insulation:</span> Excellent — random fiber arrangement traps air efficiently</li>
+          <li class="yp-spec"><span class="spec-k">Appearance:</span> Textured, rustic character in woven; soft bulk in knit</li>
+          <li class="yp-spec"><span class="spec-k">Uses short fiber:</span> Can process recycled or lower-grade wool economically</li>
+          <li class="yp-spec"><span class="spec-k">Applications:</span> Tweeds, blankets, flannel, rustic knitwear, felt base fibers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="yp-footer">Harris Tweed (the protected Scottish cloth) is woven from woolen-spun yarn. Its texture, weight, and rustic appearance are entirely a product of the woolen spinning system — the same wool in a worsted system would produce a completely different fabric.</div>
+  </div>
+
+  <!-- PLY VISUAL -->
+  <div class="prose" style="margin-top:1.5rem;"><h3>Ply — combining singles into balanced structure</h3></div>
+  <div class="ply-visual">
+    <div class="pv-title">// How ply builds yarn structure</div>
+    <div class="pv-row">
+      <div class="pv-label">1-ply (single)</div>
+      <div class="pv-strands">
+        <div class="pv-strand" style="width:14px; height:40px; background:#d4924a; opacity:0.9; border-radius:7px;"></div>
+      </div>
+      <div class="pv-text">One single yarn. Twisted in one direction only. Tendency to bias (twist off-grain in fabric). Lower durability. Soft, flexible. Used in fine hosiery, some knitwear. Cashmere 1-ply — soft but pills quickly.</div>
+    </div>
+    <div class="pv-row">
+      <div class="pv-label">2-ply</div>
+      <div class="pv-strands">
+        <div class="pv-strand" style="width:10px; height:40px; background:#d4924a; border-radius:5px;"></div>
+        <div class="pv-strand" style="width:10px; height:40px; background:#a87a38; border-radius:5px;"></div>
+      </div>
+      <div class="pv-text">Two singles twisted together in the opposite direction. Balanced — no bias tendency. Rounder cross-section. Significantly more durable. Better stitch definition in knitwear. Cashmere 2-ply — the quality standard for luxury sweaters.</div>
+    </div>
+    <div class="pv-row">
+      <div class="pv-label">4-ply</div>
+      <div class="pv-strands">
+        <div class="pv-strand" style="width:8px; height:40px; background:#d4924a; border-radius:4px;"></div>
+        <div class="pv-strand" style="width:8px; height:40px; background:#a87a38; border-radius:4px;"></div>
+        <div class="pv-strand" style="width:8px; height:40px; background:#d4924a; border-radius:4px;"></div>
+        <div class="pv-strand" style="width:8px; height:40px; background:#a87a38; border-radius:4px;"></div>
+      </div>
+      <div class="pv-text">Four singles in two sets of two, or four singles together. Maximum stability and durability. Dense, firm structure. Excellent for high-wear applications. Traditional for baby knitwear and heavy-duty socks. Heavier for equivalent warmth vs. 2-ply.</div>
+    </div>
+    <div class="pv-row">
+      <div class="pv-label">Folded yarn (2-fold)</div>
+      <div class="pv-strands">
+        <div class="pv-strand" style="width:12px; height:40px; background:linear-gradient(to right, #d4924a, #6a9ad4); border-radius:6px;"></div>
+        <div class="pv-strand" style="width:12px; height:40px; background:linear-gradient(to right, #6a9ad4, #d4924a); border-radius:6px;"></div>
+      </div>
+      <div class="pv-text">Two different singles (different fiber, color, or count) plied together. Creates visual interest — marled color effect, or structural contrast between components. Used in color-effect yarns and textured blends.</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Specialty yarns — designed character</h3>
+    <p>Beyond standard single and plied yarns, a category of specialty yarns produces deliberate textural, visual, or structural effects that cannot be achieved through conventional spinning alone. These yarns are important for designers because they contribute significantly to a fabric's aesthetic character — often more than the fiber content.</p>
+  </div>
+
+  <table class="ref-table">
+    <thead>
+      <tr><th>Yarn type</th><th>How it's made</th><th>Visual character</th><th>Typical application</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Slub yarn</td><td>Deliberately irregular drafting — thick and thin sections at intervals</td><td>Thick-and-thin texture along yarn length; characteristic of linen "character"</td><td>Slub cotton, linen-effect fabrics, casual shirts</td></tr>
+      <tr><td>Boucle</td><td>A core yarn and a looping yarn fed at different rates — loops form at intervals</td><td>Loopy, curly surface; textured, three-dimensional</td><td>Luxury knitwear (Chanel boucle), mohair blend fabrics</td></tr>
+      <tr><td>Chenille</td><td>Short pile fibers are locked between twisted core yarns — like a caterpillar</td><td>Soft, velvety pile surface; direction-sensitive luster</td><td>Velvet-like knitwear, upholstery, home textiles</td></tr>
+      <tr><td>Crepe yarn</td><td>Very high twist level — 40–80 TPI — often in alternating S and Z directions</td><td>Pebbly, crinkled surface; high drape; moss-like texture</td><td>Crepe fabric, structured dresses, georgette</td></tr>
+      <tr><td>Textured filament</td><td>Synthetic filament mechanically crimped or air-jet bulked after extrusion</td><td>Soft, bulky, spun-like appearance from a filament base</td><td>Polyester fleece, textured linings, affordable knits</td></tr>
+      <tr><td>Marl / Mouline</td><td>Two different-colored or different-fiber singles plied together</td><td>Twisted two-color or two-fiber visual effect</td><td>Color-effect knitwear, heathered fabrics</td></tr>
+      <tr><td>Core-spun</td><td>Staple fibers wrapped around a continuous filament core (often elastane)</td><td>Looks and feels like spun yarn; has filament stretch properties</td><td>Stretch denim, performance shirting, comfort workwear</td></tr>
+    </tbody>
+  </table>
+
+  <div class="prose">
+    <h3>How yarn structure determines fabric behavior</h3>
+    <p>Yarn is not just the raw material of fabric — it is the primary determinant of a fabric's weight, hand, drape, texture, pilling behavior, and performance. The same weave structure or knit construction will produce completely different fabrics depending on the yarn it is built from. This is the central principle of the C1–C2 connection.</p>
+  </div>
+
+  <table class="ref-table">
+    <thead>
+      <tr><th>Yarn variable</th><th>Changes to…</th><th>Effect on fabric</th><th>Design implication</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Higher twist</td><td>Firmness, smoothness</td><td>Harder handle, less loft, better abrasion resistance, crepe effect at extreme twist</td><td>Structured garments, crisp tailoring, crepe dresses</td></tr>
+      <tr><td>Lower twist</td><td>Softness, loft</td><td>Softer hand, more bulk, better insulation, weaker yarn, higher pilling tendency</td><td>Knitwear, blankets, soft jerseys</td></tr>
+      <tr><td>Finer count</td><td>Weight per area</td><td>Lighter fabric, more transparent, smoother surface, better drape</td><td>Lightweight shirting, fine knitwear, sheer fabrics</td></tr>
+      <tr><td>Coarser count</td><td>Weight per area</td><td>Heavier fabric, more opaque, more texture, reduced drape</td><td>Outerwear, denim, upholstery</td></tr>
+      <tr><td>Higher ply</td><td>Roundness, stability</td><td>Better stitch definition, less pilling, improved abrasion resistance, rounder surface</td><td>Quality knitwear, technical performance fabrics</td></tr>
+      <tr><td>Combed vs. carded</td><td>Fiber alignment</td><td>Combed = smoother, stronger, less pilling; carded = softer, more irregular, more loft</td><td>Combed for premium garments; carded for casual or rustic</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════ 05 COMPLETE GUIDE ══════════ -->
+<section class="lesson-section" id="guide">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div>
+      <div class="section-label">Complete Written Guide</div>
+      <h2 class="section-title">Yarn Construction — A complete guide</h2>
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <h3>Introduction: The Invisible Architect</h3>
+    <p>Fabric is the material that designers hold, drape, cut, and sew. But the properties that make a fabric what it is — its weight, its surface, its drape, the way it falls from the body, the way it ages, whether it pills or doesn't, whether it feels stiff or fluid — are largely determined before the fabric exists, at the yarn stage. Yarn is the invisible architect of fabric character, and the decisions made during yarn construction cascade through every subsequent production step in a way that cannot be undone.</p>
+    <p>This is not a subtle influence. Consider two 100% merino wool fabrics sold at roughly similar price points: a fine suiting cloth with a crisp, smooth surface, and a soft brushed knitwear with a cloudy, fuzzy texture. Both are merino. Both may even contain fibers of similar micron count. The difference between them is almost entirely a yarn construction difference: the suiting cloth is built from worsted-spun, high-twist, tightly plied yarn; the knitwear from woolen-spun, low-twist, loosely plied or single-ply yarn. The fiber is the same. The yarn construction produces two entirely different materials from it.</p>
+
+    <h3>I. From Fiber to Yarn — The Preparation Sequence</h3>
+    <p>The transformation of loose fiber into spinnable yarn requires a carefully sequenced series of mechanical operations that progressively open, clean, align, and attenuate the fiber mass before the actual spinning step. The quality of this preparation is the single largest determinant of yarn quality — defects introduced in preparation (short fiber contamination, poor alignment, nep formation) cannot be corrected by the spinning frame itself.</p>
+    <p>The sequence begins with <strong>opening and blending</strong> — compressed fiber bales are mechanically opened, and fibers from multiple bales are combined to produce a consistent blend. This step determines the fiber composition baseline. It is followed by <strong>carding</strong>, which performs three simultaneous functions: separating fiber clumps into individual fibers, removing short fibers and vegetable matter below a minimum threshold length, and producing a continuous, loosely cohesive rope of randomly oriented fibers called a sliver. The sliver is the intermediate product that feeds all subsequent operations.</p>
+    <p>For fine, smooth yarns — premium shirting cotton, suiting wool, hosiery nylon — carding is followed by <strong>combing</strong>, an optional but quality-defining step. The comb removes all fibers below a minimum length (typically 12–16mm for cotton) and aligns remaining fibers into near-perfect parallelism. This step dramatically improves uniformity, strength, and luster while removing 15–25% of the fiber mass as "noil" — the short fiber waste, which is itself sold for lower-grade applications. A garment labeled "combed cotton" has been through this step; the additional cost is real and justified by significantly better performance.</p>
+    <p>After carding (and optionally combing), the sliver passes through <strong>drawing</strong> — multiple slivers are combined and attenuated through a series of roller pairs, each rotating faster than the previous, to produce a longer, thinner, more uniform sliver. This blending averages out the mass variations from individual slivers, producing a more consistent feed for spinning. The final sliver is further attenuated into a <strong>roving</strong> — a thin, weakly twisted intermediate product that is the direct feed for the spinning frame.</p>
+
+    <h3>II. Spinning Methods — Four Paths to Yarn</h3>
+    <p>The spinning operation itself — where roving or sliver is attenuated to final count and simultaneously twisted — can be accomplished through several different mechanical principles, each producing yarn with a distinct character. The choice of spinning system is determined by fiber type, desired yarn quality, production speed requirements, and cost targets.</p>
+    <p><strong>Ring spinning</strong> is the oldest industrial spinning method and remains the quality benchmark. A traveler (small metal loop) circulates rapidly around a ring, inserting twist into the yarn as it winds onto a bobbin. The simultaneous drafting and twisting of all fibers across the yarn cross-section produces maximum inter-fiber contact — every fiber is part of the twist structure, contributing to the yarn's strength and uniformity. Ring-spun yarn is stronger, more uniform, and softer than competing systems at equivalent count, but it is also the slowest and most expensive. The "ring-spun" premium on T-shirt labels is genuine: it describes a fundamentally different product from open-end-spun fabric at the same count.</p>
+    <p><strong>Open-end (rotor) spinning</strong> bypasses the roving stage entirely — sliver feeds directly into a rapidly rotating rotor. Individual fibers are deposited onto the rotor groove by centrifugal force, and the yarn is drawn off continuously. This eliminates several preparation steps, runs 3–4 times faster than ring spinning, and produces yarn at significantly lower cost per kilogram. The tradeoff is a yarn structure where not all fibers are fully incorporated into the twist — some fibers wrap around the core rather than being twisted through it. The resulting yarn is slightly weaker, slightly more irregular, and has a characteristic "open" surface that is appropriate and even desirable in applications like denim, where texture is valued.</p>
+    <p>The divide between <strong>worsted and woolen spinning</strong> represents not just a difference in machinery but a fundamentally different approach to fiber preparation and yarn character. Worsted spinning combs fibers into parallel alignment before spinning — the resulting yarn is smooth, compact, strong, and well-defined. Woolen spinning leaves fibers in a randomized, interlocked arrangement — the resulting yarn is bulky, soft, fuzzy, and lofted. A Savile Row suit fabric uses worsted-spun yarn. A traditional Scottish tweed uses woolen-spun yarn. The same fiber, processed through different systems, produces fabrics so different in character that they might appear to come from different materials entirely.</p>
+
+    <h3>III. Twist — The Heart of Yarn Structure</h3>
+    <p>Twist is what makes a yarn a yarn rather than a pile of loose fibers. The mechanical act of rotating fibers around each other creates inter-fiber friction — the fibers grip each other along their length, creating a structure that resists pulling apart. Without sufficient twist, fibers slide past each other and the yarn is weak. With appropriate twist, the friction distributes tension along the full length of multiple fibers simultaneously, creating a strand whose strength is a function of fiber length, fiber surface friction, and the geometry of the twist angle.</p>
+    <p>The <strong>direction</strong> of twist matters as much as its quantity. Z-twist (right-hand rotation, the standard for most single yarns) and S-twist (left-hand rotation) are the two possibilities, named for the direction their diagonal slope resembles the central stroke of each letter. The choice of direction becomes critical when yarns are plied — a plied yarn twists its component singles in the opposite direction from the singles' own twist. This opposing-direction balance prevents the plied yarn from trying to untwist, keeps it stable, and produces the round, even structure that makes plied yarn superior to single yarn for most applications.</p>
+    <p>Twist level — expressed as twist per inch (TPI) or twist per centimeter — determines the yarn's character in ways that are immediately perceptible. <strong>Low-twist yarns</strong> are soft, bulky, and lofted — the loosely held fibers can move slightly relative to each other, creating softness and the air-trapping that produces warmth. They pill more readily because surface fibers are less secured. <strong>High-twist yarns</strong> are firm, smooth, and dense — fibers are locked tightly together, producing a hard, resilient structure with excellent abrasion resistance. Crepe yarns, the extreme case (40–80 TPI), have so much twist that the yarn structure itself becomes the aesthetic — the over-twisted yarn kinks back on itself under tension, creating the pebbly, mossy surface of crepe fabrics.</p>
+
+    <h3>IV. Yarn Count — Reading the Language of Specification</h3>
+    <p>Yarn count is the numerical system through which the textile industry communicates yarn thickness across supply chains, specification documents, and mill orders. There is no single universal system — the count system used depends on the fiber type, the industry tradition, and the geographic market. A textile professional working with international supply chains must be fluent in at least the three most common systems: Ne (English cotton count), Nm (metric count), and Denier.</p>
+    <p>The critical conceptual distinction — and the source of virtually all yarn count errors — is the difference between <strong>indirect</strong> and <strong>direct</strong> count systems. In an indirect system (Ne and Nm), the count number expresses the number of unit lengths in a unit weight. Higher number = more lengths per unit weight = thinner yarn. Ne 80 is a very fine yarn; Ne 8 is a very coarse yarn. This logic is counterintuitive to many people because it reverses the everyday expectation that bigger numbers mean more material. In a direct system (Tex and Denier), the count expresses the weight of a fixed length. Higher number = more weight per unit length = thicker yarn. 300 denier is much coarser than 30 denier. Direct systems are more intuitively logical but are used primarily for filament yarns.</p>
+    <p>Ply notation is written alongside count: in the Ne system, a two-ply yarn at 30 count per single is written 30/2 — the count of the singles, then the number of plies. In the Nm system, the same convention applies. In Denier, ply is typically expressed as a multiplier: 75D/2 = 75 denier with 2 filaments. Understanding this notation is the difference between ordering the right yarn and receiving something half as fine or twice as heavy as intended.</p>
+
+    <h3>V. Connecting Yarn to Fabric — The C1–C2 Bridge</h3>
+    <p>Everything you have studied in Module C1 — fiber properties, fiber families, blend logic, and now yarn construction — is preparation for Module C2, which begins the fabric construction world. The connection is direct and mechanically precise: every fabric behavior you will study in C2 has its origin in the yarn used to build it.</p>
+    <p>A plain-weave cotton poplin and a plain-weave cotton canvas are the same weave structure with different yarns — the poplin uses fine, combed, high-twist ring-spun yarn; the canvas uses coarse, carded, open-end-spun yarn. The weave is identical; the fabric is completely different. A fine-gauge merino jersey and a heavyweight Aran knit are both jersey knit structures — the fine gauge uses a tightly plied worsted yarn; the Aran uses a chunky, loosely spun woolen single. Again, the construction is the same; the yarn makes them different materials. This is the insight that transforms fabric construction knowledge from a catalog of structures into a system of design decisions: you cannot fully specify or evaluate a fabric without understanding both its construction and its yarn. C1.L6 completes your understanding of the yarn half of that equation.</p>
+
+    <h3>Summary</h3>
+    <div class="summary-box">
+      <h3>Key takeaways from C1.L6</h3>
+      <p>Yarn construction is the invisible layer between fiber and fabric that determines most of what a fabric actually does. The fiber establishes the potential; the yarn construction chooses where within that potential the fabric will land. The four spinning systems — ring, open-end, worsted, and woolen — each produce yarn with a distinct character suited to different applications.</p>
+      <p><strong>Twist direction</strong> (S vs. Z) and <strong>twist level</strong> (TPI) determine whether a yarn is soft and lofted or firm and smooth. <strong>Ply</strong> adds stability, roundness, and durability. The <strong>three count systems</strong> — Ne (indirect, cotton), Nm (indirect, metric wool), and Denier (direct, filaments) — are the numerical language of the supply chain. Knowing the direction of each system (indirect: higher = finer; direct: higher = coarser) prevents the most common specification errors.</p>
+      <p>Every fabric property you will study in Module C2 — weight, hand, drape, surface texture, pilling behavior, durability — is significantly shaped by yarn decisions made before fabric construction begins. <strong>C1 is now complete.</strong> You have the full fiber and yarn foundation for everything that follows.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 06 PRACTICE ══════════ -->
+<section class="lesson-section" id="practice">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div>
+      <div class="section-label">Hands-On Exercise</div>
+      <h2 class="section-title">Unravel, count & compare</h2>
+    </div>
+  </div>
+  <div class="practice-box">
+    <div class="practice-eyebrow">// Practical Exercise · C1.L6</div>
+    <h3>The Yarn Anatomy Exercise</h3>
+    <p>This exercise uses three garments or fabric samples with different fiber and construction profiles. You will physically unravel individual yarns, examine their structure, and connect what you observe to the concepts in this lesson. This is the closest you can get to hands-on yarn education without a spinning wheel.</p>
+    <ol class="practice-steps">
+      <li><span class="step-num">01</span><strong> Gather three samples.</strong> Ideally: a cotton T-shirt (probably ring or OE-spun), a wool knitwear item (worsted or woolen-spun), and a silk or polyester woven fabric. Alternatively, any three fabrics with clearly different handles and fiber contents will work.</li>
+      <li><span class="step-num">02</span><strong> Unravel a yarn from each.</strong> From an inconspicuous seam or edge, carefully pull out one complete yarn — hold it taut between your fingers, about 5–10cm long. Do not break it — pull it from the weave or knit structure intact. Lay each yarn side by side.</li>
+      <li><span class="step-num">03</span><strong> Examine twist direction.</strong> Hold each yarn up to light and look at the diagonal of the twist. Does it run lower-left to upper-right (Z-twist) or lower-right to upper-left (S-twist)? Most of your samples will be Z-twist singles. If you have a plied yarn (two or more strands twisted together), the outer ply is likely S-twisted around Z-twisted singles.</li>
+      <li><span class="step-num">04</span><strong> Count the ply.</strong> Hold the yarn end under bright light and carefully untwist the outer ply slightly. How many separate single yarns are twisted together? 1 (single)? 2 (two-ply)? Count and record. If the yarn is a single, note how it unravels into loose fibers when the twist is removed.</li>
+      <li><span class="step-num">05</span><strong> Estimate twist level.</strong> Count the number of twists in a 2.5cm section of one of your yarns. Multiply by 10 to get approximate TPI (twists per inch). A standard T-shirt yarn will be approximately 15–20 TPI; a crepe fabric will be much higher (35+); a woolen blanket yarn will be lower (8–12).</li>
+      <li><span class="step-num">06</span><strong> The untwist test.</strong> Untwist each yarn sample by rolling it between your fingers in the opposite direction from its twist. What happens? The yarn should separate into its component fibers. Note the fiber length (staple length), the fineness, the surface texture (smooth and parallel for worsted or combed cotton; tangled and variable for woolen or carded). These are the fiber properties you studied in C1.L2–C1.L3 now visible in the yarn structure.</li>
+      <li><span class="step-num">07</span><strong> The yarn count estimation.</strong> Based on what you observe — how fine or coarse each yarn is, how many plies it has — estimate what count range you think each yarn belongs to. Then compare against the fabric weight and end-use: does your estimate make sense? A fine shirting cotton should be Ne 40+ ; a denim yarn should be in the Ne 7–12 range; a knitwear wool might be Nm 2/28 to 2/48.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════ 07 PRO TIPS ══════════ -->
+<section class="lesson-section" id="tips">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div>
+      <div class="section-label">From the Industry</div>
+      <h2 class="section-title">Pro tips & common mistakes</h2>
+    </div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🧵</div>
+      <div class="tip-title">Ne and Nm are inverse — never confuse them with Denier</div>
+      <div class="tip-text">The most expensive yarn specification mistake in the industry is confusing indirect count systems (Ne, Nm — higher = finer) with direct systems (Denier, Tex — higher = coarser). Ordering "40 Ne" cotton when you meant "40 denier" polyester would produce yarn of completely wrong thickness for your application. Always specify the count system alongside the number and double-check the logic before placing a mill order.</div>
+    </div>
+    <div class="tip-card twist-tip">
+      <div class="tip-icon">🔄</div>
+      <div class="tip-title">Twist direction affects fabric distortion</div>
+      <div class="tip-text">A fabric woven entirely from Z-twist warp and Z-twist weft will tend to distort slightly off-square because all the twist energy points in one direction. Professional fabric specifications for tailoring often specify alternating S and Z twist in warp or weft to balance the structure. When a knit or woven fabric consistently skews after washing, unbalanced twist energy is often the cause — not shrinkage or grain error in cutting.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📊</div>
+      <div class="tip-title">"Super 100s" means fiber fineness, not yarn count</div>
+      <div class="tip-text">The "Super" designation on luxury wool suits (Super 100s, Super 150s, Super 200s) is a fiber micron specification, not a yarn count. Super 100s corresponds to approximately 18.75 µm fiber diameter; Super 150s to approximately 16.75 µm; Super 200s to under 15 µm. These fibers are then worsted-spun into the actual yarn. The Super number signals fiber quality and therefore expected softness and drape — but it tells you nothing about the yarn count or fabric weight.</div>
+    </div>
+    <div class="tip-card twist-tip">
+      <div class="tip-icon">✂️</div>
+      <div class="tip-title">Yarn count affects grain line behavior in cutting</div>
+      <div class="tip-text">Heavier, coarser yarn count fabrics have stiffer, less mobile grain lines that hold their position during cutting. Finer count fabrics drape and shift more, requiring more careful handling on the cutting table. For finely woven fabrics (high thread count shirting at Ne 80+), even minor tension variations during spreading can introduce grain distortion that becomes visible in the finished garment. The finer the yarn, the more precise the cutting process must be.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔍</div>
+      <div class="tip-title">Check thread count consistency, not just count number</div>
+      <div class="tip-text">Yarn count uniformity — how consistent the count is along the length of the yarn — is as important as the count itself. A "40 Ne" yarn with high count variation will produce fabric with visible thick-and-thin barre effects that become especially obvious in solid-color fabrics. When specifying premium fabrics, ask mills about CV% (coefficient of variation) for yarn count — this is the industry's measure of count consistency and is included in quality mill spec sheets.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🪡</div>
+      <div class="tip-title">Boucle and specialty yarns require adapted sewing technique</div>
+      <div class="tip-text">Specialty yarns like boucle, chenille, and slub produce fabrics that require adapted handling: looser presser foot pressure to avoid distorting the looped surface, hand-basting before machine sewing to prevent shifting, and carefully chosen seam finishes that don't flatten the yarn character at seam lines. Understanding the yarn structure of a specialty fabric tells you exactly what handling precautions it will need before you cut a single piece.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 08 MODULE C1 SYNTHESIS ══════════ -->
+<section class="lesson-section" id="synthesis">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div>
+      <div class="section-label">Module C1 — Final Synthesis</div>
+      <h2 class="section-title">Module complete: top takeaways, how all lessons connect & what C1 unlocks</h2>
+    </div>
+  </div>
+
+  <div class="module-complete">
+    <div class="mc-icon">✦</div>
+    <div class="mc-title">Module C1 Complete</div>
+    <div class="mc-text">You have completed all six lessons of Module C1 — Foundations of Textile Science. You now have a professional understanding of the entire fiber and yarn world: where fibers come from, what their molecular structure determines, how they behave in production and in use, how they are combined in blends, and how they are transformed into yarn. This is the foundation everything else in this curriculum builds on.</div>
+  </div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="takeaway-num">01</div>
+      <div class="takeaway-title">The hierarchy is the master framework</div>
+      <div class="takeaway-text">Fiber → yarn → fabric → finished good. C1 has built the first two levels in full. Every decision at the fiber level cascades into yarn, fabric, and finished product behavior. Mastery of this hierarchy — knowing what is determined at each level — is what separates reactive material decisions from intentional ones.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">02</div>
+      <div class="takeaway-title">Molecule determines behavior — every time</div>
+      <div class="takeaway-text">Cellulose, keratin, fibroin, synthetic polymer, regenerated cellulose — the molecular class of a fiber determines its burn behavior, dye behavior, care requirements, sustainability profile, and performance ceiling. The entire fiber classification system you have learned is a map of molecular logic. When you encounter an unfamiliar fiber, the first question to ask is: what molecular family does it belong to?</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">03</div>
+      <div class="takeaway-title">Every specification is a design decision</div>
+      <div class="takeaway-text">Fiber content, blend ratio, spinning system, yarn count, twist level, ply count — none of these is arbitrary. Each is a choice with consequences for performance, aesthetics, cost, and sustainability. The professional who understands why each specification exists — what problem it solves and what it costs — makes better decisions than one who inherits specifications from habit.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">04</div>
+      <div class="takeaway-title">The burn test is now your field instrument</div>
+      <div class="takeaway-text">Four fiber families, four distinct burn behaviors: plant (burns freely, gray ash, paper smell), animal (smolders, black ash, hair smell), synthetic (melts, plastic bead, chemical smell), regenerated cellulosic (burns like plant). Practice this test on real samples until it is instinctive — it is the fastest quality and identification tool available without laboratory equipment.</div>
+    </div>
+    <div class="takeaway-card">
+      <div class="takeaway-num">05</div>
+      <div class="takeaway-title">Sustainability is a specification, not a virtue</div>
+      <div class="takeaway-text">Organic vs. conventional, lyocell vs. viscose, rPET vs. virgin polyester, mono-fiber vs. blended — these are specification decisions with measurable, documentable environmental consequences. The professional who can specify a lower-impact material with equivalent performance is delivering genuine commercial value, not just ethical positioning. C1 gives you the knowledge to do this credibly.</div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem;">
+    <h3>How all six C1 lessons connect — the complete arc</h3>
+    <p><strong>C1.L1</strong> established the map: the four-level textile hierarchy, the scope of the industry, and the vocabulary that makes all subsequent lessons communicable. It answered "what is a textile?" and set the coordinates for everything that followed.</p>
+    <p><strong>C1.L2</strong> populated the first level of the hierarchy with plant fibers — the cellulosic family, their processing from field to fiber, their individual performance profiles, and the honesty required when claiming they are "sustainable."</p>
+    <p><strong>C1.L3</strong> added animal fibers — the protein family, the micron scale as the language of luxury, the burn test distinction from plant fibers, and the certification frameworks that now govern responsible sourcing of wool, cashmere, and alpaca.</p>
+    <p><strong>C1.L4</strong> completed the fiber map with man-made fibers — synthetics (petroleum-derived, thermoplastic, dominant in global production) and regenerated cellulosics (wood-derived, process-dependent in environmental impact), and established why polyester's dominance is both understandable and problematic.</p>
+    <p><strong>C1.L5</strong> synthesized all four fiber families into the commercial logic of blending — why fibers are combined, how blend ratios encode design intent, and how performance and technical textiles extend this logic into engineered functional applications.</p>
+    <p><strong>C1.L6 (this lesson)</strong> completed the fiber-to-yarn bridge — showing how the physical properties of fibers determine the spinning systems that can process them and the yarn structures they produce, and how those yarn structures determine the fabric behaviors that Module C2 will examine in full.</p>
+  </div>
+
+  <div class="callout callout-green" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ What Module C1 complete unlocks for Module C2 and beyond</div>
+    <p>Module C2 — <em>Fabric Construction</em> — examines the third level of the textile hierarchy: how yarns are organized into fabric structures through weaving, knitting, and non-woven processes. Every lesson in C2 will be richer and more precise because of C1. You will not just learn "what is a twill weave?" — you will understand why a 2/1 twill in 100% cotton behaves differently from the same structure in 70/30 wool-polyester, and why a ring-spun yarn produces a crisper fabric than an OE-spun yarn in the same weave. The construction is the architecture; the fiber and yarn are the building material. C2 gives you the architecture. C1 gave you the material. Together, they give you a complete understanding of what fabric actually is.</p>
+  </div>
+</section>
+
+<!-- ══════════ 09 RESOURCES ══════════ -->
+<section class="lesson-section" id="resources">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div>
+      <div class="section-label">Go Deeper</div>
+      <h2 class="section-title">Books, videos & resources</h2>
+    </div>
+  </div>
+
+  <div class="resources-grid">
+
+    <div class="resource-group">
+      <div class="rg-head">📚 Essential Books</div>
+      <div class="resource-item">
+        <div class="ri-title">Textiles (12th Edition)</div>
+        <div class="ri-author">Sara Kadolph & Sara Marcketti</div>
+        <div class="ri-desc">Chapters 19–22 cover yarn structure and yarn count systems with academic depth — all major spinning systems, count calculations, specialty yarn classification, and yarn quality testing methods. The definitive academic reference for this lesson.</div>
+        <span class="ri-why">Best for: Technical depth on spinning systems and count mathematics</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Spinner's Book of Yarn Designs</div>
+        <div class="ri-author">Sarah Anderson (2012)</div>
+        <div class="ri-desc">A practical guide to handspinning yarn design — twist, ply, fiber preparation, and specialty structures. While oriented toward hand spinning, the principles are identical to industrial spinning. Excellent for building intuitive understanding of twist and ply through hands-on context.</div>
+        <span class="ri-why">Best for: Intuitive, hands-on understanding of twist and ply logic</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Yarn: The Complete Guide</div>
+        <div class="ri-author">Various authors / Interweave Press</div>
+        <div class="ri-desc">A visual and technical encyclopedia of yarn types, count systems, fiber categories, and spinning methods with photography. Excellent as a desk reference for identifying specialty yarns and understanding count notation across different fiber categories.</div>
+        <span class="ri-why">Best for: Visual identification of yarn types and specialty structures</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Industrial Textile Structures</div>
+        <div class="ri-author">Bohuslav Neckář & Subhash Das</div>
+        <div class="ri-desc">A rigorous engineering text covering yarn geometry, count systems, and the mathematics of twist structure. Best for readers wanting deep technical understanding of yarn mechanics rather than production overview.</div>
+        <span class="ri-why">Best for: Mathematical depth on yarn structure and count conversion</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎥 YouTube — Search These Terms</div>
+      <div class="resource-item">
+        <div class="ri-title">Ring spinning frame in operation</div>
+        <div class="ri-desc">Watching a ring spinning frame in real-time makes the ring-and-traveler mechanism immediately clear. Look for industrial mill footage — the traveler spinning at thousands of RPM is visually striking and makes the twist-insertion mechanism visceral.</div>
+        <span class="ri-why">Search: "ring spinning machine operation cotton mill"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Open-end (OE) spinning vs. ring spinning comparison</div>
+        <div class="ri-desc">Several textile education channels have produced side-by-side comparisons of OE and ring spinning processes and the resulting yarn structure. The difference in yarn surface under microscopy makes the quality distinction between "ring-spun" and standard cotton tangible.</div>
+        <span class="ri-why">Search: "open end rotor spinning vs ring spinning comparison"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Worsted vs. woolen spinning — the full process</div>
+        <div class="ri-desc">The contrast between the two wool spinning systems is best understood visually. Several wool mill documentaries show both systems side by side — the aligned, smooth worsted sliver vs. the tangled woolen sliver feeding into the spinning frame — making the yarn character difference predictable before you see the finished fabric.</div>
+        <span class="ri-why">Search: "worsted vs woolen spinning process wool mill"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Yarn ply explained — handspinning demonstration</div>
+        <div class="ri-desc">Hand spinning demonstrations of plying — where two singles are twisted together on a wheel — make the ply concept visually clear in a way that industrial photography rarely achieves. The visual of twist balancing and the round yarn that results is memorable.</div>
+        <span class="ri-why">Search: "plying yarn handspinning demonstration 2 ply"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">How denim yarn is made — OE spinning and sizing</div>
+        <div class="ri-desc">Denim production videos typically show the open-end spinning of the distinctive coarse cotton warp yarn, the indigo dyeing process, and the sizing (starching) of the warp before weaving. This gives excellent context for how yarn count and spinning system connect directly to fabric character in a highly commercial context.</div>
+        <span class="ri-why">Search: "denim yarn spinning production indigo warp"</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🌐 Free Online Resources</div>
+      <div class="resource-item">
+        <div class="ri-title">Uster Technologies — Yarn Quality Resources</div>
+        <div class="ri-author">uster.com</div>
+        <div class="ri-desc">Uster is the global leader in yarn quality measurement systems. Their public resources include explanations of yarn quality parameters — count CV%, unevenness, neps, hairiness — that are the standard metrics used by mill QC departments worldwide.</div>
+        <span class="ri-why">Free · uster.com/knowledge</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">Fiber to Fabric — Yarn count conversion tools</div>
+        <div class="ri-author">fibertofashion.com</div>
+        <div class="ri-desc">Free technical articles and calculators covering yarn count conversion between Ne, Nm, Tex, and Denier systems. Useful for building fluency with the mathematics before it becomes automatic in practice.</div>
+        <span class="ri-why">Free · fibertofashion.com/yarn-count</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Woolmark Company — Wool Specification Guide</div>
+        <div class="ri-author">woolmark.com</div>
+        <div class="ri-desc">Covers the Nm count system for wool yarns, Super designation for fiber fineness, and worsted count interpretation. Directly relevant for anyone specifying or sourcing wool suiting and knitwear yarns.</div>
+        <span class="ri-why">Free · woolmark.com/trade-resources</span>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <div class="rg-head">🎙️ Documentary / Film</div>
+      <div class="resource-item">
+        <div class="ri-title">Harris Tweed: The Cloth That Time Forgot (BBC)</div>
+        <div class="ri-desc">A documentary on the Harris Tweed industry in the Outer Hebrides — one of the last remaining traditional woolen-spun, hand-woven fabric production systems in the world. Excellent visual documentation of the full woolen spinning and weaving process.</div>
+        <span class="ri-why">Search: "Harris Tweed documentary BBC"</span>
+      </div>
+      <div class="resource-item">
+        <div class="ri-title">The Last Spinners — documentary on handspinning traditions</div>
+        <div class="ri-desc">Several short documentary films document traditional spinning traditions — Andean spindle-spinning of alpaca, Indian charkha cotton spinning, Tibetan yak-fiber spinning. Seeing spinning as a human activity clarifies the mechanical principles that industrial machinery is replicating at scale.</div>
+        <span class="ri-why">Search: "traditional handspinning documentary alpaca wool cotton"</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 10 WHAT'S NEXT ══════════ -->
+<section class="lesson-section" id="next" style="border-bottom:none;">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div>
+      <div class="section-label">Before You Move On</div>
+      <h2 class="section-title">What to understand before Module C2</h2>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Module C2 — <em>Fabric Construction</em> — begins with C2.L1: <em>"How Fabrics Are Made — Overview"</em>, which introduces the three main fabric construction families: woven, knit, and non-woven. Before you start C2, the following from Module C1 must be genuinely solid — not just familiar, but internalized as working knowledge. C2 builds directly on every one of these concepts, and gaps here will compound through all six C2 lessons.</p>
+  </div>
+  <div class="next-card">
+    <div>
+      <div class="next-eyebrow">// Prerequisites for</div>
+      <div class="next-title">Module C2 — Fabric Construction</div>
+      <ul class="next-prereqs">
+        <li><span class="prereq-check">✓</span> You can name and describe all four fiber families, their molecular type, and their burn test behavior</li>
+        <li><span class="prereq-check">✓</span> You can read a multi-fiber blend label and reconstruct the design intent — what each fiber contributes and which blending motivation drove the specification</li>
+        <li><span class="prereq-check">✓</span> You understand the difference between staple and filament fiber and can explain why this determines whether a fiber is ring-spun or melt-extruded</li>
+        <li><span class="prereq-check">✓</span> You can read a yarn count specification in Ne, Nm, or Denier and know whether the number indicates fine or coarse yarn</li>
+        <li><span class="prereq-check">✓</span> You understand ply — what it means, how it affects quality, and why higher ply improves durability in knitwear</li>
+        <li><span class="prereq-check">✓</span> You can explain how a high-twist yarn and a low-twist yarn produce different fabric characters from the same fiber</li>
+        <li><span class="prereq-check">✓</span> You have completed the yarn unravel exercise — you've held actual yarns, examined their twist and ply, and connected the observation to the vocabulary</li>
+      </ul>
+    </div>
+    <div class="next-badge">
+      <span class="nb-code">C2</span>
+      <span class="nb-label">Next module</span>
+    </div>
+  </div>
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <div class="callout-label">✦ The question to carry into every C2 lesson</div>
+    <p>As you study each fabric construction method in C2 — plain weave, twill, jersey, rib, non-woven — always ask: <em>"How would this structure behave differently if the yarn were finer or coarser, more or less twisted, plied or single, cotton or wool or polyester?"</em> That question keeps the C1 fiber and yarn knowledge active and applied throughout C2, and it is the question that experienced fabric professionals ask automatically when evaluating any material. C1 gave you the vocabulary; C2 gives you the structures; their combination gives you genuine textile literacy.</p>
+  </div>
+</section>
+
+</div><!-- end content -->
+
+<footer style="background:var(--ink); color:#3a2a20; padding:2rem 3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-align:center; text-transform:uppercase;">
+  Textile Mastery · C1.L6 · Yarn Construction · Track I — Craft · Module C1 Complete
+</footer>
+
+</body>
+</html>
